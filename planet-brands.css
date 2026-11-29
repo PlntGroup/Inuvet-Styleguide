@@ -1161,9 +1161,10 @@
   /* Verlinkte Kennzahl (z. B. Provision): Textfarbe, Hover Grün wie die Hauptpunkte */
   .mega-menu__value { color: var(--fg); text-decoration: none; transition: color var(--anim-fast); }
   .mega-menu__value:hover { color: var(--green); }
-  /* Einträge als Liste: Farbquadrat in Kategoriefarbe (--cat inline), Trennlinie; Hover/aktiv: helle Kategoriefläche */
+  /* Einträge als Liste: Plus-Kreuz wie bei Aufzählungen (Maske unten bei .check-list) in Kategoriefarbe (--cat inline),
+     Trennlinie; Hover/aktiv: helle Kategoriefläche */
   .mega-menu__cat {
-    display: flex; align-items: center; gap: calc(var(--base) * 0.75);
+    display: flex; align-items: center; gap: calc(var(--base) * 0.5);
     padding: calc(var(--base) * 0.625) calc(var(--base) * 0.5);
     border-bottom: 1px solid var(--border-light);
     color: var(--fg); font-size: var(--text-base); font-weight: 700; text-decoration: none;
@@ -1171,7 +1172,7 @@
   }
   .mega-menu__cat::before {
     content: ""; flex-shrink: 0;
-    width: calc(var(--base) * 0.75); height: calc(var(--base) * 0.75);
+    width: calc(var(--base) * 1.25); height: calc(var(--base) * 1.25);
     background: var(--cat, var(--border));  /* ohne Kategorie: neutral */
   }
   .mega-menu__cat:hover,
@@ -4337,6 +4338,9 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     width: calc(var(--base) * 1.875);
     height: calc(var(--base) * 1.875);
     background: var(--green);
+  }
+  /* Plus-Kreuz als Maske — auch für Mega-Menü-Einträge (.mega-menu__cat, Farbe dort --cat) */
+  :is(.check-list li, .rte ul li, .mega-menu__cat)::before {
     -webkit-mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M9.9 5h4.2v4.9h4.9v4.2h-4.9v4.9h-4.2v-4.9H5v-4.2h4.9z'/%3E%3C/svg%3E");
     mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M9.9 5h4.2v4.9h4.9v4.2h-4.9v4.9h-4.2v-4.9H5v-4.2h4.9z'/%3E%3C/svg%3E");
   }
@@ -4940,11 +4944,12 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     background: var(--accent-bg);
     transition: border-color var(--anim-fast), box-shadow var(--anim-fast);
   }
-  /* Hover-Ring 2px: 1px Rahmen + 1px Schatten außen (Rahmenbreite bleibt, Bild verrutscht nicht) */
+  /* Hover-Ring 3px: 1px Rahmen + 2px Schatten außen (Rahmenbreite bleibt, Bild verrutscht nicht).
+     In Kategoriefarbe (--cat inline über cat-vars), ohne Kategorie --border-active */
   .story-iconslider__item:hover:not(.--new) .story-iconslider__media,
   .story-iconslider__item:focus-visible:not(.--new) .story-iconslider__media {
-    border-color: var(--border-active);
-    box-shadow: 0 0 0 1px var(--border-active);
+    border-color: var(--cat, var(--border-active));
+    box-shadow: 0 0 0 2px var(--cat, var(--border-active));
   }
   .story-iconslider__item.--new .story-iconslider__media {
     --story-ring-gap: calc(var(--base) * 0.125);
