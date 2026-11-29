@@ -1153,6 +1153,14 @@
     gap: 0 var(--gutter); align-content: start;
   }
   .mega-menu__cats > .mega-menu__label { grid-column: 1 / -1; margin-top: 0; margin-bottom: 0; }  /* schlägt .section-label (steht später) */
+  /* Freie Inhalte statt Einträgen (Text, Kennzahlen, Buttons) als .flow-Block: Abstand zur Label-Linie */
+  .mega-menu__cats > .flow { padding-top: var(--half-module); }
+  /* Kennzahl: Label, Zahl und Link eng als eine Einheit */
+  .mega-menu__cats > .flow > .label-caps + .h2 { --flow-space: calc(var(--base) * 0.25); }
+  .mega-menu__cats > .flow > .h2 + .btn { --flow-space: calc(var(--base) * 0.25); }
+  /* Verlinkte Kennzahl (z. B. Provision): Textfarbe, Hover Grün wie die Hauptpunkte */
+  .mega-menu__value { color: var(--fg); text-decoration: none; transition: color var(--anim-fast); }
+  .mega-menu__value:hover { color: var(--green); }
   /* Einträge als Liste: Farbquadrat in Kategoriefarbe (--cat inline), Trennlinie; Hover/aktiv: helle Kategoriefläche */
   .mega-menu__cat {
     display: flex; align-items: center; gap: calc(var(--base) * 0.75);
