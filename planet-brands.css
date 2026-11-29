@@ -120,6 +120,11 @@
     --anim-announcement: 4s;  /* Anzeigedauer pro Announcement-Item */
     --anim-delay: 0ms;        /* Per-Element Verzögerung für gestaffelte Animationen */
 
+    /* ─── Schatten (nur Overlays: Mega-Menü, Dropdowns) — weich, nach unten auslaufend ─── */
+    --shadow-overlay:
+      0 0.5rem 2rem color-mix(in srgb, var(--fg) 3%, transparent),
+      0 3rem 6rem -1rem color-mix(in srgb, var(--fg) 10%, transparent);
+
     /* ─── Z-Index ─── */
     --z-default:  1;
     --z-nav:    100;
@@ -762,7 +767,7 @@
 
   /* Transparenter Header (Startseite, Opt-in): Nav ohne Fläche über dem Hero.
      Der Hero sitzt in #MainContent. Nur wenn die erste Section ein flächiger
-     Hero (V4) ist. Scroll oder offenes Menü holt das Glas zurück. */
+     Hero (V4) ist. Scroll, offenes Mobil-Menü oder offenes Mega-Menü holt das Glas zurück. */
   /* Nav und Announcement liegen auf dem Bild. Viewport = volle Fensterhöhe. */
   body:has(#MainContent > .shopify-section--section-type-v4:first-child) .shopify-section--sticky-header:has(.site-nav.--over-hero) {
     margin-bottom: calc(-1 * var(--header-height));
@@ -781,47 +786,47 @@
     min-height: 100dvh;
     max-height: none;
   }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero {
     background: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     border-bottom-color: transparent;
     color: var(--header-transparent-fg, var(--bg));
   }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-left > a,
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-item__trigger,
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .btn.--icon,
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-account__icon,
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-account::part(signed-out-avatar) {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-left > a,
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-item__trigger,
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .btn.--icon,
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-account__icon,
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-account::part(signed-out-avatar) {
     color: var(--header-transparent-fg, var(--bg));
   }
   /* Pfeile der Hauptpunkte mit Subnavi: Farbe wie der Text (sonst --fg-muted / --fg). */
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-item__trigger .material-icons {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-item__trigger .material-icons {
     color: inherit;
   }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-hamburger span:not(.badge) {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-hamburger span:not(.badge) {
     background: var(--header-transparent-fg, var(--bg));
   }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-item__dropdown a {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-item__dropdown a {
     color: var(--fg-muted);
   }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-item__dropdown a:hover,
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-item__dropdown a[aria-current="page"] {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-item__dropdown a:hover,
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-item__dropdown a[aria-current="page"] {
     color: var(--fg);
   }
   .nav-logo__img.--on-hero,
   .nav-logo__img.--on-hero-m { display: none; }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-logo:has(.--on-hero) .nav-logo__img:not(.--on-hero):not(.--on-hero-m) {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-logo:has(.--on-hero) .nav-logo__img:not(.--on-hero):not(.--on-hero-m) {
     display: none;
   }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-logo__img.--on-hero {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-logo__img.--on-hero {
     display: block;
   }
   @media (max-width: 767px) {
-    body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-logo:has(.--on-hero-m) .nav-logo__img.--on-hero {
+    body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-logo:has(.--on-hero-m) .nav-logo__img.--on-hero {
       display: none;
     }
-    body:not(.--nav-scrolled):not(:has(.mobile-menu.--open)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-logo__img.--on-hero-m {
+    body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > .shopify-section--section-type-v4:first-child) .site-nav.--over-hero .nav-logo__img.--on-hero-m {
       display: block;
     }
   }
@@ -1043,8 +1048,9 @@
     transform: translateY(4px);
     min-width: 14rem;
     background: var(--bg);
-    border: 1px solid var(--border-light);
     border-top: 2px solid var(--fg);
+    box-shadow: var(--shadow-overlay);
+    clip-path: inset(0 -100vw -100vh);  /* Schatten nicht über den Header */
     padding: var(--half-module) 0;
     z-index: var(--z-dropdown);
     opacity: 0;
@@ -1099,20 +1105,33 @@
   .nav-left:has(.nav-item.--mega) { align-self: stretch; }
   .nav-item.--mega { position: static; align-self: stretch; }
   .mega-menu {
-    position: absolute; left: 0; right: 0; top: 100%;
-    background: var(--bg);
-    border-top: 1px solid var(--border-nav, var(--border));
-    border-bottom: 1px solid var(--border-light);
-    z-index: var(--z-dropdown);
-    opacity: 0; visibility: hidden; transform: translateY(4px);
-    transition: opacity var(--anim-fast), visibility var(--anim-fast), transform var(--anim-fast);
+    /* Eine Glasfläche für Nav + Panel: Panel beginnt an der Nav-Oberkante und liegt (z-index -1 im
+       Stapelkontext der Nav) hinter den Nav-Links — keine Naht zwischen zwei Weichzeichnungen */
+    position: absolute; left: 0; right: 0; top: 0;
+    padding-top: var(--nav-height);
+    background: color-mix(in srgb, var(--nav-glass, var(--bg)) 82%, transparent);  /* deckender als die Nav (58 %): Lesbarkeit über Bildern */
+    -webkit-backdrop-filter: blur(12px) saturate(1.15);
+    backdrop-filter: blur(12px) saturate(1.15);
+    box-shadow: var(--shadow-overlay);
+    clip-path: inset(0 0 -100vh);  /* Schatten nur nach unten, nicht über die Announcement-Leiste */
+    z-index: -1;
+    opacity: 0; visibility: hidden;  /* nur Einblenden, keine Bewegung: sonst blitzt eine Lücke zur Nav auf */
+    transition: opacity var(--anim-fast), visibility var(--anim-fast);
   }
+  /* Öffnen sofort (die Nav gibt ihr Glas im selben Moment ab), Schließen blendet aus */
   .nav-item.--mega:hover .mega-menu,
-  .nav-item.--mega:focus-within .mega-menu { opacity: 1; visibility: visible; transform: none; }
-  .nav-left:has(.nav-item:hover) .nav-item.--mega:not(:hover) .mega-menu { opacity: 0; visibility: hidden; transform: translateY(4px); }
+  .nav-item.--mega:focus-within .mega-menu { opacity: 1; visibility: visible; transition: none; }
+  .nav-left:has(.nav-item:hover) .nav-item.--mega:not(:hover) .mega-menu { opacity: 0; visibility: hidden; }
+  /* Offen: Nav ohne eigenes Glas und ohne Unterlinie — das Panel liefert die Fläche (eine Nav mit
+     backdrop-filter wäre zudem Backdrop-Root, das Panel könnte die Seite dann nicht weichzeichnen) */
+  .site-nav:has(.nav-item.--mega:hover),
+  .site-nav:has(.nav-item.--mega:focus-within) {
+    background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none;
+    border-bottom-color: transparent;
+  }
   .mega-menu__inner {
     max-width: var(--container-max); margin-inline: auto;
-    padding: var(--module) var(--margin);
+    padding: var(--half-module) var(--margin) var(--module);  /* oben halb: Header und Panel sind eine Fläche, Rest liefert die Nav-Höhe */
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--gutter);
   }
   /* Hauptpunkte: groß; Hover und aktive Seite in Grün (wie Nav-Links, ohne Unterstreichung) */
@@ -1122,25 +1141,33 @@
     text-decoration: none; transition: color var(--anim-fast);
   }
   .mega-menu__main a:hover, .mega-menu__main a[aria-current="page"] { color: var(--green); }
+  /* Suche unten in der Hauptspalte (.search-panel__bar, kompakt) */
+  .mega-menu__search { margin-top: auto; padding-top: var(--half-module); }
+  .mega-menu__search .search-panel__bar { padding: calc(var(--base) * 0.5) 0; border-bottom: 1px solid var(--border); }
+  .mega-menu__search .search-panel__input { min-width: 0; font-size: var(--text-base); text-overflow: ellipsis; }
   /* Gruppen: 3er-Raster; eine Gruppe belegt --mega-cols Spalten */
   .mega-menu__groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--module) var(--gutter); align-content: start; }
   .mega-menu__cats {
     grid-column: span var(--mega-cols, 3);
     display: grid; grid-template-columns: repeat(var(--mega-cols, 3), minmax(0, 1fr));
-    gap: var(--half-module); align-content: start;
+    gap: 0 var(--gutter); align-content: start;
   }
-  .mega-menu__cats > .mega-menu__label { grid-column: 1 / -1; margin-top: 0; margin-bottom: calc(var(--half-module) * 0.5); }  /* schlägt .section-label (steht später) */
-  /* Einträge als Kacheln in heller Kategoriefarbe (--cat-light inline), Hover: Kategoriefarbe kräftig */
+  .mega-menu__cats > .mega-menu__label { grid-column: 1 / -1; margin-top: 0; margin-bottom: 0; }  /* schlägt .section-label (steht später) */
+  /* Einträge als Liste: Farbquadrat in Kategoriefarbe (--cat inline), Trennlinie; Hover/aktiv: helle Kategoriefläche */
   .mega-menu__cat {
-    display: flex; align-items: center;
-    padding: var(--half-module);
-    background: var(--cat-light, var(--accent-bg));
+    display: flex; align-items: center; gap: calc(var(--base) * 0.75);
+    padding: calc(var(--base) * 0.625) calc(var(--base) * 0.5);
+    border-bottom: 1px solid var(--border-light);
     color: var(--fg); font-size: var(--text-base); font-weight: 700; text-decoration: none;
     transition: background var(--anim-fast);
   }
-  /* Hover/aktiv: Kategoriefarbe zur Hälfte gemischt — kräftiger, Schrift bleibt auch bei dunklen Farben lesbar */
+  .mega-menu__cat::before {
+    content: ""; flex-shrink: 0;
+    width: calc(var(--base) * 0.75); height: calc(var(--base) * 0.75);
+    background: var(--cat, var(--border));  /* ohne Kategorie: neutral */
+  }
   .mega-menu__cat:hover,
-  .mega-menu__cat[aria-current="page"] { background: color-mix(in srgb, var(--cat, var(--green)) 45%, var(--bg)); color: var(--fg); }
+  .mega-menu__cat[aria-current="page"] { background: var(--cat-light, var(--accent-bg)); color: var(--fg); }
   @media (max-width: 1100px) {
     .mega-menu__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mega-menu__cats { grid-column: span min(var(--mega-cols, 3), 2); grid-template-columns: repeat(min(var(--mega-cols, 3), 2), minmax(0, 1fr)); }
