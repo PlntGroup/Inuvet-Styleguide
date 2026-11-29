@@ -5730,6 +5730,34 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   @media (prefers-reduced-motion: reduce) {
     .pdp__main-image .pdp__caption { transition: none; }
   }
+  /* PDP-Galerie blättern (Bilder und Karten in Thumb-Reihenfolge, rundum).
+     Maus: Über dem Hauptbild wird der Zeiger zum Pfeil (Glasquadrat wie das Mega-Menü),
+     linke Bildhälfte zurück, rechte vor; Klick blättert. Touch: wischen.
+     Markup: span.pdp__cursor.icon-box im .pdp__main-image; JS setzt .--pager, data-pdp-dir und --cursor-x/-y. */
+  .pdp__cursor { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .pdp__main-image.--pager { cursor: none; }
+    .pdp__main-image.--pager .pdp__cursor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: calc(var(--z-default) + 2);
+      display: flex;
+      background: color-mix(in srgb, var(--nav-glass, var(--bg)) 82%, transparent);
+      -webkit-backdrop-filter: blur(12px) saturate(1.15);
+      backdrop-filter: blur(12px) saturate(1.15);
+      color: var(--fg);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(var(--cursor-x, 50%), var(--cursor-y, 50%)) translate(-50%, -50%);
+      transition: opacity var(--anim-fast);
+    }
+    .pdp__main-image.--pager:hover .pdp__cursor { opacity: 1; }
+    .pdp__cursor .material-icons { font-size: calc(var(--base) * 1.25); }
+    .pdp__main-image:not([data-pdp-dir="prev"]) .pdp__cursor-prev,
+    .pdp__main-image[data-pdp-dir="prev"] .pdp__cursor-next { display: none; }
+  }
+  .pdp__main-image.--pager { touch-action: pan-y; }
   .pdp__info { display: flex; flex-direction: column; }
 
   /* ─── Kategorie-Farben via data-cat ───

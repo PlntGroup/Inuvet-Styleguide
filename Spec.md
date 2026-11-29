@@ -177,6 +177,7 @@ Globale Funktionen → `planet-brands.js` · Seitenspezifische Logik → `pages/
 | `initNavCountry()` | Länder-Umschalter in `.nav-right` |
 | `getEffectivePdpGalleryMode()` / `applyPdpGalleryMode()` | PDP-Galerie effektiver Modus (Thumbs/Mosaic) |
 | `initPdpGalleryToggle()` | [MOCKUP] Mockup-Bar Galerie-Toggle auf der Live-PDP |
+| `initPdpPager()` / `pdpGalleryStep()` | [Theme] PDP-Hauptbild blättern: Zeiger-Pfeil + Klick (Maus), Wischen (Touch) |
 
 **Seitenspezifische JS-Dateien:**
 
