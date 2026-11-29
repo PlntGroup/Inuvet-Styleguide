@@ -1161,10 +1161,10 @@
   /* Verlinkte Kennzahl (z. B. Provision): Textfarbe, Hover Grün wie die Hauptpunkte */
   .mega-menu__value { color: var(--fg); text-decoration: none; transition: color var(--anim-fast); }
   .mega-menu__value:hover { color: var(--green); }
-  /* Einträge als Liste: Plus-Kreuz wie bei Aufzählungen (Maske unten bei .check-list) in Kategoriefarbe (--cat inline),
-     Trennlinie; Hover/aktiv: helle Kategoriefläche */
+  /* Einträge als Liste: Farbquadrat in Kategoriefarbe (--cat inline), Trennlinie; Hover/aktiv: helle Kategoriefläche.
+     Variante .mega-menu.--plus: Plus-Kreuz wie bei Aufzählungen (Maske unten bei .check-list), z. B. Planimol */
   .mega-menu__cat {
-    display: flex; align-items: center; gap: calc(var(--base) * 0.5);
+    display: flex; align-items: center; gap: calc(var(--base) * 0.75);
     padding: calc(var(--base) * 0.625) calc(var(--base) * 0.5);
     border-bottom: 1px solid var(--border-light);
     color: var(--fg); font-size: var(--text-base); font-weight: 700; text-decoration: none;
@@ -1172,9 +1172,11 @@
   }
   .mega-menu__cat::before {
     content: ""; flex-shrink: 0;
-    width: calc(var(--base) * 1.25); height: calc(var(--base) * 1.25);
+    width: calc(var(--base) * 0.75); height: calc(var(--base) * 0.75);
     background: var(--cat, var(--border));  /* ohne Kategorie: neutral */
   }
+  .mega-menu.--plus .mega-menu__cat { gap: calc(var(--base) * 0.5); }
+  .mega-menu.--plus .mega-menu__cat::before { width: calc(var(--base) * 1.25); height: calc(var(--base) * 1.25); }
   .mega-menu__cat:hover,
   .mega-menu__cat[aria-current="page"] { background: var(--cat-light, var(--accent-bg)); color: var(--fg); }
   @media (max-width: 1100px) {
@@ -4339,8 +4341,8 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     height: calc(var(--base) * 1.875);
     background: var(--green);
   }
-  /* Plus-Kreuz als Maske — auch für Mega-Menü-Einträge (.mega-menu__cat, Farbe dort --cat) */
-  :is(.check-list li, .rte ul li, .mega-menu__cat)::before {
+  /* Plus-Kreuz als Maske — auch für Mega-Menü-Einträge der Variante .mega-menu.--plus (Farbe dort --cat) */
+  :is(.check-list li, .rte ul li, .mega-menu.--plus .mega-menu__cat)::before {
     -webkit-mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M9.9 5h4.2v4.9h4.9v4.2h-4.9v4.9h-4.2v-4.9H5v-4.2h4.9z'/%3E%3C/svg%3E");
     mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M9.9 5h4.2v4.9h4.9v4.2h-4.9v4.9h-4.2v-4.9H5v-4.2h4.9z'/%3E%3C/svg%3E");
   }
