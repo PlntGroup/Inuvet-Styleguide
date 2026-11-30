@@ -1345,7 +1345,7 @@
      · „Padding oben“ (an = kein --pt-0) / „Padding unten“ (--pb) = Außenabstand,
        weiß außerhalb der Fläche.
      · Gleiche Fläche direkt untereinander, ohne Außenabstand dazwischen: läuft durch,
-       dann nur ein Innenabstand (der der unteren Section).
+       jede Section behält ihren Innenabstand (doppelter Abstand, Micha 2026-11-30).
      · Ausnahme Trenner (.shopify-section--section-divider): kein automatischer Innenabstand,
        „Padding oben/unten“ bleibt Innenabstand in der Fläche wie ohne Hintergrund. */
   .shopify-section:has(.--bg-green-light) { background-color: var(--green-light); }
@@ -1363,13 +1363,6 @@
   }
   .shopify-section:not(.shopify-section--section-divider):has(:is(.container, .section-type):is(.--bg-green-light, .--bg-notice, .--bg-rose, .--bg-blue, .--bg-peach).--pb) {
     margin-bottom: var(--section-gap);
-  }
-  .shopify-section:has(.--bg-green-light:not(.--pb)):has(+ .shopify-section:not(.shopify-section--section-divider) .--bg-green-light.--pt-0) :is(.container, .section-type).--bg-green-light,
-  .shopify-section:has(.--bg-notice:not(.--pb)):has(+ .shopify-section:not(.shopify-section--section-divider) .--bg-notice.--pt-0) :is(.container, .section-type).--bg-notice,
-  .shopify-section:has(.--bg-rose:not(.--pb)):has(+ .shopify-section:not(.shopify-section--section-divider) .--bg-rose.--pt-0) :is(.container, .section-type).--bg-rose,
-  .shopify-section:has(.--bg-blue:not(.--pb)):has(+ .shopify-section:not(.shopify-section--section-divider) .--bg-blue.--pt-0) :is(.container, .section-type).--bg-blue,
-  .shopify-section:has(.--bg-peach:not(.--pb)):has(+ .shopify-section:not(.shopify-section--section-divider) .--bg-peach.--pt-0) :is(.container, .section-type).--bg-peach {
-    padding-bottom: 0;
   }
 
   /* ─── Page-Header — Seitenkopf für Portal- und Listen-Seiten ───
