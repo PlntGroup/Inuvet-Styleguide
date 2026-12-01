@@ -7032,12 +7032,16 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .modal-overlay.--open { opacity: 1; visibility: visible; }
   .modal { background: var(--bg); width: 100%; max-width: 32rem; max-height: calc(100vh - var(--module-2xl)); display: flex; flex-direction: column; transform: translateY(1.5rem); transition: transform var(--anim-base), background var(--anim-fast), border-color var(--anim-fast); border: 1px solid var(--border); }
   .modal-overlay.--open .modal { transform: translateY(0); }
-  .modal__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--half-module); padding: var(--module) var(--module) 0; flex-shrink: 0; }
+  /* Abstand zwischen Kopf/Fuß und Inhalt liegt in Kopf und Fuß, nicht im Body: scrollt der Body, endet der Text mit Luft vor Titel und Buttons */
+  .modal__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--half-module); padding: var(--module) var(--module) var(--half-module); flex-shrink: 0; }
   .modal__title { font-size: var(--text-m); font-weight: 700; line-height: var(--lh-h3); margin: 0; min-width: 0; }
   /* X bleibt auf der ersten Titelzeile, auch wenn der Titel umbricht */
   .modal__header > .btn.--icon { flex-shrink: 0; margin-top: calc((var(--text-m) * 1.2 - var(--base) * 1.25) / 2); }
-  .modal__body { padding: var(--half-module) var(--module); overflow-y: auto; }
-  .modal__footer { display: flex; align-items: center; gap: var(--half-module); padding: 0 var(--module) var(--module); flex-shrink: 0; }
+  .modal__body { padding: 0 var(--module); overflow-y: auto; }
+  .modal__footer { display: flex; align-items: center; gap: var(--half-module); padding: var(--half-module) var(--module) var(--module); flex-shrink: 0; }
+  /* Mehr als zwei Aktionen: Buttons untereinander in voller Breite, Hauptaktion zuerst */
+  .modal__footer.--stack { flex-direction: column; align-items: stretch; }
+  .modal__footer.--stack .btn { width: 100%; }
 
   /* Danger — Ablehnen / destruktive Bestätigung (Tone-on-Tone Error) */
   .modal.--danger {
@@ -7290,6 +7294,12 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: var(--green-light); border-top: 1px solid var(--border-light); padding: var(--half-module) var(--module); display: flex; align-items: center; justify-content: space-between; gap: var(--module); z-index: var(--z-overlay); }
   .cookie-banner__text { font-size: var(--text-xs); color: var(--fg-muted); flex: 1; min-width: 0; }
   .cookie-banner__actions { display: flex; gap: var(--half-module); flex-shrink: 0; }
+  /* Mobil: Text oben, Buttons darunter in voller Breite; langer Text scrollt im Banner */
+  @media (max-width: 767px) {
+    .cookie-banner { flex-direction: column; align-items: stretch; gap: var(--half-module); padding: var(--half-module) var(--margin); max-height: 70vh; overflow-y: auto; }
+    .cookie-banner__actions { flex-direction: column; }
+    .cookie-banner__actions .btn { width: 100%; }
+  }
   /* Shopify-Cookie-Banner (von Shopify eingefügt, nicht im Theme): „Akzeptieren“ wie .btn.--primary.
      ID-Selektoren, weil Shopifys eigenes Banner-CSS später lädt und (0,2,1) hat.
      Hängt an Shopifys IDs – bei einem Banner-Update prüfen. */

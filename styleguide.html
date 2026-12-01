@@ -3343,9 +3343,10 @@
         <tr><th><code>.modal-overlay</code></th><td>Backdrop · <code>z-index: var(--z-modal)</code> · Toggle <code>.--open</code></td></tr>
         <tr><th><code>.modal</code></th><td>Box · <code>max-width: 32rem</code> · äußerer Rahmen · Slide-up bei Open</td></tr>
         <tr><th><code>.modal.--danger</code></th><td>Ablehnen / destruktiv · BG <code>--color-error-light</code> · Border + Titel <code>--color-error</code> · Primary/Secondary in Error-Farbe · Formularfelder auf <code>--bg</code></td></tr>
-        <tr><th><code>.modal__header</code></th><td>Titel + Close-Button · X auf der ersten Titelzeile · Abstand <code>var(--half-module)</code> · Padding <code>var(--module) var(--module) 0</code> · <strong>keine</strong> Trennlinie</td></tr>
-        <tr><th><code>.modal__body</code></th><td>Padding <code>var(--half-module) var(--module)</code> · <code>overflow-y: auto</code> · bei Fließtext + Formular <code>.flow</code></td></tr>
-        <tr><th><code>.modal__footer</code></th><td>Aktions-Leiste · Flex + <code>gap: var(--half-module)</code> · Padding <code>0 var(--module) var(--module)</code> · <strong>keine</strong> Trennlinie · optional (z.&nbsp;B. Abbrechen + Primary)</td></tr>
+        <tr><th><code>.modal__header</code></th><td>Titel + Close-Button · X auf der ersten Titelzeile · Abstand <code>var(--half-module)</code> · Padding <code>var(--module) var(--module) var(--half-module)</code> · <strong>keine</strong> Trennlinie</td></tr>
+        <tr><th><code>.modal__body</code></th><td>Padding <code>0 var(--module)</code> (Abstand liegt in Kopf und Fuß, damit scrollender Text nicht an Titel/Buttons klebt) · <code>overflow-y: auto</code> · bei Fließtext + Formular <code>.flow</code></td></tr>
+        <tr><th><code>.modal__footer</code></th><td>Aktions-Leiste · Flex + <code>gap: var(--half-module)</code> · Padding <code>var(--half-module) var(--module) var(--module)</code> · <strong>keine</strong> Trennlinie · optional (z.&nbsp;B. Abbrechen + Primary)</td></tr>
+        <tr><th><code>.modal__footer.--stack</code></th><td>Mehr als zwei Aktionen (z.&nbsp;B. Cookie-Einstellungen: Alle akzeptieren · Ablehnen · Auswahl speichern) · Buttons untereinander, volle Breite · Hauptaktion zuerst</td></tr>
         <tr><th><code>openModal(id)</code></th><td>Öffnet Overlay · setzt <code>body overflow: hidden</code></td></tr>
       </table>
       <div class="sg-demo">
@@ -5410,6 +5411,8 @@
         <tr><th><code>.cookie-banner</code></th><td>Fixed, Bottom, BG <code>var(--green-light)</code> zum Abheben vom Content, <code>border-top: 1px solid var(--border-light)</code>, <code>z-index: var(--z-overlay)</code></td></tr>
         <tr><th><code>.cookie-banner__text</code></th><td><code>font-size: var(--text-xs)</code>, <code>color: var(--fg-muted)</code>, <code>flex: 1</code></td></tr>
         <tr><th><code>.cookie-banner__actions</code></th><td>Flex-Zeile, <code>gap: var(--half-module)</code></td></tr>
+        <tr><th>Mobil (&lt; 768&nbsp;px)</th><td>Text oben, Buttons darunter in voller Breite · Padding seitlich <code>var(--margin)</code> · <code>max-height: 70vh</code>, langer Text scrollt im Banner</td></tr>
+        <tr><th>Einstellungen</th><td>Standard-Modal (<a href="#C10">C.10</a>) mit <code>.modal__footer.--stack</code> · Kategorien als <code>.form-check</code> (notwendige: <code>checked disabled</code>) · Dienst-Details im Akkordeon · Zwischenüberschriften <code>h4</code> (kleiner als <code>.modal__title</code>)</td></tr>
       </table>
 
       <h3 class="sg-h3 --top">Demo (im Seitenfluss)</h3>
