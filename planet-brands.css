@@ -7468,6 +7468,41 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   }
   .search-page__results { margin-top: var(--half-module); }
   .search-page__results .pagination { margin-top: var(--module); }
+  /* Suchfeld neben Buttons (Hero „Zweite Aktion: Suchfeld“), in .btn-row oder .section-type--v4__cta.
+     Höhe wie .btn: Schrift (line-height 1) + Padding 2 × 1.125rem + Rand. Klick öffnet das Such-Overlay
+     ([data-search-open]); ohne JS schickt Enter an /search.
+     Ab 768px bleibt es neben dem Button (Zeile bricht nicht um, Feld wird bis 12rem schmaler).
+     Mobil volle Breite unter dem Button. */
+  .search-panel__bar.--cta {
+    flex: 0 1 auto;
+    width: calc(var(--base) * 20);
+    min-width: calc(var(--base) * 12);
+    height: calc(var(--text-base) + 2.25rem + 2px);
+    padding: 0 calc(var(--base) * 0.75); /* wie Formularfelder (B.4) und Praxisfinder-Suche */
+    gap: calc(var(--base) * 0.5);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    cursor: text;
+    transition: border-color var(--anim-fast);
+  }
+  .search-panel__bar.--cta:hover { border-color: var(--fg); }
+  .search-panel__bar.--cta .search-panel__input {
+    font-size: var(--text-base);
+    font-weight: 400;
+    min-width: 0;
+    cursor: text;
+  }
+  @media (min-width: 768px) {
+    .btn-row:has(> .search-panel__bar.--cta),
+    .section-type--v4__cta:has(> .search-panel__bar.--cta) { flex-wrap: nowrap; }
+    .btn-row:has(> .search-panel__bar.--cta) > .btn,
+    .section-type--v4__cta:has(> .search-panel__bar.--cta) > .btn { flex-shrink: 0; }
+  }
+  @media (max-width: 767px) {
+    .search-panel__bar.--cta { flex: none; width: 100%; min-width: 0; }
+    /* Hero V3: CTA-Spalte sonst nur buttonbreit → Platzhalter abgeschnitten */
+    .section-type--v4__cta:has(> .search-panel__bar.--cta) { align-self: stretch; }
+  }
 
   /* ═══════════════════════════════════════════
      EMPTY STATE (erweitert)
