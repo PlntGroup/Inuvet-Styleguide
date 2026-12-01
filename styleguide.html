@@ -3069,6 +3069,7 @@
         <tr><th><code>.tabs</code></th><td>Container · <code>margin-bottom: var(--module)</code></td></tr>
         <tr><th><code>.tab-nav</code></th><td>Tab-Leiste · horizontal scrollbar bei Overflow · untere Trennlinie via <code>box-shadow</code></td></tr>
         <tr><th><code>.tab-btn</code></th><td>Inaktiv: <code>--fg-muted</code> · Hover: <code>--fg</code> + <code>border-bottom: var(--border)</code> · Aktiv (<code>.--active</code>): <code>--fg</code> + <code>border-bottom: 2px solid var(--fg)</code></td></tr>
+        <tr><th><code>.tabs.--subnav</code></th><td>Seiten-Unternavigation (Tabs als Links, z. B. Freigabe-Seiten) als erstes Element im <code>.container</code>: ab 768px Abstand nach oben <code>--half-module</code> statt <code>--section-gap</code> · mobil aktiven Eintrag per Script ins Bild scrollen</td></tr>
         <tr><th><code>.tab-panel</code></th><td>Content-Panel · sichtbar nur mit <code>.--active</code> · Abstand zur Nav: <code>margin-top: var(--half-module)</code> · Fließtext mit <code>.flow</code></td></tr>
       </table>
       <div class="sg-demo --white">
@@ -5765,6 +5766,7 @@
         </header>
       </div>
       <p class="sg-caption"><code>.page-header</code> — H1 als Flex-Zeile (<code>gap: calc(var(--base) * 0.75)</code>), Zähler vertikal zentriert.</p>
+      <p class="sg-caption"><code>.page-header__aside</code> — optional rechts neben der H1 (z. B. <code>.notice.--compact</code>): ab 768px rechtsbündig auf Höhe der H1, mobil darunter.</p>
     </section>
 
     <section class="sg-section-v2 flow" id="E2">

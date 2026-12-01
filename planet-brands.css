@@ -1389,6 +1389,19 @@
     gap: calc(var(--base) * 0.75);
     margin: 0;
   }
+  /* Optional rechts neben der H1: .page-header__aside (z. B. .notice --compact) — ab 768px rechtsbündig
+     auf Höhe der H1, mobil darunter. */
+  .page-header:has(> .page-header__aside) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--half-module) var(--module);
+  }
+  .page-header > .page-header__aside { margin: 0; }
+  @media (max-width: 767px) {
+    .page-header:has(> .page-header__aside) { flex-direction: column; align-items: flex-start; }
+  }
 
   /* ─── A11y-Utilities ───
      .visually-hidden: nur für Screenreader (Labels, Live-Regions).
@@ -3140,6 +3153,11 @@
   .tab-btn { font-family: var(--font); font-size: var(--text-base); font-weight: 700; color: var(--fg-muted); background: none; border: none; border-bottom: 2px solid transparent; padding: 0 0 calc(var(--half-module) - 1px) 0; margin-bottom: -1px; cursor: pointer; transition: color var(--anim-fast), border-color var(--anim-fast); white-space: nowrap; }
   .tab-btn:hover { color: var(--fg); border-bottom-color: var(--border); }
   .tab-btn.--active { color: var(--fg); border-bottom-color: var(--fg); }
+  /* Seiten-Unternavigation (.tabs.--subnav, Tabs als Links) als erstes Element im Container:
+     ab 768px näher an der Hauptnavigation (Abstand --half-module statt --section-gap). Theme: Freigabe-Seiten. */
+  @media (min-width: 768px) {
+    .container:not(.--pt-0, .--flush-top) > .tabs.--subnav:first-child { margin-top: calc(var(--half-module) - var(--section-gap)); }
+  }
   a.tab-btn { text-decoration: none; } /* Link-Tabs (z. B. Einloggen | Registrieren) */
   .tab-panel { display: none; flex-basis: 100%; margin-top: var(--half-module); }
   .tab-panel.--active { display: block; animation: fadeIn var(--anim-base); }
