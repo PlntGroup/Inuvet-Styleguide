@@ -6329,6 +6329,12 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     color: var(--fg);
     box-shadow: none;
   }
+  /* Auf farbiger Section-Fläche (A.7) wirkt Hellgrau schmutzig: weiße Fläche, Hover wie .qty-selector__btn */
+  :is(.--bg-green-light, .--bg-notice, .--bg-rose, .--bg-blue, .--bg-peach) .btn.--icon.--secondary { background: var(--bg); }
+  :is(.--bg-green-light, .--bg-notice, .--bg-rose, .--bg-blue, .--bg-peach) .btn.--icon.--secondary:not(:disabled):not(.--disabled):hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
   .btn.--icon.--success {
     background: var(--green);
     color: var(--bg);
