@@ -178,6 +178,7 @@
         <a href="#D8">D.8 Cookie-Banner</a>
         <a href="#D9">D.9 Story-Leiste</a>
         <a href="#D10">D.10 Preistabelle</a>
+        <a href="#D11">D.11 Persönliches Angebot</a>
       </div>
 
       <div class="sg-nav-group">
@@ -2719,7 +2720,7 @@
         <tr><th>Mit Button</th><td><code>.cart-item__bottom</code> + <code>.btn.--sm</code> — z. B. Finder-Ergebnis</td></tr>
         <tr><th>Gratis Warenkorb</th><td><code>.product-thumb-wrap</code> + <code>.floating-meta</code> + <code>.badge.--free</code> — nicht zusätzlich im Counter</td></tr>
         <tr><th>Gratis Bundle</th><td><code>.cart-item__counter</code> + <code>.badge.--free</code> — nicht auf dem Thumb</td></tr>
-        <tr><th>Tier-Hint</th><td><code>.cart-item__tier-hint</code> — pro Zeile mit nächster Stufe, auf <code>--bg</code> (weiß) · zentriert auf unterer Trennlinie</td></tr>
+        <tr><th>Tier-Hint</th><td><code>.cart-item__tier-hint</code> — pro Zeile mit nächster Stufe, Text <code>--green-hover</code>, auf <code>--bg</code> (weiß) · zentriert auf unterer Trennlinie</td></tr>
       </table>
 
       <h3 class="sg-h3 --top"><code>.cart-item</code></h3>
@@ -5603,6 +5604,58 @@
         <p class="price-table__note">Je Paket individuelle Zusatzlizenzen möglich. Eine Lizenz entspricht einer teilnehmenden Person.</p>
         </div>
       </div>
+    </section>
+
+    <section class="sg-section-v2 flow" id="D11">
+      <h2 class="section-label">D.11 — Persönliches Angebot</h2>
+
+      <div class="col-grid" data-cols="2">
+        <p>Vorgefüllte Produktliste für eingeloggte Praxen mit Naturalrabatt (Mengen anpassbar) und grüne Summenkarte mit Sammel-Button. Zeilen sind <code>.cart-item</code> (<a href="#C2">C.2</a>, Variante „Gratis Bundle“: Badge im Zähler, Stufen-Hinweis auf der Linie).</p>
+        <p>Mockup und Logik: <a href="pages/Bundle.html">Bundle.html</a> · <a href="pages/Bundle-Info.html">Dokumentation</a>. Im Theme rechnet nur das Liquid (inuvet: Snippet <code>nr-offer</code>), das JS zeigt die Werte an.</p>
+      </div>
+
+      <table class="spec-table">
+        <tr><th>Aufbau</th><td>Intro <code>.col-grid.--early-2</code> (h2 + Text) · darunter <code>.col-grid.--spaced.--wide-narrow</code>: links <code>.bundle-list.col-grid[data-cols="2"]</code>, rechts <code>.summary-card</code></td></tr>
+        <tr><th><code>.bundle-list</code></th><td>2 Spalten, kein Zeilenabstand (Linie der Zeile trennt) · <code>.--locked</code>: Zähler und Aktionen ohne Wirkung, solange das Angebot im Warenkorb liegt</td></tr>
+        <tr><th><code>.cart-item__actions</code></th><td>Rechts oben in der Zeile: Entfernen (<code>.btn.--icon</code>) · unten rechts Einzel-Warenkorb <code>.btn.--icon.--sm.--secondary.cart-item__add-to-cart</code></td></tr>
+        <tr><th><code>.summary-card</code></th><td>BG <code>--green</code>, Text <code>--bg</code> · <code>__title</code> (--text-m, 60 % Deckkraft) · <code>__products</code> (Kommaliste, --text-xs) · <code>__amounts</code> mit <code>__line.--total</code> (Summe, gedämpft) und <code>__line.--free</code> („Du sparst“, fett) · <code>__cta</code> = <code>.btn.--full</code> dunkel</td></tr>
+        <tr><th>Mobil</th><td><code>.summary-card.--mobile-bar</code>: feste Leiste unten (Titel, Ersparnis, CTA), JS setzt <code>.--bar-visible</code>, solange die Liste im Bild ist</td></tr>
+        <tr><th>Farben</th><td>Nur Tokens: gedämpfter Text auf Grün über <code>color-mix(in srgb, var(--bg) 60–70&nbsp;%, transparent)</code></td></tr>
+      </table>
+
+      <div class="sg-demo --white">
+        <div class="col-grid --spaced --wide-narrow" data-cols="2">
+          <div class="bundle-list col-grid" data-cols="2">
+            <div class="cart-item">
+              <div class="product-thumb-wrap"><div class="product-thumb placeholder-bg"></div></div>
+              <div class="cart-item__info">
+                <div class="cart-item__top">
+                  <div><p class="cart-item__name">Hepax forte</p><div class="cart-item__variant">30 Stück · 19,10 € / Stk.</div></div>
+                  <div class="cart-item__actions"><button type="button" class="btn --icon cart-item__remove" aria-label="Aus Angebot entfernen"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-close"></use></svg></button></div>
+                </div>
+                <div class="cart-item__bottom">
+                  <div class="cart-item__counter">
+                    <div class="qty-selector --sm"><button type="button" class="qty-selector__btn" aria-label="Menge reduzieren"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-remove"></use></svg></button><input class="qty-selector__input" type="number" value="18" aria-label="Menge"><button type="button" class="qty-selector__btn" aria-label="Menge erhöhen"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-add"></use></svg></button></div>
+                    <span class="badge --free">+ 2 gratis</span>
+                  </div>
+                  <button type="button" class="btn --icon --sm --secondary cart-item__add-to-cart" aria-label="In den Warenkorb legen"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-shopping_cart"></use></svg></button>
+                </div>
+              </div>
+              <span class="cart-item__tier-hint" aria-hidden="true">7 Stück hinzufügen für 1 weiteres Gratisprodukt</span>
+            </div>
+          </div>
+          <div class="summary-card">
+            <p class="summary-card__title">Dein Angebot (1 Produkt)</p>
+            <p class="summary-card__products">Hepax forte</p>
+            <div class="summary-card__amounts">
+              <div class="summary-card__line --total"><span>Summe</span><span>343,80 €</span></div>
+              <div class="summary-card__line --free"><span>Dein Naturalrabatt</span><span>+ 38,20 €</span></div>
+            </div>
+            <button type="button" class="btn --full summary-card__cta">In den Warenkorb</button>
+          </div>
+        </div>
+      </div>
+      <p class="sg-caption">Statische Demo · Live mit Logik → <a href="pages/Bundle.html">Bundle.html</a>.</p>
     </section>
 
     <!-- ══════════════════════════════════════

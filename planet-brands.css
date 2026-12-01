@@ -6557,6 +6557,15 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     position: relative;
     padding-bottom: calc(var(--half-module) + 0.35em);
   }
+  /* Linie mittig zwischen den Zeilen: die folgende Zeile bekommt oben denselben Abstand.
+     Im 2-spaltigen Angebot (D.11) alle Zeilen, damit die Spalten auf einer Höhe bleiben. */
+  /* Hinweis-Hintergrund = Fläche dahinter (Section auf --green-light / Notice) */
+  .--bg-green-light .cart-item__tier-hint { background: var(--green-light); }
+  .--bg-notice .cart-item__tier-hint { background: var(--color-notice-bg); }
+  .cart-item:has(.cart-item__tier-hint) + .cart-item,
+  .bundle-list > .cart-item {
+    padding-top: calc(var(--half-module) + 0.35em);
+  }
   .cart-item__tier-hint {
     position: absolute;
     grid-column: 1 / -1;
@@ -6569,10 +6578,69 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     background: var(--bg);
     padding: 0 calc(var(--base) * 0.5);
     font-size: var(--text-xs);
-    color: var(--fg-muted);
+    color: var(--green-hover);  /* grün wie die Linie, dunkler Ton für Lesbarkeit */
     white-space: nowrap;
     z-index: 1;
     pointer-events: none;
+  }
+
+  /* ═══════════════════════════════════════════
+     PERSÖNLICHES ANGEBOT (D.11) — Liste + Summenkarte
+     Zeilen = .cart-item (C.2, Variante „Gratis Bundle“: Badge im .cart-item__counter)
+     ═══════════════════════════════════════════ */
+  /* Liste: 2 Spalten (.col-grid data-cols="2"), Zeilen ohne vertikalen Grid-Abstand – Trennung über die Item-Linie */
+  .bundle-list { row-gap: 0; column-gap: var(--gutter); }
+  /* Aktionen rechts oben in der Zeile (Entfernen) */
+  .cart-item__actions { display: flex; flex-shrink: 0; gap: calc(var(--base) * 0.125); }
+  /* Gesperrt (Angebot liegt im Warenkorb): Zähler und Aktionen ohne Wirkung */
+  .bundle-list.--locked .qty-selector,
+  .bundle-list.--locked .cart-item__actions .btn,
+  .bundle-list.--locked .cart-item__add-to-cart { opacity: 0.35; pointer-events: none; }
+
+  /* Summenkarte: Grün, Text auf Grün, CTA dunkel */
+  .summary-card {
+    background: var(--green);
+    color: var(--bg);
+    padding: var(--half-module);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--base) * 0.5);
+  }
+  .summary-card__title { font-size: var(--text-m); font-weight: 700; line-height: var(--lh-h3); color: color-mix(in srgb, var(--bg) 60%, transparent); margin: 0; }
+  .summary-card__products { font-size: var(--text-xs); line-height: var(--lh-base); color: color-mix(in srgb, var(--bg) 70%, transparent); margin: calc(var(--base) * -0.25) 0 0; }
+  .summary-card__amounts { display: flex; flex-direction: column; gap: calc(var(--base) * 0.125); }
+  .summary-card__line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--half-module); font-size: var(--text-base); }
+  .summary-card__line.--total { font-size: var(--text-sm); color: color-mix(in srgb, var(--bg) 70%, transparent); }
+  .summary-card__line.--free { font-weight: 700; color: var(--bg); }
+  .summary-card__line[hidden] { display: none; }
+  .summary-card__cta { background: var(--fg); color: var(--bg); border-color: var(--fg); justify-content: center; }
+  .summary-card__cta:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .summary-card__cta:disabled { opacity: 0.35; cursor: not-allowed; }
+  /* Mobil: feste Leiste unten (nur Titel, Ersparnis, CTA), sichtbar solange die Liste im Bild ist (JS: .--bar-visible) */
+  @media (max-width: 767px) {
+    .summary-card.--mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: var(--z-nav);
+      box-shadow: var(--shadow-overlay);
+      padding-bottom: calc(var(--half-module) + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: calc(var(--base) * 0.375) var(--half-module);
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity var(--anim-mid), visibility var(--anim-mid);
+    }
+    .summary-card.--mobile-bar.--bar-visible { opacity: 1; visibility: visible; pointer-events: auto; }
+    .summary-card.--mobile-bar .summary-card__products,
+    .summary-card.--mobile-bar .summary-card__line.--total { display: none; }
+    .summary-card.--mobile-bar .summary-card__title { font-size: var(--text-base); line-height: var(--lh-base); }
+    .summary-card.--mobile-bar .summary-card__line.--free { font-size: var(--text-sm); white-space: nowrap; }
+    .summary-card.--mobile-bar .summary-card__cta { grid-column: 1 / -1; width: 100%; }
   }
 
   /* Cart-Seite (E.9) — Summen/CTAs unter der Item-Liste; Klassen aus Drawer/E.5 */
