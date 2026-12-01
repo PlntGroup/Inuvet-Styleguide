@@ -2173,12 +2173,14 @@
       margin-right: auto;
     }
     .section-type.--v4.--align-left .section-type--v4__cta { justify-content: flex-start; }
-    /* Rechts: Textblock an der rechten Satzspiegelkante, Text bleibt linksbündig (wie Box Hero V2). */
+    /* Rechts: Text bündig zur zweiten Spalte von .col-grid[data-cols="2"] (Satzspiegel minus Gutter, halbiert),
+       rechts an der Satzspiegelkante; Text bleibt linksbündig. Breite = eine Spalte + Innenabstand (--margin) beidseitig. */
     .section-type.--v4.--align-right { justify-content: flex-end; }
     .section-type.--v4.--align-right .section-type__content {
       align-items: flex-start;
       text-align: left;
-      width: min(44rem, 100%);
+      width: calc((min(100%, var(--container-max)) - var(--margin) * 2 - var(--gutter)) / 2 + var(--margin) * 2);
+      max-width: none;
       margin-left: auto;
       margin-right: max(0px, calc((100% - var(--container-max)) / 2));
     }
