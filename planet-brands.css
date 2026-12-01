@@ -3038,6 +3038,16 @@
       align-self: stretch;
       width: 100%;
     }
+    /* Mobil stehen die Items per display:contents untereinander, im DOM bleiben sie aber spaltenweise
+       Nachbarn – „--open + .accordion-item“ träfe dann das übernächste Item. Untere aktive Linie daher
+       am offenen Item selbst: Schatten über der Linie des optisch folgenden Items. */
+    .accordion.--cols-2 .accordion-item.--open + .accordion-item { border-top-color: var(--border-light); }
+    .accordion.--cols-2 .accordion__col > .accordion-item.--open:last-child { border-bottom: none; }
+    .accordion.--cols-2 .accordion-item.--open {
+      position: relative;
+      z-index: var(--z-default);
+      box-shadow: 0 1px 0 var(--border-active);
+    }
   }
   .accordion-trigger {
     display: flex;
