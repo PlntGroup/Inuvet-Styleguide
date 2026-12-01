@@ -7024,6 +7024,8 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
       height: auto;
     }
     .section-type.--reverse { direction: ltr; }
+    /* Gestapelt: Text am linken Satzspiegel, auch bei --reverse (Desktop: justify-self end) */
+    .section-type.--v1.--reverse .section-type__content { justify-self: start; }
     .section-type.--v1 .section-type__content,
     .section-type.--v2 .section-type__content {
       justify-content: flex-start;
