@@ -1045,7 +1045,7 @@
     display: flex;
     align-items: center;
     gap: 0.2em;
-    cursor: default;
+    cursor: pointer; /* echter Link (z. B. Produkte → /collections/all), Hand wie bei den übrigen Menüpunkten */
   }
   .nav-item__trigger .material-icons {
     font-size: 1rem;
