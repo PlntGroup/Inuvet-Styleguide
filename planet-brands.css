@@ -6512,7 +6512,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     display: flex;
     flex-direction: column;
     gap: 2px;
-    margin-bottom: var(--half-module);  /* Naturalrabatt-Block und Zwischensumme als zwei Gruppen */
+    margin-bottom: calc(var(--base) * 0.5);  /* knapp über der Zwischensumme (Naturalrabatt einzeilig) */
   }
   .cart-drawer__free-row,
   .cart-drawer__savings-row {
