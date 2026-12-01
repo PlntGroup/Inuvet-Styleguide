@@ -966,7 +966,7 @@
   .badge.--dark  { background: var(--fg);    color: var(--bg); }
   .badge.--sale  { background: var(--green); color: var(--bg); }
   .badge.--pill  { background: var(--green); color: var(--bg); border-radius: 2em; padding: 0.15em 0.6em; }
-  .badge.--free  { background: var(--green-light); color: var(--green); }
+  .badge.--free  { background: var(--green-light); color: var(--green-hover); }  /* dunkler Ton wie der Stufen-Hinweis, lesbarer */
   .badge.--info  { background: var(--color-notice-bg); color: var(--color-amber); }
   /* Status-Modifier — Freigabe-/Anfrage-Kontext (analog .btn.--honey) bzw. inaktiv/abgelehnt.
      Nach .--pill definiert: Kombination .--pill.--honey ergibt Honey-Pill. */
@@ -6590,6 +6590,8 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
      ═══════════════════════════════════════════ */
   /* Liste: 2 Spalten (.col-grid data-cols="2"), Zeilen ohne vertikalen Grid-Abstand – Trennung über die Item-Linie */
   .bundle-list { row-gap: 0; column-gap: var(--gutter); }
+  /* Kaufhistorie in der Variantenzeile („· Schon 10× gekauft“) – mobil aus, Platz für Name und Preis */
+  @media (max-width: 767px) { .cart-item__history { display: none; } }
   /* Aktionen rechts oben in der Zeile (Entfernen) */
   .cart-item__actions { display: flex; flex-shrink: 0; gap: calc(var(--base) * 0.125); }
   /* Gesperrt (Angebot liegt im Warenkorb): Zähler und Aktionen ohne Wirkung */
@@ -6616,6 +6618,28 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .summary-card__cta { background: var(--fg); color: var(--bg); border-color: var(--fg); justify-content: center; }
   .summary-card__cta:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
   .summary-card__cta:disabled { opacity: 0.35; cursor: not-allowed; }
+  /* Desktop ohne Karte: Abschlusszeile unter der Liste (Titel links, Summe + Naturalrabatt + CTA rechts), auf der Fläche der Section */
+  @media (min-width: 768px) {
+    .summary-card.--bar {
+      background: none;
+      color: var(--fg);
+      padding: 0;
+      margin-top: var(--module);
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: var(--half-module) var(--module);
+    }
+    /* Titel nimmt den freien Platz; bricht die Zeile um, bleiben Summen und Button rechtsbündig */
+    .summary-card.--bar .summary-card__title { flex: 1 1 auto; font-size: var(--text-base); line-height: var(--lh-base); color: var(--fg); }
+    .summary-card.--bar .summary-card__products { display: none; }
+    .summary-card.--bar .summary-card__amounts { flex-direction: row; align-items: baseline; gap: var(--module); }
+    .summary-card.--bar .summary-card__line { justify-content: flex-start; }
+    .summary-card.--bar .summary-card__line.--total { color: var(--fg-muted); }
+    .summary-card.--bar .summary-card__line.--free { color: var(--green-hover); font-size: var(--text-m); line-height: var(--lh-h3); }
+    .summary-card.--bar .summary-card__cta { width: auto; }
+  }
   /* Mobil: feste Leiste unten (nur Titel, Ersparnis, CTA), sichtbar solange die Liste im Bild ist (JS: .--bar-visible) */
   @media (max-width: 767px) {
     .summary-card.--mobile-bar {

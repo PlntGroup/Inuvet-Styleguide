@@ -1650,7 +1650,7 @@
         <tr><th><code>.floating-meta.--split</code></th><td>Zwei Labels an den Bildkanten links | rechts (<code>justify-content: space-between</code>) · z. B. „Vorher“ | „Nachher“ auf einem geteilten Vorher-nachher-Foto · Shopify ManukaLind: Section <code>Heilungserfolge</code> (Metaobject <code>healing_case</code>, Kacheln im <code>.testimonial-slider.--swipe</code> = mobil wischbar statt gestapelt) · Bilder-Schutz: <code>.--gated</code> (Fotos verschwommen) + <code>.btn.--secondary.--with-icon</code> „Bilder anzeigen“ als Aktion im Section-Kopf (<code>.section-header__action</code>) (<code>arrow_downward</code>, <code>data-gate-reveal</code>), Button verschwindet nach Klick · Hinweistext über die Section-Beschreibung</td></tr>
         <tr><th><code>.badge.--dark</code></th><td>Schwarz · weiße Schrift — „Neu"</td></tr>
         <tr><th><code>.badge.--sale</code></th><td>Grün · weiße Schrift — Sale</td></tr>
-        <tr><th><code>.badge.--free</code></th><td>Tone-on-Tone Grün — Gratis-Hinweis (<code>--green-light</code> / <code>--green</code>)</td></tr>
+        <tr><th><code>.badge.--free</code></th><td>Tone-on-Tone Grün — Gratis-Hinweis (<code>--green-light</code> / <code>--green-hover</code>)</td></tr>
         <tr><th><code>.badge.--info</code></th><td>Tone-on-Tone Info — Hinweis/Status (<code>--color-notice-bg</code> / <code>--color-amber</code>) · Palette wie <a href="#C7">C.7 Notice</a></td></tr>
         <tr><th><code>.badge.--honey</code></th><td>Freigabe-/Anfrage-Status (<code>--color-honey</code> / <code>--fg</code>, analog <code>.btn.--honey</code>) — „Angefragt", „Freigabe benötigt"</td></tr>
         <tr><th><code>.badge.--muted</code></th><td>Inaktiv — Schrift <code>--fg-muted</code> auf Standard-Grau · mit <code>.--pill</code>: graue Pill („Nein“)</td></tr>
@@ -5617,8 +5617,10 @@
       <table class="spec-table">
         <tr><th>Aufbau</th><td>Intro <code>.col-grid.--early-2</code> (h2 + Text) · darunter <code>.col-grid.--spaced.--wide-narrow</code>: links <code>.bundle-list.col-grid[data-cols="2"]</code>, rechts <code>.summary-card</code></td></tr>
         <tr><th><code>.bundle-list</code></th><td>2 Spalten, kein Zeilenabstand (Linie der Zeile trennt) · <code>.--locked</code>: Zähler und Aktionen ohne Wirkung, solange das Angebot im Warenkorb liegt</td></tr>
+        <tr><th><code>.cart-item__history</code></th><td>Kaufhistorie in <code>.cart-item__variant</code> („· Schon 10× gekauft“, fett) · unter 768&nbsp;px ausgeblendet</td></tr>
         <tr><th><code>.cart-item__actions</code></th><td>Rechts oben in der Zeile: Entfernen (<code>.btn.--icon</code>) · unten rechts Einzel-Warenkorb <code>.btn.--icon.--sm.--secondary.cart-item__add-to-cart</code></td></tr>
         <tr><th><code>.summary-card</code></th><td>BG <code>--green</code>, Text <code>--bg</code> · <code>__title</code> (--text-m, 60 % Deckkraft) · <code>__products</code> (Kommaliste, --text-xs) · <code>__amounts</code> mit <code>__line.--total</code> (Summe, gedämpft) und <code>__line.--free</code> („Du sparst“, fett) · <code>__cta</code> = <code>.btn.--full</code> dunkel</td></tr>
+        <tr><th><code>.summary-card.--bar</code></th><td>Desktop ohne Karte (Standard im Theme): Abschlusszeile unter der Liste auf der Section-Fläche · Titel links, Summe (gedämpft), Naturalrabatt (<code>--green-hover</code>, fett, <code>--text-m</code>) und CTA rechts · Produktliste ausgeblendet · Liste dann volle Breite</td></tr>
         <tr><th>Mobil</th><td><code>.summary-card.--mobile-bar</code>: feste Leiste unten (Titel, Ersparnis, CTA), JS setzt <code>.--bar-visible</code>, solange die Liste im Bild ist</td></tr>
         <tr><th>Farben</th><td>Nur Tokens: gedämpfter Text auf Grün über <code>color-mix(in srgb, var(--bg) 60–70&nbsp;%, transparent)</code></td></tr>
       </table>
