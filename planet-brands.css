@@ -6676,14 +6676,17 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
      Suchzeile = .search-panel__bar (Lupe), Vorschläge = .search-results / .search-result (E.7)
      ═══════════════════════════════════════════ */
   .practice-finder { position: relative; }
+  /* Abstand Intro → Suche wie zwischen Section-Kopf und Inhalt */
+  .flow > * + .practice-finder { --flow-space: var(--module); }
   .practice-finder__search {
     position: relative;
     z-index: calc(var(--z-default) + 2);
     background: var(--bg);
     border: 1px solid var(--border);
   }
-  .practice-finder__search .search-panel__bar { border-bottom: 0; padding: calc(var(--base) * 0.75) var(--half-module); }
-  .practice-finder__search .search-panel__input { font-size: var(--text-base); min-width: 0; }
+  /* Maße wie ein Formularfeld (B.4): Höhe 1.75 × base Innenabstand + Zeile, Schrift regular */
+  .practice-finder__search .search-panel__bar { border-bottom: 0; padding: calc(var(--base) * 0.875) calc(var(--base) * 0.75); gap: calc(var(--base) * 0.5); }
+  .practice-finder__search .search-panel__input { font-size: var(--text-base); line-height: var(--lh-base); font-weight: 400; min-width: 0; }
   .practice-finder__results {
     position: absolute;
     top: 100%;
