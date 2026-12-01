@@ -5849,13 +5849,16 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .pdp__actions + .nr-widget { margin-top: var(--half-module); }
   .pdp__actions + .nr-widget + .accordion { margin-top: 0; }
   .pdp__info > form + .social-proof { margin-top: var(--half-module); }
-  .pdp__info > form + .pdp__accordion {
+  .pdp__info > form + .pdp__accordion,
+  .pdp__info > .social-proof + .pdp__accordion {
     margin-top: var(--half-module);
   }
-  /* Social Proof bringt sein margin-bottom (--half-module) mit; .pdp__info ist Flex, Margins addieren sich */
-  .pdp__info > .social-proof + .pdp__accordion {
-    margin-top: 0;
-  }
+  /* .pdp__info ist Flex, Margins addieren sich: vor dem Akkordeon trägt das Akkordeon den Abstand allein.
+     .pdp__accordion-wrap = Theme-Hülle um das Akkordeon (z. B. Inhalt je Variante) */
+  .pdp__info > .social-proof:has(+ .pdp__accordion, + .pdp__accordion-wrap) { margin-bottom: 0; }
+  /* Ausgeblendetes Naturalrabatt-Widget (hidden, z. B. Kaufziel schon im Warenkorb) zählt für den Abstand nicht */
+  .nr-widget[hidden] { display: none; }
+  .pdp__info > form + .nr-widget[hidden] + .social-proof { margin-top: var(--half-module); }
   /* Legacy: Notice-Hinweis (Styleguide-Altstände / andere Kontexte) */
   .pdp__actions + .notice { margin-top: var(--module); }
   .pdp__actions + .notice + .accordion { margin-top: var(--module); }
