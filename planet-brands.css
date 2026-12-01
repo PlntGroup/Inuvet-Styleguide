@@ -6334,6 +6334,8 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   /* Drawer: keine Linie unter der letzten Warenkorb-Zeile. Ausnahme: Zeile mit Tier-Hint (inuvet),
      der sitzt auf der Linie. */
   .cart-drawer__items > .cart-item:not(:has(~ .cart-item)):not(:has(.cart-item__tier-hint)) { border-bottom: 0; }
+  /* Letzte Zeile mit Stufen-Hinweis: Luft bis zur Footer-Linie, damit die zwei Linien nicht aufeinander sitzen */
+  .cart-drawer__items:has(> .cart-item:last-of-type .cart-item__tier-hint) { padding-bottom: var(--half-module); }
   .cart-item.--clickable { cursor: pointer; }
   /* ─── Product Thumb — geteiltes Atom für Produkt-Vorschaubilder (Cart, Search) ─── */
   .product-thumb {
@@ -6368,7 +6370,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .cart-drawer__shipping { margin-bottom: var(--half-module); }
   .cart-drawer__footer .summary-total { border-top: none; padding-top: 0; margin-top: 0; }
   .cart-item__qty-text { font-size: var(--text-base); color: var(--fg-muted); }
-  .cart-drawer__tax { font-size: var(--text-xs); color: var(--fg-muted); margin-bottom: calc(var(--base) * 0.375); }
+  .cart-drawer__tax { font-size: var(--text-xs); color: var(--fg-muted); margin-bottom: var(--half-module); }
   .cart-drawer__checkout { width: 100%; text-align: center; }
   .cart-drawer__continue-wrap { padding-top: calc(var(--base) * 0.375); }
   .cart-drawer__continue { width: 100%; text-align: center; padding-top: calc(var(--base) * 0.5); padding-bottom: calc(var(--base) * 0.5); }
@@ -6440,7 +6442,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .cart-drawer__recs {
     margin: var(--module) calc(var(--module) * -1) 0;
     padding: var(--half-module) var(--module);
-    background: var(--accent-bg);
+    background: var(--green-light);  /* Markenton statt Grau (je Marke eigener --green-light) */
   }
   .cart-drawer__recs > .section-label { margin: 0; }
   .cart-drawer__recs > .cart-item:last-child { border-bottom: 0; }
@@ -6510,7 +6512,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     display: flex;
     flex-direction: column;
     gap: 2px;
-    margin-bottom: calc(var(--base) * 0.375);
+    margin-bottom: var(--half-module);  /* Naturalrabatt-Block und Zwischensumme als zwei Gruppen */
   }
   .cart-drawer__free-row,
   .cart-drawer__savings-row {
@@ -6518,7 +6520,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     justify-content: space-between;
     align-items: baseline;
     font-size: var(--text-base);
-    color: var(--green);
+    color: var(--green-hover);
     padding: 0;
   }
   .cart-drawer__free-row {
@@ -6529,7 +6531,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     font-weight: 400;
   }
   .cart-drawer__free-value,
-  .cart-drawer__savings-value { color: var(--green); font-weight: inherit; }
+  .cart-drawer__savings-value { color: var(--green-hover); font-weight: inherit; }
 
   /* ─── Produktlisten-Karte — geteilte Erweiterungen für .cart-item ─── */
   /* Thumb-Wrapper = Grid-Zelle; Badge als Overlay-Geschwister (Styleguide C.2) */
