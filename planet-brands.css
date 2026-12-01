@@ -1437,6 +1437,10 @@
     .col-grid.--wide-narrow[data-cols="2"] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
     .col-grid.--early-2[data-cols="2"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   }
+  /* --early-2 gestapelt (≤767px) mit h2 vorn: nur h2-Abstand (half-module = Flow h2 + *), kein row-gap obendrauf */
+  @media (max-width: 767px) {
+    .col-grid.--early-2:has(> h2:first-child) { row-gap: 0; }
+  }
 
   /* ─── Header ─── */
   .header {
