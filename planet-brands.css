@@ -6076,13 +6076,17 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     line-height: var(--lh-h3);
     color: var(--fg);
   }
+  /* Angebot links, Hinweis (Bedarf / MHD) rechts unten; wird es zu eng, rutscht der Hinweis unter das Angebot –
+     Label und „18+2 gratis“ brechen nie um */
   .nr-widget__offer {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--half-module);
-    align-items: end;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: calc(var(--base) * 0.5) var(--half-module);
   }
   .nr-widget__offer-label {
+    white-space: nowrap;
     margin: 0 0 calc(var(--base) * 0.25);
     font-size: var(--text-sm);
     font-weight: 700;
@@ -6090,6 +6094,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     color: var(--fg);
   }
   .nr-widget__offer-deal {
+    white-space: nowrap;
     margin: 0;
     font-size: var(--text-l);
     font-weight: 700;
@@ -6104,9 +6109,6 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   }
   .nr-widget.--personal > .btn {
     width: 100%;
-  }
-  @media (max-width: 767px) {
-    .nr-widget__offer { grid-template-columns: 1fr; align-items: start; }
   }
 
   /* ─── Inhaltsstoffe im Detail (PDP SEO) ───
