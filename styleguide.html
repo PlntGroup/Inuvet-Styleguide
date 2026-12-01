@@ -179,6 +179,7 @@
         <a href="#D9">D.9 Story-Leiste</a>
         <a href="#D10">D.10 Preistabelle</a>
         <a href="#D11">D.11 Persönliches Angebot</a>
+        <a href="#D12">D.12 Praxisfinder</a>
       </div>
 
       <div class="sg-nav-group">
@@ -5658,6 +5659,43 @@
         </div>
       </div>
       <p class="sg-caption">Statische Demo · Live mit Logik → <a href="pages/Bundle.html">Bundle.html</a>.</p>
+    </section>
+
+    <section class="sg-section-v2 flow" id="D12">
+      <h2 class="section-label">D.12 — Praxisfinder</h2>
+
+      <div class="col-grid" data-cols="2">
+        <p>Suche nach Praxis, Ort oder PLZ über einer Karte mit allen Partnerpraxen. Nach der Suche zeigt die Karte die Praxen im Umkreis von 30&nbsp;km. Daten und Logik wie im bisherigen Shop (Mapbox, Praxisliste von plnt.cloud, PLZ-Vorschläge über OpenPLZ/Photon).</p>
+        <p>Suchzeile ist <code>.search-panel__bar</code> mit Lupe (E.7), Vorschläge sind <code>.search-results</code> / <code>.search-result</code> mit <code>.icon-box</code>. Karte und Popup ohne eigene Farben: Pins und Cluster nehmen <code>--green</code>.</p>
+      </div>
+
+      <table class="spec-table">
+        <tr><th><code>.practice-finder</code></th><td>Hülle (relativ) · darin <code>__search</code>, <code>__map</code></td></tr>
+        <tr><th><code>.practice-finder__search</code></th><td>Weiße Box mit Rahmen über der Karte · <code>.search-panel__bar</code> (Lupe + <code>.search-panel__input</code>, <code>--text-base</code>)</td></tr>
+        <tr><th><code>.practice-finder__results</code></th><td>Dropdown unter der Suche (<code>--shadow-overlay</code>) · Zeilen <code>.search-result</code> mit Icon (<code>medical_services</code> Praxis, <code>place</code> Ort) · max. 4 Vorschläge</td></tr>
+        <tr><th><code>.practice-finder__map</code></th><td>Kartenfläche · Höhe <code>--module × 11</code>, mobil <code>× 14</code> (mobil kleineres Modul) · Hintergrund <code>--accent-bg</code> bis die Karte lädt</td></tr>
+        <tr><th><code>.practice-finder__prompt</code></th><td>Hinweis über der Karte bis zur ersten Suche („Gib im Suchfeld … ein.“)</td></tr>
+        <tr><th>Popup</th><td><code>.practice-finder__popup</code>: Praxisname (fett), Adresse, Link „In Google Maps öffnen“</td></tr>
+      </table>
+
+      <div class="sg-demo --white">
+        <div class="practice-finder">
+          <div class="practice-finder__search">
+            <div class="search-panel__bar">
+              <svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-search"></use></svg>
+              <input class="search-panel__input" type="search" placeholder="Praxis, Ort oder PLZ" aria-label="Praxis, Ort oder PLZ">
+            </div>
+            <div class="practice-finder__results search-results">
+              <a class="search-result" href="#D12"><span class="icon-box"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-medical_services"></use></svg></span><span class="search-result__info"><span class="search-result__name">Tierarztpraxis Beispiel</span><span class="search-result__meta">Hauptstraße 1, 10115 Berlin</span></span></a>
+              <a class="search-result" href="#D12"><span class="icon-box"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-place"></use></svg></span><span class="search-result__info"><span class="search-result__name">10115 Berlin, DE</span></span></a>
+            </div>
+          </div>
+          <div class="practice-finder__map" style="margin-top: calc(var(--module) * 3);">
+            <div class="practice-finder__prompt"><p>Gib im Suchfeld über der Karte deine Praxis, deinen Ort oder deine Postleitzahl ein.</p></div>
+          </div>
+        </div>
+      </div>
+      <p class="sg-caption">Statische Demo (offene Vorschläge, Karte als Fläche) · live im Theme mit Mapbox.</p>
     </section>
 
     <!-- ══════════════════════════════════════
