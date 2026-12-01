@@ -1983,18 +1983,21 @@
   }
   .section-type.--v3 .section-type__content {
     grid-column: 2;
-    background: var(--green-light);
+    background: var(--box-bg, var(--green-light));
     padding: var(--module);
     align-self: center;
     margin: var(--module) 0;
   }
   /* Optionale Box-Transparenz — Bild scheint durch (--box-soft / --box-glass) */
   .section-type.--v3.--box-soft .section-type__content {
-    background: color-mix(in srgb, var(--green-light) 82%, transparent);
+    background: color-mix(in srgb, var(--box-bg, var(--green-light)) 82%, transparent);
   }
   .section-type.--v3.--box-glass .section-type__content {
-    background: color-mix(in srgb, var(--green-light) 62%, transparent);
+    background: color-mix(in srgb, var(--box-bg, var(--green-light)) 62%, transparent);
   }
+  /* Box-Farbe (Shopify „Content-Box Farbe“): Grün hell (Default) · Weiß · Hinweis – wie die Section-Hintergründe */
+  .section-type.--v3.--box-white { --box-bg: var(--bg); }
+  .section-type.--v3.--box-notice { --box-bg: var(--color-notice-bg); }
   .section-type.--v3.--reverse .section-type__content {
     grid-column: 1;
     grid-row: 1;
