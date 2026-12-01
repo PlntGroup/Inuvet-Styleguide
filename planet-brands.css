@@ -5849,9 +5849,12 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .pdp__actions + .nr-widget { margin-top: var(--half-module); }
   .pdp__actions + .nr-widget + .accordion { margin-top: 0; }
   .pdp__info > form + .social-proof { margin-top: var(--half-module); }
-  .pdp__info > form + .pdp__accordion,
-  .pdp__info > .social-proof + .pdp__accordion {
+  .pdp__info > form + .pdp__accordion {
     margin-top: var(--half-module);
+  }
+  /* Social Proof bringt sein margin-bottom (--half-module) mit; .pdp__info ist Flex, Margins addieren sich */
+  .pdp__info > .social-proof + .pdp__accordion {
+    margin-top: 0;
   }
   /* Legacy: Notice-Hinweis (Styleguide-Altstände / andere Kontexte) */
   .pdp__actions + .notice { margin-top: var(--module); }
