@@ -895,9 +895,10 @@
   }
 
   .nav-left {
+    --nav-gap: 2rem;
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: var(--nav-gap);
   }
   .nav-left > a,
   .nav-left > a:visited,
@@ -1134,6 +1135,9 @@
   /* Menüpunkt auf volle Nav-Höhe: keine Hover-Lücke zwischen Trigger und Panel (Panel beginnt am Nav-Rand) */
   .nav-left:has(.nav-item.--mega) { align-self: stretch; }
   .nav-item.--mega { position: static; align-self: stretch; }
+  /* Wechsel zwischen zwei Mega-Menüpunkten ohne Aufblitzen: Trefferfläche je halbe Lücke nach links und rechts
+     (negativer Rand hält das Layout gleich) – die Maus verlässt beim Wechsel nie alle Menüpunkte */
+  .nav-left > .nav-item.--mega { padding-inline: calc(var(--nav-gap) / 2); margin-inline: calc(var(--nav-gap) / -2); }
   .mega-menu {
     /* Eine Glasfläche für Nav + Panel: Panel beginnt an der Nav-Oberkante und liegt (z-index -1 im
        Stapelkontext der Nav) hinter den Nav-Links — keine Naht zwischen zwei Weichzeichnungen */
