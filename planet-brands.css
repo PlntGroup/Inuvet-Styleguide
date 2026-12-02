@@ -2454,6 +2454,8 @@
   .tile__image { position: relative; overflow: hidden; }
   .tile__image.--square { aspect-ratio: 1 / 1; }
   .tile__image.--landscape { aspect-ratio: 4 / 3; }
+  /* Querformat 2:1, vollflächig (z. B. Checkout-Dialog „Gratisprodukte wählen“) */
+  .tile__image.--wide { aspect-ratio: 2 / 1; }
   .tile__image.--portrait { aspect-ratio: 4 / 5; }
 
   /* ─── Kachel-Slider (tile-slider) ───
@@ -3455,6 +3457,11 @@
   line-height: var(--lh-h3);
 }
 
+/* Fehler-Hinweis (z. B. „Bestellung fehlgeschlagen“): Error-Töne — analog .badge.--error */
+.notice.--error { background: var(--color-error-light); }
+.notice.--error .notice__icon,
+.notice.--error p { color: var(--color-error); }
+
 /* Icon-Variante: Material-Icon links neben Titel/Inhalt */
 .notice__icon { color: var(--green); font-size: 1.25rem; flex-shrink: 0; }
 
@@ -4264,6 +4271,8 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .qty-selector { display: flex; align-items: center; }
   .qty-selector__btn { width: calc(var(--base) * 2.75); height: calc(var(--base) * 2.75); display: flex; align-items: center; justify-content: center; background: var(--bg); border: 1px solid var(--border-light); border-radius: 0; cursor: pointer; transition: background var(--anim-fast), color var(--anim-fast); font-family: var(--font); color: var(--fg); }
   .qty-selector__btn:hover { background: var(--fg); color: var(--bg); }
+  /* Gesperrt (z. B. Menge 0, Restguthaben reicht nicht): grau, kein Hover */
+  .qty-selector__btn:disabled { color: var(--border-neutral); cursor: not-allowed; pointer-events: none; }
   .qty-selector__btn .material-icons { font-size: calc(var(--base) * 1.25); }
   .qty-selector__input { width: calc(var(--base) * 3); height: calc(var(--base) * 2.75); text-align: center; font-family: var(--font); font-size: var(--text-base); font-weight: 700; border: 1px solid var(--border-light); border-left: none; border-right: none; outline: none; -moz-appearance: textfield; }
   .qty-selector__input::-webkit-inner-spin-button, .qty-selector__input::-webkit-outer-spin-button { -webkit-appearance: none; }
@@ -4533,6 +4542,8 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
 
   .summary-line { display: flex; justify-content: space-between; padding: calc(var(--base) * 0.75) 0; border-bottom: 1px dashed var(--border-light); color: var(--fg-muted); }
   .summary-line:last-of-type { border-bottom: none; padding-bottom: 0; }
+  /* Zeile nicht (mehr) wählbar: ausgegraut wie .btn.--disabled */
+  .summary-line.--disabled { opacity: 0.35; }
   .summary-total { display: flex; justify-content: space-between; gap: var(--half-module); font-weight: 700; font-size: var(--text-m); line-height: var(--lh-h3); margin-top: var(--half-module); padding-top: var(--module); border-top: 1px solid var(--fg); color: var(--fg); }
   /* Checkout: letztes summary-line als solide Trennlinie, summary-total ohne eigene Linie */
   .checkout .summary-line:has(+ .summary-total) { border-bottom: 1px solid var(--fg); padding-bottom: calc(var(--half-module) / 2); color: var(--fg); }
@@ -4669,7 +4680,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .checkout > div { display: flex; flex-direction: column; gap: var(--module); }
   /* Kurze linke Spalte (Adresse) bleibt stehen, solange die Bestellung länger ist. */
   @media (min-width: 768px) {
-    .checkout__main { position: sticky; top: var(--module); align-self: start; }
+    .checkout__main { position: sticky; top: var(--sticky-top); align-self: start; } /* unter dem Header, wie die PDP */
   }
   /* Section-Label im Checkout: Flex-Gap übernimmt Abstand, margin-bottom entfällt */
 
@@ -4677,7 +4688,9 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .checkout .choice-box:not(.--block) { padding-top: calc(var(--base) * 0.75); padding-bottom: calc(var(--base) * 0.75); }
   .checkout__block-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--module); }
   /* checkout__sidebar: section-label direkt über cart-items → mb=0, item-padding übernimmt */
-  .checkout__sidebar { position: sticky; top: var(--module); align-self: start; --section-label-mb: 0; }
+  .checkout__sidebar { position: sticky; top: var(--sticky-top); align-self: start; --section-label-mb: 0; }
+  /* Linke Spalte: Abstand zwischen den Blöcken trägt der Flex-Gap (--module), Felder bringen keinen eigenen mit */
+  .checkout__main .form-field { margin-bottom: 0; }
   .checkout .cart-drawer__amounts { margin-top: var(--half-module); }
   .checkout__cta { margin-top: var(--module); }
   /* .checkout__success-icon — entfernt, durch globale .success-state__icon ersetzt */
@@ -7277,6 +7290,17 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   /* Mehr als zwei Aktionen: Buttons untereinander in voller Breite, Hauptaktion zuerst */
   .modal__footer.--stack { flex-direction: column; align-items: stretch; }
   .modal__footer.--stack .btn { width: 100%; }
+  /* Dialog mit scrollender Liste: fester Bereich unter dem Kopf (z. B. Guthaben, Suche) und Fuß mit Linie —
+     wie .cart-drawer__header / __footer. Markup: .modal.--list > .modal__header · .modal__toolbar · .modal__body · .modal__footer */
+  /* Rhythmus: Titel → Inhalt → Suche → Linie → erstes Listenelement je --half-module (oben trägt ihn .modal__header) */
+  .modal__toolbar { flex-shrink: 0; padding: 0 var(--module) var(--half-module); border-bottom: 1px solid var(--border); }
+  .modal__toolbar.flow > * + * { --flow-space: var(--half-module); }
+  .modal__toolbar > .search-page__form { margin-bottom: 0; }
+  .modal__toolbar .search-panel__bar { padding-block: calc(var(--base) * 0.5); }
+  /* Balken unter seiner Zeile (z. B. „Dein Guthaben“) nicht direkt am Text */
+  .modal__toolbar .progress-bar { margin-top: calc(var(--base) * 0.5); }
+  .modal.--list .modal__body { padding-top: var(--half-module); }
+  .modal.--list .modal__footer { padding-block: var(--half-module); border-top: 1px solid var(--border); }
 
   /* Danger — Ablehnen / destruktive Bestätigung (Tone-on-Tone Error) */
   .modal.--danger {
