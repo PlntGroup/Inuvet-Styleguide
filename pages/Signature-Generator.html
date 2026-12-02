@@ -156,10 +156,8 @@
             </label>
           </div>
 
-          <div class="form-field sig-header-wrap --hidden" id="header-wrap">
-            <input id="f-header" type="text" placeholder=" " value="https://image.email.inuvet.com/lib/fe2b11737364047b7c1477/m/1/d2530bd1-7fa9-4671-94a7-45c82e4b138f.gif" inputmode="url" autocomplete="off">
-            <label for="f-header" data-i18n="headerUrl">Header-Bild-URL</label>
-            <p class="sig-field-hint" data-i18n="imageUrlHint">* Bild hochladen oder Link zu einem im Web verfügbaren Bild von euch einfügen.</p>
+          <div class="sig-header-wrap --hidden" id="header-wrap">
+            <input id="f-header" type="hidden" value="https://image.email.inuvet.com/lib/fe2b11737364047b7c1477/m/1/d2530bd1-7fa9-4671-94a7-45c82e4b138f.gif">
             <div class="sig-upload">
               <button type="button" class="btn --secondary --sm --with-icon" data-upload-target="header">
                 <svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-cloud_upload"></use></svg>
@@ -168,13 +166,12 @@
               <input type="file" class="sig-upload__input" id="f-header-file" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
               <p class="sig-field-hint sig-upload__status" id="header-upload-status" aria-live="polite"></p>
             </div>
+            <p class="sig-field-hint" data-i18n="uploadHint">JPG, PNG, GIF oder WebP, max. 2 MB.</p>
             <p class="sig-field-hint" data-i18n-html="headerHint">Grafik max. <strong>240 px</strong> breit anlegen — wichtig für die Darstellung in Gmail- und Outlook-Apps.</p>
           </div>
 
-          <div class="form-field sig-photo-wrap" id="photo-wrap">
-            <input id="f-photo" type="text" placeholder=" " value="https://image.email.inuvet.com/lib/fe2b11737364047b7c1477/m/1/94ec4747-3a90-410e-b6f1-143a0e651845.jpg" inputmode="url" autocomplete="off">
-            <label for="f-photo" data-i18n="photoUrl">Portrait-URL</label>
-            <p class="sig-field-hint" data-i18n="imageUrlHint">* Bild hochladen oder Link zu einem im Web verfügbaren Bild von euch einfügen.</p>
+          <div class="sig-photo-wrap" id="photo-wrap">
+            <input id="f-photo" type="hidden" value="https://image.email.inuvet.com/lib/fe2b11737364047b7c1477/m/1/94ec4747-3a90-410e-b6f1-143a0e651845.jpg">
             <div class="sig-upload">
               <button type="button" class="btn --secondary --sm --with-icon" data-upload-target="photo">
                 <svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-cloud_upload"></use></svg>
@@ -183,6 +180,7 @@
               <input type="file" class="sig-upload__input" id="f-photo-file" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
               <p class="sig-field-hint sig-upload__status" id="photo-upload-status" aria-live="polite"></p>
             </div>
+            <p class="sig-field-hint" data-i18n="uploadHint">JPG, PNG, GIF oder WebP, max. 2 MB.</p>
           </div>
 
           <h3 class="section-label --sub" data-i18n="sectionPersonal">Deine Angaben</h3>

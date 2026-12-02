@@ -121,8 +121,7 @@
       topNone: 'Keins',
       topHeader: 'Header-Bild',
       topPortrait: 'Portrait',
-      headerUrl: 'Header-Bild-URL',
-      imageUrlHint: '* Bild hochladen oder Link zu einem im Web verfügbaren Bild von euch einfügen.',
+      uploadHint: 'JPG, PNG, GIF oder WebP, max. 2 MB.',
       uploadBtn: 'Bild hochladen',
       uploading: 'Wird hochgeladen …',
       uploadDone: 'Bild hochgeladen',
@@ -131,7 +130,6 @@
       uploadErrorLimit: 'Zu viele Uploads — bitte in einer Minute erneut versuchen.',
       uploadError: 'Upload fehlgeschlagen — bitte erneut versuchen.',
       headerHint: 'Grafik max. <strong>240 px</strong> breit anlegen — wichtig für die Darstellung in Gmail- und Outlook-Apps.',
-      photoUrl: 'Portrait-URL',
       sectionPersonal: 'Deine Angaben',
       showInSignature: 'In Signatur anzeigen',
       name: 'Name',
@@ -236,8 +234,7 @@
       topNone: 'Aucune',
       topHeader: 'Image d’en-tête',
       topPortrait: 'Portrait',
-      headerUrl: 'URL de l’image d’en-tête',
-      imageUrlHint: '* Téléversez une image ou insérez le lien vers une image de vous accessible sur le web.',
+      uploadHint: 'JPG, PNG, GIF ou WebP, max. 2 Mo.',
       uploadBtn: 'Téléverser une image',
       uploading: 'Téléversement …',
       uploadDone: 'Image téléversée',
@@ -246,7 +243,6 @@
       uploadErrorLimit: 'Trop de téléversements — réessayez dans une minute.',
       uploadError: 'Échec du téléversement — veuillez réessayer.',
       headerHint: 'Créer le graphique avec max. <strong>240 px</strong> de largeur — important pour Gmail et Outlook (apps).',
-      photoUrl: 'URL du portrait',
       sectionPersonal: 'Vos coordonnées',
       showInSignature: 'Afficher dans la signature',
       name: 'Nom',
@@ -351,8 +347,7 @@
       topNone: 'Nessuna',
       topHeader: 'Immagine header',
       topPortrait: 'Ritratto',
-      headerUrl: 'URL immagine header',
-      imageUrlHint: '* Caricate un’immagine o inserite il link a un’immagine vostra disponibile sul web.',
+      uploadHint: 'JPG, PNG, GIF o WebP, max. 2 MB.',
       uploadBtn: 'Carica immagine',
       uploading: 'Caricamento …',
       uploadDone: 'Immagine caricata',
@@ -361,7 +356,6 @@
       uploadErrorLimit: 'Troppi caricamenti — riprovate tra un minuto.',
       uploadError: 'Caricamento non riuscito — riprovate.',
       headerHint: 'Creare la grafica con max. <strong>240 px</strong> di larghezza — importante per Gmail e Outlook (app).',
-      photoUrl: 'URL ritratto',
       sectionPersonal: 'I tuoi dati',
       showInSignature: 'Mostra nella firma',
       name: 'Nome',
@@ -466,8 +460,7 @@
       topNone: 'Ninguna',
       topHeader: 'Imagen de cabecera',
       topPortrait: 'Retrato',
-      headerUrl: 'URL de la imagen de cabecera',
-      imageUrlHint: '* Subid una imagen o insertad el enlace a una imagen vuestra disponible en la web.',
+      uploadHint: 'JPG, PNG, GIF o WebP, máx. 2 MB.',
       uploadBtn: 'Subir imagen',
       uploading: 'Subiendo …',
       uploadDone: 'Imagen subida',
@@ -476,7 +469,6 @@
       uploadErrorLimit: 'Demasiadas subidas — volved a intentarlo en un minuto.',
       uploadError: 'Error al subir — volved a intentarlo.',
       headerHint: 'Crear el gráfico con máx. <strong>240 px</strong> de ancho — importante para Gmail y Outlook (apps).',
-      photoUrl: 'URL del retrato',
       sectionPersonal: 'Tus datos',
       showInSignature: 'Mostrar en la firma',
       name: 'Nombre',
@@ -581,8 +573,7 @@
       topNone: 'Geen',
       topHeader: 'Headerafbeelding',
       topPortrait: 'Portret',
-      headerUrl: 'URL headerafbeelding',
-      imageUrlHint: '* Upload een afbeelding of voeg een link in naar een voor jullie beschikbare afbeelding op het web.',
+      uploadHint: 'JPG, PNG, GIF of WebP, max. 2 MB.',
       uploadBtn: 'Afbeelding uploaden',
       uploading: 'Bezig met uploaden …',
       uploadDone: 'Afbeelding geüpload',
@@ -591,7 +582,6 @@
       uploadErrorLimit: 'Te veel uploads — probeer het over een minuut opnieuw.',
       uploadError: 'Uploaden mislukt — probeer het opnieuw.',
       headerHint: 'Grafiek max. <strong>240 px</strong> breed aanleveren — belangrijk voor weergave in Gmail- en Outlook-apps.',
-      photoUrl: 'URL portret',
       sectionPersonal: 'Jouw gegevens',
       showInSignature: 'Tonen in handtekening',
       name: 'Naam',
@@ -696,8 +686,7 @@
       topNone: 'None',
       topHeader: 'Header image',
       topPortrait: 'Portrait',
-      headerUrl: 'Header image URL',
-      imageUrlHint: '* Upload an image or paste a link to a web-accessible image of yours.',
+      uploadHint: 'JPG, PNG, GIF or WebP, max. 2 MB.',
       uploadBtn: 'Upload image',
       uploading: 'Uploading …',
       uploadDone: 'Image uploaded',
@@ -706,7 +695,6 @@
       uploadErrorLimit: 'Too many uploads — please try again in a minute.',
       uploadError: 'Upload failed — please try again.',
       headerHint: 'Create the graphic at max. <strong>240 px</strong> wide — important for Gmail and Outlook apps.',
-      photoUrl: 'Portrait URL',
       sectionPersonal: 'Your details',
       showInSignature: 'Show in signature',
       name: 'Name',
@@ -1991,14 +1979,6 @@
   fields.topImagePortrait.addEventListener('change', toggleTopImage);
   fields.socialFacebook.addEventListener('change', toggleSocialFields);
   fields.socialInstagram.addEventListener('change', toggleSocialFields);
-  fields.photo.addEventListener('paste', function () {
-    setTimeout(scheduleUpdate, 0);
-  });
-  fields.photo.addEventListener('change', scheduleUpdate);
-  fields.header.addEventListener('paste', function () {
-    setTimeout(scheduleUpdate, 0);
-  });
-  fields.header.addEventListener('change', scheduleUpdate);
   copyBtn.addEventListener('click', copy);
   document.getElementById('html-btn').addEventListener('click', downloadHtml);
   document.getElementById('thunderbird-btn').addEventListener('click', downloadForThunderbird);
