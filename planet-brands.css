@@ -1148,6 +1148,8 @@
     padding: var(--half-module) var(--margin) var(--module);  /* oben halb: Header und Panel sind eine Fläche, Rest liefert die Nav-Höhe */
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--gutter);
   }
+  /* Breitere Hauptspalte (1 : 2), z. B. Freigabe-Menü mit langen Punkten und Kennzahlen rechts */
+  .mega-menu__inner.--wide-main { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   /* Hauptpunkte: groß; Hover und aktive Seite in Grün (wie Nav-Links, ohne Unterstreichung) */
   .mega-menu__main { display: flex; flex-direction: column; gap: calc(var(--base) * 0.5); padding-right: var(--gutter); border-right: 1px solid var(--border-light); }  /* Abstand wie Zeilen rechts */
   .mega-menu__main a {
