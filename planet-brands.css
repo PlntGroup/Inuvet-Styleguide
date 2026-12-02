@@ -808,6 +808,21 @@
     border-bottom-color: transparent;
     color: var(--header-transparent-fg, var(--bg));
   }
+  /* Optional „Verlauf oben“ (.site-nav.--scrim, Header-Einstellung): dunkler Verlauf hinter der transparenten
+     Navigation, damit helle Schrift auf hellen Hero-Bildern lesbar bleibt. Stärke über --nav-scrim (Standard 40 %).
+     Nur sichtbar, solange die Navigation transparent über dem Hero liegt. */
+  .site-nav.--scrim::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--nav-height) * 1.75);
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--fg) var(--nav-scrim, 40%), transparent), transparent);
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity var(--anim-fast);
+  }
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero.--scrim::before { opacity: 1; }
   body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-left > a,
   body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-item__trigger,
   body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .btn.--icon,
