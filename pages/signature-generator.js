@@ -22,6 +22,12 @@
   var IMPRESSUM_LABEL = 'Imprint';
   var SURVEY_BASE_URL = 'https://inuvet-com.my.site.com/externalcomunity/survey/runtimeApp.app'
     + '?invitationId=0KiS7000000lLNZ&surveyName=fan_o_meter&UUID=e2c9e4c9-3623-411a-ae7f-076ea4bf0172';
+  // Cloudflare Worker, see workers/signatur-upload/
+  var UPLOAD_ENDPOINT = 'https://inuvet-signatur-upload.plntgroup.workers.dev';
+  var UPLOAD_MAX_BYTES = 2 * 1024 * 1024;
+  var UPLOAD_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+  var PORTRAIT_UPLOAD_SIZE = 160;
+  var HEADER_UPLOAD_MAX_WIDTH = 480;
   var BRANDS = {
     inuvet: {
       logoUrl: LOGO_URL,
@@ -116,7 +122,14 @@
       topHeader: 'Header-Bild',
       topPortrait: 'Portrait',
       headerUrl: 'Header-Bild-URL',
-      imageUrlHint: '* Link zu einem im Web verfügbaren Bild von euch einfügen.',
+      imageUrlHint: '* Bild hochladen oder Link zu einem im Web verfügbaren Bild von euch einfügen.',
+      uploadBtn: 'Bild hochladen',
+      uploading: 'Wird hochgeladen …',
+      uploadDone: 'Bild hochgeladen',
+      uploadErrorSize: 'Bild ist zu groß (max. 2 MB).',
+      uploadErrorType: 'Bitte ein JPG, PNG, GIF oder WebP wählen.',
+      uploadErrorLimit: 'Zu viele Uploads — bitte in einer Minute erneut versuchen.',
+      uploadError: 'Upload fehlgeschlagen — bitte erneut versuchen.',
       headerHint: 'Grafik max. <strong>240 px</strong> breit anlegen — wichtig für die Darstellung in Gmail- und Outlook-Apps.',
       photoUrl: 'Portrait-URL',
       sectionPersonal: 'Deine Angaben',
@@ -224,7 +237,14 @@
       topHeader: 'Image d’en-tête',
       topPortrait: 'Portrait',
       headerUrl: 'URL de l’image d’en-tête',
-      imageUrlHint: '* Insérez le lien vers une image de vous accessible sur le web.',
+      imageUrlHint: '* Téléversez une image ou insérez le lien vers une image de vous accessible sur le web.',
+      uploadBtn: 'Téléverser une image',
+      uploading: 'Téléversement …',
+      uploadDone: 'Image téléversée',
+      uploadErrorSize: 'Image trop lourde (max. 2 Mo).',
+      uploadErrorType: 'Veuillez choisir un fichier JPG, PNG, GIF ou WebP.',
+      uploadErrorLimit: 'Trop de téléversements — réessayez dans une minute.',
+      uploadError: 'Échec du téléversement — veuillez réessayer.',
       headerHint: 'Créer le graphique avec max. <strong>240 px</strong> de largeur — important pour Gmail et Outlook (apps).',
       photoUrl: 'URL du portrait',
       sectionPersonal: 'Vos coordonnées',
@@ -332,7 +352,14 @@
       topHeader: 'Immagine header',
       topPortrait: 'Ritratto',
       headerUrl: 'URL immagine header',
-      imageUrlHint: '* Inserite il link a un’immagine vostra disponibile sul web.',
+      imageUrlHint: '* Caricate un’immagine o inserite il link a un’immagine vostra disponibile sul web.',
+      uploadBtn: 'Carica immagine',
+      uploading: 'Caricamento …',
+      uploadDone: 'Immagine caricata',
+      uploadErrorSize: 'Immagine troppo grande (max. 2 MB).',
+      uploadErrorType: 'Scegliete un file JPG, PNG, GIF o WebP.',
+      uploadErrorLimit: 'Troppi caricamenti — riprovate tra un minuto.',
+      uploadError: 'Caricamento non riuscito — riprovate.',
       headerHint: 'Creare la grafica con max. <strong>240 px</strong> di larghezza — importante per Gmail e Outlook (app).',
       photoUrl: 'URL ritratto',
       sectionPersonal: 'I tuoi dati',
@@ -440,7 +467,14 @@
       topHeader: 'Imagen de cabecera',
       topPortrait: 'Retrato',
       headerUrl: 'URL de la imagen de cabecera',
-      imageUrlHint: '* Insertad el enlace a una imagen vuestra disponible en la web.',
+      imageUrlHint: '* Subid una imagen o insertad el enlace a una imagen vuestra disponible en la web.',
+      uploadBtn: 'Subir imagen',
+      uploading: 'Subiendo …',
+      uploadDone: 'Imagen subida',
+      uploadErrorSize: 'Imagen demasiado grande (máx. 2 MB).',
+      uploadErrorType: 'Elegid un archivo JPG, PNG, GIF o WebP.',
+      uploadErrorLimit: 'Demasiadas subidas — volved a intentarlo en un minuto.',
+      uploadError: 'Error al subir — volved a intentarlo.',
       headerHint: 'Crear el gráfico con máx. <strong>240 px</strong> de ancho — importante para Gmail y Outlook (apps).',
       photoUrl: 'URL del retrato',
       sectionPersonal: 'Tus datos',
@@ -548,7 +582,14 @@
       topHeader: 'Headerafbeelding',
       topPortrait: 'Portret',
       headerUrl: 'URL headerafbeelding',
-      imageUrlHint: '* Voeg een link in naar een voor jullie beschikbare afbeelding op het web.',
+      imageUrlHint: '* Upload een afbeelding of voeg een link in naar een voor jullie beschikbare afbeelding op het web.',
+      uploadBtn: 'Afbeelding uploaden',
+      uploading: 'Bezig met uploaden …',
+      uploadDone: 'Afbeelding geüpload',
+      uploadErrorSize: 'Afbeelding is te groot (max. 2 MB).',
+      uploadErrorType: 'Kies een JPG-, PNG-, GIF- of WebP-bestand.',
+      uploadErrorLimit: 'Te veel uploads — probeer het over een minuut opnieuw.',
+      uploadError: 'Uploaden mislukt — probeer het opnieuw.',
       headerHint: 'Grafiek max. <strong>240 px</strong> breed aanleveren — belangrijk voor weergave in Gmail- en Outlook-apps.',
       photoUrl: 'URL portret',
       sectionPersonal: 'Jouw gegevens',
@@ -656,7 +697,14 @@
       topHeader: 'Header image',
       topPortrait: 'Portrait',
       headerUrl: 'Header image URL',
-      imageUrlHint: '* Paste a link to a web-accessible image of yours.',
+      imageUrlHint: '* Upload an image or paste a link to a web-accessible image of yours.',
+      uploadBtn: 'Upload image',
+      uploading: 'Uploading …',
+      uploadDone: 'Image uploaded',
+      uploadErrorSize: 'Image is too large (max. 2 MB).',
+      uploadErrorType: 'Please choose a JPG, PNG, GIF or WebP file.',
+      uploadErrorLimit: 'Too many uploads — please try again in a minute.',
+      uploadError: 'Upload failed — please try again.',
       headerHint: 'Create the graphic at max. <strong>240 px</strong> wide — important for Gmail and Outlook apps.',
       photoUrl: 'Portrait URL',
       sectionPersonal: 'Your details',
@@ -1793,6 +1841,141 @@
     downloadFile(doc, filename);
   }
 
+  function loadImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        resolve(img);
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('type'));
+      };
+      img.src = url;
+    });
+  }
+
+  function canvasToBlob(canvas, type, quality) {
+    return new Promise(function (resolve, reject) {
+      canvas.toBlob(function (blob) {
+        if (blob) resolve(blob);
+        else reject(new Error('upload'));
+      }, type, quality);
+    });
+  }
+
+  // GIFs stay untouched so header animations survive.
+  function prepareImage(file, target) {
+    if (file.type === 'image/gif') return Promise.resolve(file);
+
+    return loadImage(file).then(function (img) {
+      var canvas = document.createElement('canvas');
+      var ctx = canvas.getContext('2d');
+      var w = img.naturalWidth;
+      var h = img.naturalHeight;
+
+      if (target === 'photo') {
+        var side = Math.min(w, h);
+        var size = Math.min(side, PORTRAIT_UPLOAD_SIZE);
+        canvas.width = size;
+        canvas.height = size;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+        ctx.drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, size, size);
+        return canvasToBlob(canvas, 'image/jpeg', 0.85);
+      }
+
+      var scale = Math.min(1, HEADER_UPLOAD_MAX_WIDTH / w);
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+      var keepPng = file.type === 'image/png';
+      if (!keepPng) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return keepPng ? canvasToBlob(canvas, 'image/png') : canvasToBlob(canvas, 'image/jpeg', 0.85);
+    });
+  }
+
+  function setUploadStatus(statusEl, text, isError) {
+    statusEl.textContent = text || '';
+    statusEl.classList.toggle('--error', !!isError);
+  }
+
+  function uploadErrorText(code) {
+    var ui = currentUi();
+    if (code === 'size') return ui.uploadErrorSize;
+    if (code === 'type') return ui.uploadErrorType;
+    if (code === 'limit') return ui.uploadErrorLimit;
+    return ui.uploadError;
+  }
+
+  function uploadImage(target, file, button, statusEl) {
+    var ui = currentUi();
+    if (UPLOAD_TYPES.indexOf(file.type) === -1) {
+      setUploadStatus(statusEl, ui.uploadErrorType, true);
+      return;
+    }
+
+    button.disabled = true;
+    setUploadStatus(statusEl, ui.uploading, false);
+
+    prepareImage(file, target)
+      .then(function (blob) {
+        if (blob.size > UPLOAD_MAX_BYTES) throw new Error('size');
+        return fetch(UPLOAD_ENDPOINT + '/upload', {
+          method: 'POST',
+          headers: { 'Content-Type': blob.type },
+          body: blob,
+        });
+      })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (res.status === 429) throw new Error('limit');
+          if (!res.ok || !data.url) throw new Error(data.error || 'upload');
+          return data.url;
+        });
+      })
+      .then(function (url) {
+        fields[target].value = url;
+        updateNow();
+        setUploadStatus(statusEl, currentUi().uploadDone, false);
+        showToast(currentUi().uploadDone, 'success');
+      })
+      .catch(function (err) {
+        var text = uploadErrorText(err && err.message);
+        setUploadStatus(statusEl, text, true);
+        showToast(text, 'error');
+      })
+      .then(function () {
+        button.disabled = false;
+      });
+  }
+
+  function initUploads() {
+    document.querySelectorAll('[data-upload-target]').forEach(function (button) {
+      var target = button.getAttribute('data-upload-target');
+      var wrap = button.closest('.sig-upload');
+      if (!UPLOAD_ENDPOINT) {
+        wrap.hidden = true;
+        return;
+      }
+      var input = wrap.querySelector('.sig-upload__input');
+      var statusEl = wrap.querySelector('.sig-upload__status');
+      button.addEventListener('click', function () {
+        input.click();
+      });
+      input.addEventListener('change', function () {
+        var file = input.files && input.files[0];
+        input.value = '';
+        if (file) uploadImage(target, file, button, statusEl);
+      });
+    });
+  }
+
   document.getElementById('sig-form').addEventListener('input', scheduleUpdate);
   localeSelect.addEventListener('change', function () {
     applyLocale(localeSelect.value);
@@ -1819,6 +2002,7 @@
   copyBtn.addEventListener('click', copy);
   document.getElementById('html-btn').addEventListener('click', downloadHtml);
   document.getElementById('thunderbird-btn').addEventListener('click', downloadForThunderbird);
+  initUploads();
 
   applyLocale(localeSelect.value || 'de');
 })();

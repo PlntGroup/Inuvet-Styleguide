@@ -19,6 +19,30 @@
   display: none;
 }
 
+.sig-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--base) * 0.5) var(--half-module);
+  margin-top: calc(var(--half-module) * 0.5);
+}
+
+.sig-upload[hidden] {
+  display: none;
+}
+
+.sig-upload .btn {
+  flex: 0 0 auto;
+}
+
+.sig-upload__status {
+  margin: 0;
+}
+
+.sig-upload__status.--error {
+  color: var(--color-error);
+}
+
 .sig-brand-options {
   display: flex;
   flex-direction: column;
