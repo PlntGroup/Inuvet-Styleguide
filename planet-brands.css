@@ -6657,7 +6657,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   /* Variante dunkel (sie wird gewählt), Preis bleibt über .cart-item__variant gedämpft */
   .variant-pick__rows .summary-line { align-items: center; gap: var(--half-module); font-size: var(--text-sm); color: var(--fg); }
   .variant-pick__rows .summary-line:last-of-type { border-bottom: 1px dashed var(--border-light); padding-bottom: calc(var(--base) * 0.75); }
-  .variant-pick__rows .form-field.--sm { margin-bottom: 0; width: 9rem; }
+  .variant-pick__rows .form-field.--sm { margin-bottom: 0; width: 7.5rem; }  /* passt für „Unbegrenzt“ */
   .variant-pick__rows .form-field.--settled select { color: var(--fg-muted); }
   .variant-pick__label,
   .pdp__type-label:has(.form-icon) { display: inline-flex; align-items: center; gap: calc(var(--base) * 0.5); }
