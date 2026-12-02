@@ -7774,6 +7774,10 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
      Anker-Links auf h2-IDs · aktiver Abschnitt via initArticleToc() (planet-brands.js, Scrollspy).
      Nur Desktop — auf Mobile wird die Sidebar zur Kopfzeile, das TOC entfällt. */
   .article-toc { display: flex; flex-direction: column; }
+  /* Große Bildschirme: Inhaltsnavigation nicht über die ganze Sidebar-Spalte (Linien bleiben kurz) */
+  @media (min-width: 1280px) {
+    .article-toc { max-width: calc(var(--module) * 6); }
+  }
   .article__tags + .article-toc { margin-top: var(--half-module); }
   .article-toc a,
   .article-toc a:visited {
