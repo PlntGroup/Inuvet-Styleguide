@@ -1191,9 +1191,7 @@
   .mega-menu__cats > .mega-menu__label { grid-column: 1 / -1; margin-top: 0; margin-bottom: 0; }  /* schlägt .section-label (steht später) */
   /* Freie Inhalte statt Einträgen (Text, Kennzahlen, Buttons) als .flow-Block: Abstand zur Label-Linie */
   .mega-menu__cats > .flow { padding-top: var(--half-module); }
-  /* Kennzahl: Label, Zahl und Link eng als eine Einheit */
-  .mega-menu__cats > .flow > .label-caps + .h2 { --flow-space: calc(var(--base) * 0.25); }
-  .mega-menu__cats > .flow > .h2 + .btn { --flow-space: calc(var(--base) * 0.25); }
+  /* Kennzahlen: .flow.stat (eng als Einheit, siehe .stat) */
   /* Verlinkte Kennzahl (z. B. Provision): Textfarbe, Hover Grün wie die Hauptpunkte */
   .mega-menu__value { color: var(--fg); text-decoration: none; transition: color var(--anim-fast); }
   .mega-menu__value:hover { color: var(--green); }
@@ -4397,6 +4395,22 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
 
   /* ─── Label Caps — kompaktes Uppercase-Label ohne Border/Padding (z.B. Varianten, Filter) ─── */
   .label-caps { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg-muted); }
+
+  /* ─── Kennzahl (.stat) ───
+     .flow.stat: .label-caps + Zahl (.h1 / .h2) + Hinweis (.form-hint) oder Link (.btn.--ghost.--sm), eng als eine Einheit.
+     .stat-grid: mehrere Kennzahlen nebeneinander (--stat-cols, Standard 3); untereinander (mobil) ein Modul Abstand,
+     damit klar bleibt, was wozu gehört. Beispiele: Freigabe-Megamenü, Provisionsseite. */
+  .stat.flow > * + *,
+  .stat.flow > * + :is(.form-hint, .btn),
+  .stat.flow > .label-caps + :is(h1, h2, h3, h4, h5, h6) { --flow-space: calc(var(--base) * 0.25); }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--stat-cols, 3), minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+  @media (max-width: 767px) {
+    .stat-grid { grid-template-columns: 1fr; row-gap: var(--module); }
+  }
 
   /* ─── Check List + CMS-Aufzählungen (.rte ul) ───
      Plus-Kreuz (add_cross) per ::before — auch Händler-HTML ohne Icon-Markup. */
