@@ -66,7 +66,7 @@
           <div class="flow">
             <h2 class="section-label --sub">Versand an diese Adresse</h2>
             <p>Tierarztpraxis am Kiez - Urs Umsatz<br>Analweg 1<br><span data-country-text="DE">22224 Berlin<br>Deutschland</span><span data-country-text="CH" hidden>8001 Zürich<br>Schweiz</span></p>
-            <p><a href="#">Adresse ändern? Kontaktiere uns</a></p>
+            <p class="text-sm"><a href="#">Adresse ändern? Kontaktiere uns</a></p>
           </div>
 
           <div data-hide="error">
@@ -82,12 +82,6 @@
             </div>
             <p class="form-field__error" id="invoice-email-msg">Gib eine gültige E-Mail-Adresse ein.</p>
           </div>
-
-          <nav class="link-stack" aria-label="Weiteres">
-            <a href="../index.html">Zurück zur Startseite</a>
-            <a href="#">Rückgabe- und Rückerstattungsrichtlinien</a>
-            <a href="#">Versandbedingungen &amp; Lieferzeiten</a>
-          </nav>
         </div>
 
         <aside class="checkout__sidebar">
@@ -210,7 +204,8 @@
                   <div class="progress-bar" role="progressbar" aria-label="Restguthaben" aria-valuemin="0" aria-valuemax="58.40" aria-valuenow="19.40" data-credit-bar><span class="progress-bar__fill" style="width: 33%" data-credit-fill></span></div>
                 </div>
                 <div class="notice__actions">
-                  <button type="button" class="btn --secondary --sm" onclick="openModal('creditModal')">Gratisprodukte auswählen</button>
+                  <!-- Nach einer Auswahl heißt der Button „Auswahl ändern“ -->
+                  <button type="button" class="btn --secondary --sm" onclick="openModal('creditModal')"><span data-credit-label="choose">Gratisprodukte auswählen</span><span data-credit-label="change" hidden>Auswahl ändern</span></button>
                 </div>
               </div>
               <div id="creditLines"></div>
@@ -535,6 +530,8 @@
         <div>
           <p class="cart-item__name"></p>
           <div class="cart-item__variant"></div>
+          <!-- Zurück zur Auswahl (Guthaben- oder Geschenk-Dialog) -->
+          <button type="button" class="order-item__link" hidden>Ändern</button>
         </div>
       </div>
       <div class="cart-item__bottom">
@@ -714,14 +711,14 @@ function applyGift() {
   if (!gift) { document.querySelector('[data-gift-error]').hidden = false; return; }
   var box = document.getElementById('giftLine');
   box.innerHTML = '';
-  box.appendChild(freeLine({ name: gift.dataset.gift, variant: 'Rabattcode GESCHENK · ' + gift.dataset.giftVariant, img: gift.dataset.giftImg }, 1));
+  box.appendChild(freeLine({ name: gift.dataset.gift, variant: 'Rabattcode GESCHENK · ' + gift.dataset.giftVariant, img: gift.dataset.giftImg }, 1, 'giftModal'));
   box.hidden = false;
   document.querySelector('[data-free-count]').textContent = '5';
   closeModal('giftModal');
 }
 
 /* ─── Guthaben einlösen ─── */
-function freeLine(p, qty) {
+function freeLine(p, qty, change) {
   var node = document.getElementById('freeLineTpl').content.firstElementChild.cloneNode(true);
   var thumb = node.querySelector('.product-thumb');
   if (p.img) { var img = thumb.querySelector('img'); img.src = IMG + p.img; img.alt = p.name; }
@@ -729,6 +726,11 @@ function freeLine(p, qty) {
   node.querySelector('.cart-item__name').textContent = p.name;
   node.querySelector('.cart-item__variant').textContent = p.variant;
   node.querySelector('.cart-item__qty-text').textContent = 'Menge: ' + qty;
+  if (change) {
+    var link = node.querySelector('.order-item__link');
+    link.hidden = false;
+    link.onclick = function () { openModal(change); };
+  }
   return node;
 }
 function renderCreditList() {
@@ -816,7 +818,10 @@ function renderCreditSummary() {
       name: x.product.name + (x.group.label ? ' ' + x.group.label : ''),
       variant: 'Provision als Naturalrabatt · ' + x.v.size,
       img: x.product.img
-    }, qty));
+    }, qty, 'creditModal'));
+  });
+  document.querySelectorAll('[data-credit-label]').forEach(function (l) {
+    l.hidden = l.getAttribute('data-credit-label') !== (used > 0 ? 'change' : 'choose');
   });
   document.querySelectorAll('[data-credit-used]').forEach(function (el) { el.textContent = money(used); });
   document.querySelector('[data-credit-left]').textContent = money(left);
