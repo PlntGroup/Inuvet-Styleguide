@@ -6643,6 +6643,36 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .product-thumb-wrap .badge.--free { white-space: nowrap; }
   /* Counter-Zeile: .qty-selector --sm + optionaler Inline-Badge          */
   .cart-item__counter { display: flex; align-items: center; gap: calc(var(--base) * 0.5); }
+
+  /* ─── Produkt mit Varianten (.variant-pick) ───
+     Freigabe ausstellen, Guthaben-Dialog im Checkout: eine Karte je Produktfamilie. Kopf wie eine Warenkorb-Position
+     (.cart-item: Packshot, Titel, Unterzeile), darunter .variant-pick__rows mit je Variante einer .summary-line:
+     .variant-pick__label („[Form-Icon] Form · Größe“) links, rechts .cart-item__counter (Preis + Auswahl oder Zähler).
+     Linien überall: Block oben und unten mit derselben gestrichelten Linie wie zwischen den Zeilen. */
+  .variant-pick .cart-item { padding: 0; border-bottom: none; }
+  @media (min-width: 768px) {
+    .variant-pick .cart-item__name { font-size: var(--text-m); line-height: var(--lh-h3); }
+  }
+  .variant-pick__rows { margin-top: var(--half-module); border-top: 1px dashed var(--border-light); }
+  /* Variante dunkel (sie wird gewählt), Preis bleibt über .cart-item__variant gedämpft */
+  .variant-pick__rows .summary-line { align-items: center; gap: var(--half-module); font-size: var(--text-sm); color: var(--fg); }
+  .variant-pick__rows .summary-line:last-of-type { border-bottom: 1px dashed var(--border-light); padding-bottom: calc(var(--base) * 0.75); }
+  .variant-pick__rows .form-field.--sm { margin-bottom: 0; width: 9rem; }
+  .variant-pick__rows .form-field.--settled select { color: var(--fg-muted); }
+  .variant-pick__label,
+  .pdp__type-label:has(.form-icon) { display: inline-flex; align-items: center; gap: calc(var(--base) * 0.5); }
+  .variant-pick__label [data-slot="icon"]:empty { display: none; }
+  /* Form-Icon (Darreichungsform, Icon_Form_*): CSS-Mask in Textfarbe, immer zusätzlich zum Wort.
+     Form aus der Darreichungs-Option, bei Einzelformen aus dem Produktnamen. */
+  .form-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: currentColor;
+    -webkit-mask: no-repeat center / contain;
+    mask: no-repeat center / contain;
+  }
   /* Naturalrabatt-Upsell — zentriert auf unterer border-bottom (volle Grid-Breite) */
   .cart-item:has(.cart-item__tier-hint) {
     position: relative;

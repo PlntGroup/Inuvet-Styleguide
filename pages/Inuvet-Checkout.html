@@ -542,23 +542,25 @@
   </div>
 </template>
 
-<!-- Vorlagen: Produkt und Variante im Guthaben-Dialog -->
+<!-- Vorlagen: Produkt und Variante im Guthaben-Dialog — Muster „Produkt mit Varianten“ (.variant-pick, wie Freigabe ausstellen):
+     eine Karte je Produktfamilie, Kopf wie eine Warenkorb-Position, je Variante eine Zeile „[Form-Icon] Form · Größe“ -->
 <template id="creditProductTpl">
-  <div class="flow mb-1" data-credit-product>
-    <div class="tile__image-wrap">
-      <div class="floating-meta"></div>
-      <div class="tile__image --wide"><img src="" alt=""></div>
+  <div class="variant-pick mb-1" data-credit-product>
+    <div class="cart-item">
+      <div class="product-thumb-wrap"><div class="product-thumb"><img src="" alt=""></div></div>
+      <div class="cart-item__info">
+        <div class="cart-item__top"><div>
+          <p class="cart-item__name"></p>
+          <div class="cart-item__variant"></div>
+        </div></div>
+      </div>
     </div>
-  </div>
-</template>
-<template id="creditGroupTpl">
-  <div>
-    <p class="cart-item__name"></p>
+    <div class="variant-pick__rows"></div>
   </div>
 </template>
 <template id="creditVariantTpl">
   <div class="summary-line" data-credit-variant>
-    <span data-v-size></span>
+    <span class="variant-pick__label"><span data-v-size></span></span>
     <div class="cart-item__counter">
       <span class="cart-item__variant"><s data-v-price></s></span>
       <div class="qty-selector --sm" aria-label="Menge">
@@ -733,6 +735,24 @@ function freeLine(p, qty, change) {
   }
   return node;
 }
+/* Darreichungsform → Form-Icon (wie Theme-Snippet form-icon); unbekannt → kein Icon */
+function formIcon(form) {
+  var k = (form || '').toLowerCase(), f = '';
+  if (k.indexOf('sachet') > -1) f = 'Sachet';
+  else if (k.indexOf('tablet') > -1) f = 'Tablette_ganz';
+  else if (k.indexOf('pulver') > -1) f = 'Pulver';
+  else if (k.indexOf('pellet') > -1) f = 'Pellets';
+  else if (/salbe|creme|paste/.test(k)) f = 'Salbe';
+  else if (k.indexOf('spray') > -1) f = 'Spray';
+  else if (/öl|fluid|tropfen|lösung|flüssig|sirup|suspension/.test(k)) f = 'Flüssigkeit';
+  if (!f) return null;
+  var s = document.createElement('span');
+  s.className = 'form-icon';
+  s.setAttribute('aria-hidden', 'true');
+  var url = "url('../assets/brands/inuvet/icons/Icon_Form_" + f + ".svg')";
+  s.style.webkitMaskImage = url; s.style.maskImage = url;
+  return s;
+}
 function renderCreditList() {
   var list = document.getElementById('creditList');
   list.innerHTML = '';
@@ -743,22 +763,21 @@ function renderCreditList() {
     if (!groups.length) return;   // keine Variante im Rahmen des Guthabens → Produkt entfällt
     var prod = document.getElementById('creditProductTpl').content.firstElementChild.cloneNode(true);
     prod.dataset.name = p.name.toLowerCase();
-    // Labels wie Produktkarte / PDP: Kategorie (Farbe über data-cat), Sale „%“, „Produktfamilie“
-    var meta = prod.querySelector('.floating-meta');
-    if (p.cat) { var bc = document.createElement('div'); bc.className = 'badge'; bc.dataset.cat = p.cat; bc.textContent = p.catLabel; meta.appendChild(bc); }
-    if (p.sale) { var bs = document.createElement('div'); bs.className = 'badge --sale'; bs.textContent = '%'; meta.appendChild(bs); }
-    if (p.family) { var bf = document.createElement('div'); bf.className = 'badge'; bf.textContent = 'Produktfamilie'; meta.appendChild(bf); }
-    if (!meta.children.length) meta.remove();
-    var pic = prod.querySelector('.tile__image');
+    prod.querySelector('.cart-item__name').textContent = p.name;
+    prod.querySelector('.cart-item__variant').textContent = p.catLabel || '';
+    var pic = prod.querySelector('.product-thumb');
     if (p.img) { var img = pic.querySelector('img'); img.src = IMG + p.img; img.alt = p.name; }
     else { pic.innerHTML = ''; pic.classList.add('placeholder-bg'); pic.setAttribute('role', 'img'); pic.setAttribute('aria-label', p.name); }
+    var rows = prod.querySelector('.variant-pick__rows');
     groups.forEach(function (g) {
-      var grp = document.getElementById('creditGroupTpl').content.firstElementChild.cloneNode(true);
-      grp.querySelector('.cart-item__name').textContent = p.name + (g.label ? ' ' + g.label : '');
       g.variants.forEach(function (v) {
         var row = document.getElementById('creditVariantTpl').content.firstElementChild.cloneNode(true);
         row.dataset.id = v.id;
-        row.querySelector('[data-v-size]').textContent = v.size;
+        // Mehrere Darreichungsformen: „[Icon] Form · Größe“; nur eine Form: „[Icon] Größe“, Icon aus Form bzw. Produktname
+        var multi = p.groups.length > 1 && g.label;
+        row.querySelector('[data-v-size]').textContent = multi ? g.label + ' · ' + v.size : v.size;
+        var icon = formIcon(g.label || p.name);
+        if (icon) row.querySelector('.variant-pick__label').prepend(icon);
         row.querySelector('[data-v-price]').textContent = money(v.price);
         row.querySelectorAll('[data-step]').forEach(function (b) {
           b.addEventListener('click', function () {
@@ -770,9 +789,8 @@ function renderCreditList() {
             syncCreditModal();
           });
         });
-        grp.appendChild(row);
+        rows.appendChild(row);
       });
-      prod.appendChild(grp);
     });
     list.appendChild(prod);
   });
