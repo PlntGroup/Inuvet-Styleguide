@@ -6676,6 +6676,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .variant-pick__rows .form-field.--settled select { color: var(--fg-muted); }
   .variant-pick__label,
   .pdp__type-label:has(.form-icon) { display: inline-flex; align-items: center; gap: calc(var(--base) * 0.5); }
+  .variant-pick__label [data-slot="icon"] { display: inline-flex; }  /* Icon im Platzhalter mittig wie ohne */
   .variant-pick__label [data-slot="icon"]:empty { display: none; }
   /* Form-Icon (Darreichungsform, Icon_Form_*): CSS-Mask in Textfarbe, immer zusätzlich zum Wort.
      Form aus der Darreichungs-Option, bei Einzelformen aus dem Produktnamen. */

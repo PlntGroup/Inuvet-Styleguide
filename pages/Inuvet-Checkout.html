@@ -744,7 +744,7 @@ function formIcon(form) {
   else if (k.indexOf('pellet') > -1) f = 'Pellets';
   else if (/salbe|creme|paste/.test(k)) f = 'Salbe';
   else if (k.indexOf('spray') > -1) f = 'Spray';
-  else if (/öl|fluid|tropfen|lösung|flüssig|sirup|suspension/.test(k)) f = 'Flüssigkeit';
+  else if (/öl|fluid|emulsion|lotion|tropfen|lösung|flüssig|sirup|suspension/.test(k)) f = 'Flüssigkeit';
   if (!f) return null;
   var s = document.createElement('span');
   s.className = 'form-icon';
