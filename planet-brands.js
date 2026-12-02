@@ -413,6 +413,58 @@ function initMediaVideo(root) {
 
 document.addEventListener('DOMContentLoaded', initMediaVideo);
 
+/** Kennzahl zählt hoch: [data-count-up] auf der Zahl (z. B. .stat .h1). Liest den fertigen Text („€58,40“, „3“,
+   „1.280 €“) und zählt beim ersten Sichtbarwerden von 0 auf den Wert (900 ms, ease-out), im selben Format
+   (Präfix, Suffix, Dezimalstellen, Tausendertrenner). Am Ende steht exakt der Originaltext.
+   Keine Animation bei prefers-reduced-motion. Nicht in ausgeblendeten Panels (Mega-Menü) einsetzen.
+   [PORTABEL → Theme] */
+function initCountUp(root) {
+  const scope = root && root.querySelectorAll ? root : document;
+  const els = scope.querySelectorAll('[data-count-up]:not([data-count-up-ready])');
+  if (!els.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      runCountUp(e.target);
+    });
+  }, { threshold: 0.4 });
+  els.forEach(el => { el.setAttribute('data-count-up-ready', ''); io.observe(el); });
+}
+
+function runCountUp(el) {
+  const text = el.textContent.trim();
+  const m = text.match(/^(\D*?)(\d[\d.,\s ]*\d|\d)(\D*)$/);
+  if (!m) return;
+  const prefix = m[1], num = m[2], suffix = m[3];
+  const decMatch = num.match(/([.,])(\d{1,2})$/);
+  const decSep = decMatch ? decMatch[1] : '';
+  const decimals = decMatch ? decMatch[2].length : 0;
+  const intPart = decMatch ? num.slice(0, -decMatch[0].length) : num;
+  const thouMatch = intPart.match(/[.,\s ]/);
+  const thouSep = thouMatch ? thouMatch[0] : '';
+  const target = Number(num.replace(/\D/g, '')) / Math.pow(10, decimals);
+  if (!isFinite(target) || target === 0) return;
+  const format = v => {
+    const parts = v.toFixed(decimals).split('.');
+    const int = thouSep ? parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, thouSep) : parts[0];
+    return prefix + int + (decimals ? decSep + parts[1] : '') + suffix;
+  };
+  const duration = 900;
+  const start = performance.now();
+  const step = now => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = t < 1 ? format(target * eased) : text;
+    if (t < 1) requestAnimationFrame(step);
+  };
+  el.textContent = format(0);
+  requestAnimationFrame(step);
+}
+
+document.addEventListener('DOMContentLoaded', () => initCountUp());
+
 /* ═══════════════════════════════════════════════════════
    PDP STICKY ATC (Mobile + Desktop)
    [PORTABEL → Theme]

@@ -1722,12 +1722,13 @@
       <table class="spec-table">
         <tr><th><code>.flow.stat</code></th><td><code>.label-caps</code> + Zahl (<code>.h1</code> / <code>.h2</code>) + Hinweis (<code>.form-hint</code>) oder Link (<code>.btn.--ghost.--sm</code>) · eng als Einheit (<code>--base × 0.25</code>)</td></tr>
         <tr><th><code>.stat-grid</code></th><td>Mehrere Kennzahlen nebeneinander · <code>--stat-cols</code> (Standard 3) · Abstand <code>--gutter</code> · mobil untereinander mit <code>--module</code> Abstand, damit klar bleibt, was wozu gehört · Freigabe-Megamenü, Provisionsseite</td></tr>
+        <tr><th><code>[data-count-up]</code></th><td>Optional auf der Zahl: zählt beim ersten Sichtbarwerden von 0 hoch (900 ms, ease-out), im Format des Textes (Präfix, Suffix, Dezimalstellen, Trenner) · nicht bei <code>prefers-reduced-motion</code> · nicht in ausgeblendeten Panels (Mega-Menü) · JS <code>initCountUp()</code></td></tr>
       </table>
       <div class="sg-demo">
         <div class="stat-grid">
-          <div class="flow stat"><p class="label-caps">Jetzt verfügbar</p><p class="h1">€58,40</p><p class="form-hint">Guthaben für Gratisprodukte</p></div>
-          <div class="flow stat"><p class="label-caps">Bevorstehende Provision</p><p class="h1">€29,02</p><p class="form-hint">wird am 01.01.2027 ausgezahlt</p></div>
-          <div class="flow stat"><p class="label-caps">Bisher erhalten</p><p class="h1">€176,68</p><p class="form-hint">€51,88 überwiesen · €124,80 als Gratisprodukte</p></div>
+          <div class="flow stat"><p class="label-caps">Jetzt verfügbar</p><p class="h1" data-count-up>€58,40</p><p class="form-hint">Guthaben für Gratisprodukte</p></div>
+          <div class="flow stat"><p class="label-caps">Bevorstehende Provision</p><p class="h1" data-count-up>€29,02</p><p class="form-hint">wird am 01.01.2027 ausgezahlt</p></div>
+          <div class="flow stat"><p class="label-caps">Bisher erhalten</p><p class="h1" data-count-up>€176,68</p><p class="form-hint">€51,88 überwiesen · €124,80 als Gratisprodukte</p></div>
         </div>
       </div>
     </section>
