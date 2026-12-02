@@ -3442,6 +3442,9 @@
 .notice p        { font-size: var(--text-base); line-height: var(--lh-base); }
 .notice__title   { font-weight: 700; font-size: var(--text-base); display: flex; align-items: center; gap: calc(var(--base) * 0.4); }
 .flow > .notice__title + * { --flow-space: calc(var(--base) * 0.5); } /* wie h4–h6 + * (A.7) */
+/* Kopfzeile: Titel links, Wert rechts (z. B. Guthaben im Checkout); zu schmal → Wert bricht unter den Titel */
+.notice__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--half-module); }
+.flow > .notice__head + * { --flow-space: calc(var(--base) * 0.5); }
 .notice > .flow + .notice__actions { margin-top: var(--half-module); }
 .notice__actions { display: flex; gap: var(--half-module); flex-wrap: wrap; }
 

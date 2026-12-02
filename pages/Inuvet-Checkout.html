@@ -66,7 +66,7 @@
           <div class="flow">
             <h2 class="section-label --sub">Versand an diese Adresse</h2>
             <p>Tierarztpraxis am Kiez - Urs Umsatz<br>Analweg 1<br><span data-country-text="DE">22224 Berlin<br>Deutschland</span><span data-country-text="CH" hidden>8001 Zürich<br>Schweiz</span></p>
-            <p><a href="#">Du möchtest deine Adresse ändern? Kontaktiere uns jetzt!</a></p>
+            <p><a href="#">Adresse ändern? Kontaktiere uns</a></p>
           </div>
 
           <div data-hide="error">
@@ -203,9 +203,11 @@
             <div data-show="credit" hidden>
               <div class="notice mt-half">
                 <div class="flow">
-                  <p class="notice__title"><svg class="material-icons notice__icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-redeem"></use></svg> Dein Guthaben für Gratisprodukte</p>
+                  <div class="notice__head">
+                    <p class="notice__title"><svg class="material-icons notice__icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-redeem"></use></svg> Guthaben Gratisprodukte</p>
+                    <p><strong data-credit-left>19,40 €</strong> von 58,40 €</p>
+                  </div>
                   <div class="progress-bar" role="progressbar" aria-label="Restguthaben" aria-valuemin="0" aria-valuemax="58.40" aria-valuenow="19.40" data-credit-bar><span class="progress-bar__fill" style="width: 33%" data-credit-fill></span></div>
-                  <p><strong data-credit-left>19,40 €</strong> von 58,40 € übrig</p>
                 </div>
                 <div class="notice__actions">
                   <button type="button" class="btn --secondary --sm" onclick="openModal('creditModal')">Gratisprodukte auswählen</button>
