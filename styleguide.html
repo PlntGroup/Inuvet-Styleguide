@@ -3125,7 +3125,7 @@
         <tr><th><code>.pagination</code></th><td>Flex-Zeile, zentriert · <code>gap: calc(var(--base) * 0.25)</code> · produktiv <code>margin-top: var(--module-2xl)</code></td></tr>
         <tr><th><code>.pagination__page</code></th><td>Seitenzahl · <code>min-width: 2.5rem</code> · Hover: <code>border-color: var(--border-light)</code></td></tr>
         <tr><th><code>.pagination__page.--current</code></th><td>Aktiv: <code>font-weight: 700</code> + <code>border-color: var(--border-active)</code></td></tr>
-        <tr><th><code>.pagination__btn</code></th><td>Prev/Next · gleiche Maße wie <code>.pagination__page</code></td></tr>
+        <tr><th><code>.pagination__btn</code></th><td>Prev/Next · gleiche Maße wie <code>.pagination__page</code> · Icons <code>chevron_left</code> / <code>chevron_right</code> · auch für Einzelblättern („‹ 4 von 118 ›“, Bestelldetail): Position als <code>.pagination__dots</code></td></tr>
         <tr><th><code>.pagination__dots</code></th><td>Ellipsis · <code>color: var(--fg-muted)</code></td></tr>
         <tr><th><code>.breadcrumb</code></th><td>Pfad-Navigation (Collection/PDP) · <code>.breadcrumb__item</code> mit Link (<code>--green</code>, Hover <code>--green-hover</code>), letzter ohne Link + <code>aria-current="page"</code> · <code>--text-xs</code> · Trenner „/" · Shopify: aus <code>collection</code>/<code>product</code>-Kontext · PDP: Opt-in <code>show_breadcrumb</code> (Default aus) · <code>.pdp__breadcrumb</code> (<code>margin-bottom: var(--half-module)</code>)</td></tr>
       </table>
@@ -3133,14 +3133,14 @@
       <h3 class="sg-h3 --top"><code>.pagination</code></h3>
       <div class="sg-demo --white">
         <nav class="pagination" aria-label="Seitennavigation">
-          <button type="button" class="pagination__btn" aria-label="Vorherige Seite"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-arrow_back"></use></svg></button>
+          <button type="button" class="pagination__btn" aria-label="Vorherige Seite"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-chevron_left"></use></svg></button>
           <button type="button" class="pagination__page">1</button>
           <button type="button" class="pagination__page">2</button>
           <span class="pagination__page --current" aria-current="page">3</span>
           <button type="button" class="pagination__page">4</button>
           <span class="pagination__dots">…</span>
           <button type="button" class="pagination__page">12</button>
-          <button type="button" class="pagination__btn" aria-label="Nächste Seite"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-arrow_forward"></use></svg></button>
+          <button type="button" class="pagination__btn" aria-label="Nächste Seite"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-chevron_right"></use></svg></button>
         </nav>
       </div>
 
@@ -7045,7 +7045,7 @@
       </div>
 
       <table class="spec-table">
-        <tr><th><code>.order-item</code></th><td>5-Spalten-Grid: Info · Datum · Badge · Betrag · Link</td></tr>
+        <tr><th>Bestellhistorie</th><td><code>.rte.--data-table.--mobile-grid</code> + <code>table.--spacious</code> (A.4) · <code>.order-item</code> nur noch Legacy</td></tr>
         <tr><th>JS</th><td><code>switchAccTab()</code> in <code>sg-only.js</code></td></tr>
       </table>
 
@@ -7092,23 +7092,26 @@
       <p class="sg-caption">Inline-Account-Formulare auf der Account-Seite · Tabs → <a href="#C5">C.5</a>.</p>
 
       <h3 class="sg-h3 --top">Bestellhistorie</h3>
-      <div class="sg-demo --white">
-        <div style="max-width:48rem;">
-          <div class="order-item">
-            <div><div class="order-item__number">#10042</div><div class="order-item__date">12. März 2025</div></div>
-            <span class="badge --dark">Versandt</span>
-            <span class="order-item__amount">89,70 €</span>
-            <a class="order-item__link" href="#">Details</a>
-          </div>
-          <div class="order-item">
-            <div><div class="order-item__number">#10039</div><div class="order-item__date">3. Februar 2025</div></div>
-            <span class="badge" data-cat="stress">In Bearbeitung</span>
-            <span class="order-item__amount">34,90 €</span>
-            <a class="order-item__link" href="#">Details</a>
-          </div>
+      <div class="sg-demo --white --flush">
+        <div class="rte --data-table --mobile-grid" style="padding: 0 var(--margin);">
+          <table class="--spacious">
+            <thead><tr><th scope="col">Bestellung</th><th scope="col" class="data-table-date">Datum</th><th scope="col">Betrag</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Bestellung"><a href="#">8166796001623-1794398652406</a></td><td class="data-table-date" data-label="Datum">11.11.2026</td><td data-label="Betrag">19,80 €</td></tr>
+              <tr><td data-label="Bestellung"><a href="#">8166796001623-1794318818823</a></td><td class="data-table-date" data-label="Datum">10.11.2026</td><td data-label="Betrag">54,15 €</td></tr>
+            </tbody>
+          </table>
         </div>
+        <nav class="pagination" aria-label="Seitennavigation">
+          <span class="pagination__page --current" aria-current="page">1</span>
+          <a class="pagination__page" href="#">2</a>
+          <a class="pagination__page" href="#">3</a>
+          <span class="pagination__dots">…</span>
+          <a class="pagination__page" href="#">12</a>
+          <a class="pagination__btn" href="#" aria-label="Nächste Seite"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-chevron_right"></use></svg></a>
+        </nav>
       </div>
-      <p class="sg-caption">Status via <code>.badge</code> (<a href="#B2">B.2</a>) · Kategorie-Badge für „In Bearbeitung".</p>
+      <p class="sg-caption">Kontoliste wie Portal-Tabellen (<a href="#A4-data-table">A.4</a>): Bestellnummer verlinkt aufs Detail, kein „Details“-Link · Datum <code>TT.MM.JJJJ</code> · Betrag rechtsbündig · mobil <code>.--mobile-grid</code> · Blättern <a href="#C6">C.6</a>.</p>
 
       <h3 class="sg-h3 --top" id="shopify-account">Shopify-Mapping</h3>
       <div class="col-grid" data-cols="2">
