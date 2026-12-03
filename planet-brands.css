@@ -1120,6 +1120,17 @@
   .nav-item__dropdown a:hover { color: var(--fg); background: var(--accent-bg); }
   .nav-item__dropdown a[aria-current="page"],
   .nav-item__dropdown a[aria-current="page"]:visited { color: var(--fg); }
+  /* Lange Auswahl (z. B. Sprache | Land): .nav-item__dropdown.--split — Gruppen nebeneinander
+     (.nav-item__cols > .nav-item__col), getrennt durch eine Linie; höchstens bis zur Bildschirmunterkante,
+     der Rest scrollt im Menü. */
+  .nav-item__dropdown.--split {
+    max-height: calc(100vh - var(--header-height) - var(--half-module));
+    max-height: calc(100dvh - var(--header-height) - var(--half-module));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .nav-item__cols { display: grid; grid-template-columns: repeat(2, max-content); }  /* Spalten so breit wie der längste Eintrag */
+  .nav-item__col + .nav-item__col { border-left: 1px solid var(--border-light); }
 
   /* Mobile: dropdown komplett ausblenden — mobile-menu übernimmt */
   @media (max-width: 767px) {
@@ -1165,7 +1176,11 @@
   }
   .mega-menu__inner {
     max-width: var(--container-max); margin-inline: auto;
-    padding: var(--half-module) var(--margin) var(--module);  /* oben halb: Header und Panel sind eine Fläche, Rest liefert die Nav-Höhe */
+    /* oben halb: Header und Panel sind eine Fläche, Rest liefert die Nav-Höhe; unten doppelt: ruhige Fläche unter den Einträgen */
+    padding: var(--half-module) var(--margin) calc(var(--module) * 2);
+    /* Gleiche Mindesthöhe für alle Mega-Menüs: beim Wechsel zwischen zwei Menüpunkten bleibt die Unterkante stehen.
+       --mega-min-h je Marke anpassbar; höhere Menüs wachsen darüber hinaus. */
+    min-height: var(--mega-min-h, calc(var(--base) * 25));
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--gutter);
   }
   /* Breitere Hauptspalte (1 : 2), z. B. Freigabe-Menü mit langen Punkten und Kennzahlen rechts */
@@ -1217,6 +1232,7 @@
     .mega-menu__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mega-menu__cats { grid-column: span min(var(--mega-cols, 3), 2); grid-template-columns: repeat(min(var(--mega-cols, 3), 2), minmax(0, 1fr)); }
   }
+
 
   /* ─── Hamburger ─── */
   .btn.--icon.nav-search--mobile { display: none; } /* Spezifität wie .btn.--icon (display:flex), sonst Lupe doppelt am Desktop */
