@@ -4748,6 +4748,9 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   /* Section-Stack: „Padding oben“ schaltet nur den weißen Abstand über dem Footer.
      Der Innenabstand oben bleibt fest (.footer-main). */
   .site-footer.--pt-0 { margin-top: 0; }
+  /* Grüne Section direkt davor (z. B. Praxisfinder in der Footer-Gruppe, nur für Gäste): eine Fläche,
+     kein weißer Abstand dazwischen. Fehlt die Section (eingeloggt), bleibt der Abstand. */
+  .shopify-section:has(.--bg-green-light) + .shopify-section .site-footer { margin-top: 0; }
   .site-footer.--pb { padding-bottom: var(--section-gap); }
   .site-footer a,
   .site-footer a:visited {
