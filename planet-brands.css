@@ -768,12 +768,13 @@
 
   /* Transparenter Header (Startseite, Opt-in): Nav ohne Fläche über dem Hero.
      Der Hero sitzt in #MainContent. Nur wenn die erste Section ein flächiger
+     (und sichtbarer: „:first-child > .section-type“, Sichtbarkeit je Kundenzustand kann ihn leer lassen)
      Hero ist: Hero V3 (Klasse --v4) oder Hero V2 (Klasse --v3, nicht bei Breite Satzspiegel --contained). Scroll, offenes Mobil-Menü oder offenes Mega-Menü holt das Glas zurück. */
   /* Nav und Announcement liegen auf dem Bild. Viewport = volle Fensterhöhe. */
-  body:has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .shopify-section--sticky-header:has(.site-nav.--over-hero) {
+  body:has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .shopify-section--sticky-header:has(.site-nav.--over-hero) {
     margin-bottom: calc(-1 * var(--header-height));
   }
-  body:not(:has(.announcement-bar)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .shopify-section--sticky-header:has(.site-nav.--over-hero) {
+  body:not(:has(.announcement-bar)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .shopify-section--sticky-header:has(.site-nav.--over-hero) {
     margin-bottom: calc(-1 * var(--nav-height));
   }
   body:has(.site-nav.--over-hero) #MainContent > .shopify-section--section-type-v4:first-child .section-type.--v4 {
@@ -801,7 +802,7 @@
       max-height: none;
     }
   }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero {
     background: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -822,41 +823,41 @@
     opacity: 0;
     transition: opacity var(--anim-fast);
   }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero.--scrim::before { opacity: 1; }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-left > a,
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-item__trigger,
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .btn.--icon,
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-account__icon,
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-account::part(signed-out-avatar) {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero.--scrim::before { opacity: 1; }
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-left > a,
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-item__trigger,
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .btn.--icon,
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-account__icon,
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-account::part(signed-out-avatar) {
     color: var(--header-transparent-fg, var(--bg));
   }
   /* Pfeile der Hauptpunkte mit Subnavi: Farbe wie der Text (sonst --fg-muted / --fg). */
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-item__trigger .material-icons {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-item__trigger .material-icons {
     color: inherit;
   }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-hamburger span:not(.badge) {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-hamburger span:not(.badge) {
     background: var(--header-transparent-fg, var(--bg));
   }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-item__dropdown a {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-item__dropdown a {
     color: var(--fg-muted);
   }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-item__dropdown a:hover,
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-item__dropdown a[aria-current="page"] {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-item__dropdown a:hover,
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-item__dropdown a[aria-current="page"] {
     color: var(--fg);
   }
   .nav-logo__img.--on-hero,
   .nav-logo__img.--on-hero-m { display: none; }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-logo:has(.--on-hero) .nav-logo__img:not(.--on-hero):not(.--on-hero-m) {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-logo:has(.--on-hero) .nav-logo__img:not(.--on-hero):not(.--on-hero-m) {
     display: none;
   }
-  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-logo__img.--on-hero {
+  body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-logo__img.--on-hero {
     display: block;
   }
   @media (max-width: 767px) {
-    body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-logo:has(.--on-hero-m) .nav-logo__img.--on-hero {
+    body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-logo:has(.--on-hero-m) .nav-logo__img.--on-hero {
       display: none;
     }
-    body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-logo__img.--on-hero-m {
+    body:not(.--nav-scrolled):not(:has(.mobile-menu.--open, .nav-item.--mega:hover, .nav-item.--mega:focus-within)):has(#MainContent > :is(.shopify-section--section-type-v4, .shopify-section--section-type-v3):first-child > .section-type):not(:has(#MainContent > .shopify-section--section-type-v3:first-child .section-type.--contained)) .site-nav.--over-hero .nav-logo__img.--on-hero-m {
       display: block;
     }
   }
