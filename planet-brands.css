@@ -3912,11 +3912,6 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     margin-top: calc(var(--base) * 0.75);
   }
 
-  /* Intro endet oft mit Pflichtfeld-Hinweis — Abstand zur ersten Sektion via .flow */
-  .flow > .form-group-label + .btn-row {
-    --flow-space: calc(var(--base) * 0.5);
-  }
-
   /* ─── Gruppen-Label (Radio/Checkbox, kein Floating Label) ─── */
   .form-group-label {
     font-size: var(--text-sm);
@@ -4563,6 +4558,9 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   }
   /* Hilfetext direkt unter seinem Feld bleibt eng (B.4), nicht im Formular-Abstand */
   .flow > .form-field + .form-hint { --flow-space: calc(var(--base) * 0.35); }
+  /* Gruppen-Label gehört zu seiner Gruppe: eng an den Inhalt darunter (Felder, Radios, Buttons, Kontaktzeile …),
+     der Abstand davor bleibt der Formular-Abstand. Steht nach den Regeln oben, damit es sie schlägt. */
+  .flow > .form-group-label + * { --flow-space: calc(var(--base) * 0.5); }
   .label.--inset { margin: 0 var(--margin) var(--half-module); }
 
   /* ═══════════════════════════════════════════
