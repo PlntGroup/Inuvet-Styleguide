@@ -6585,7 +6585,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     display: flex;
     flex-direction: column;
     gap: calc(var(--base) * 0.5);
-    margin-bottom: var(--half-module);
+    margin-bottom: calc(var(--base) * 0.75); /* knapp: Zeile gehört zur Summe darunter */
   }
   .shipping-progress__text {
     display: flex;
