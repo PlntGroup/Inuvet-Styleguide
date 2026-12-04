@@ -7250,6 +7250,23 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
       grid-column: 1;
       margin: 0;
     }
+    /* Hero V2 mit Viewport-Höhe: Bild füllt die ganze Section und läuft unter der Box durch
+       (sichtbar bei transparenter Box --box-soft / --box-glass). Box sitzt unten. */
+    .section-type.--v3.--viewport:not(.--media-ratio) {
+      justify-content: flex-end;
+      max-height: none;
+    }
+    .section-type.--v3.--viewport:not(.--media-ratio) .section-type__image,
+    .section-type.--v3.--viewport:not(.--media-ratio) .section-type__image lottie-player {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      min-height: 0;
+    }
+    /* Erste Section unter transparenter Nav: Bild bis an die Oberkante, volle Fensterhöhe. */
+    body:has(.site-nav.--over-hero) #MainContent > .shopify-section--section-type-v3:first-child .section-type.--v3.--viewport:not(.--media-ratio):not(.--contained) {
+      height: 100dvh;
+    }
     .specimen-row { grid-template-columns: 1fr; gap: 0.25rem; }
     /* Testimonial Grid */
     .testimonial-grid.--cols-3,
