@@ -4804,6 +4804,8 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   /* Animation statt Porträt (quadratische Lottie-Datei): größer, ohne Kreis */
   .footer-contact__animation { width: calc(var(--base) * 10); aspect-ratio: 1; }
   .footer-contact__animation lottie-player { display: block; width: 100%; height: 100%; }
+  /* Telefon/E-Mail im Kontakt: Zeilen ohne Abstand, wie ein Adressblock */
+  .footer-col ul.footer-contact__links { gap: 0; }
   /* Kontaktzeile mit Animation: „Über“-Text über zwei Spalten (Marke | Kontakt) */
   @media (min-width: 768px) {
     .footer-contact__about { grid-column: span 2; }
