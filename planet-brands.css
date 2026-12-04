@@ -3602,6 +3602,14 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     top: calc(var(--base) * 1.5);
     transform: none;
   }
+  /* Auswahlfeld: Label endet vor dem Pfeil (gleicher Abstand wie padding-right des Selects),
+     lange Labels auf schmalen Feldern mit „…“ statt unter dem Pfeil */
+  .form-field select ~ label {
+    right: 2.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
   /* ─── Label floated state (focus or filled): klein innen am oberen Feldrand, ohne Hintergrund —
      passt auf jeden Untergrund (kein Fleck auf der Feldlinie) ─── */
