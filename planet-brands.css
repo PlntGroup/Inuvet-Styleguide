@@ -886,6 +886,8 @@
     top: auto;
   }
   html:has(.announcement-bar.--scroll-away) { scroll-padding-top: var(--nav-height); }
+  /* Theme: ganzer Header-Bereich sticky, Bar bleibt stehen → Sprungziele unter Bar + Nav */
+  html:has(.shopify-section--sticky-header .announcement-bar:not(.--scroll-away)) { scroll-padding-top: var(--header-height); }
 
   /* Sticky Inhalte unter dem sichtbaren Header, plus Atemraum (--container-pt).
      Bar bleibt: Header = Announcement + Nav. Bar scrollt weg oder fehlt: nur Nav. */
@@ -7780,7 +7782,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .article-sidebar {
     grid-column: 1;
     position: sticky;
-    top: var(--header-height);
+    top: var(--sticky-top); /* unter dem Header mit Atemraum, wie PDP und Checkout */
     display: flex;
     flex-direction: column;
     gap: var(--half-module);
