@@ -7818,6 +7818,9 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   @media (max-width: 767px) {
     .shopify-policy__container > * { grid-column: 1 / -1; }
   }
+  /* Im Theme-Rahmen (.article-layout mit Kapitel-Navigation, Text = .article-main):
+     Raster, Breite und Abstände kommen vom Rahmen, der Shopify-Container wird neutral. */
+  main .article-main > .shopify-policy__container { display: block; max-width: none; margin: 0; padding: 0; }
   /* ─── Artikel-Detailseite ─── */
   .article__header { margin-bottom: var(--half-module); }
   .article__header h1 { margin-top: calc(var(--base) * 0.5); margin-bottom: var(--half-module); }
