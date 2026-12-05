@@ -522,7 +522,8 @@ function initPdpStickyCta() {
    ARTIKEL-INHALTSVERZEICHNIS (.article-toc) — Scrollspy
    [PORTABEL → Theme]
    Markiert den Link zum zuletzt passierten Abschnitt mit
-   aria-current="location". Anker = h2-IDs im Artikel.
+   aria-current="location" und hält ihn in einer scrollenden
+   Sidebar sichtbar. Anker = h2-IDs im Artikel.
    ═══════════════════════════════════════════════════════ */
 
 function initArticleToc() {
@@ -534,14 +535,31 @@ function initArticleToc() {
     .filter(Boolean);
   if (!targets.length) return;
 
+  // Langes Verzeichnis scrollt in der Sidebar (CSS max-height): aktiven Eintrag sichtbar halten.
+  // Scrollt nur die Sidebar, nie die Seite.
+  const sidebar = toc.closest('.article-sidebar');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let active = null;
+  const reveal = a => {
+    if (!sidebar || sidebar.scrollHeight <= sidebar.clientHeight) return;
+    const s = sidebar.getBoundingClientRect();
+    const r = a.getBoundingClientRect();
+    if (r.top >= s.top && r.bottom <= s.bottom) return;
+    // Eintrag mittig in die Sidebar holen
+    sidebar.scrollBy({ top: r.top - s.top - (s.height - r.height) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+
   const update = () => {
     // Referenzlinie im oberen Viewport-Viertel — der zuletzt passierte Abschnitt ist aktiv
     const line = window.scrollY + window.innerHeight * 0.25;
     let current = targets[0];
     targets.forEach(t => { if (t.offsetTop <= line) current = t; });
     links.forEach(a => {
-      if (a.hash === '#' + current.id) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
+      // a.hash ist URL-kodiert (Umlaute), die ID nicht
+      if (decodeURIComponent(a.hash.slice(1)) === current.id) {
+        a.setAttribute('aria-current', 'location');
+        if (a !== active) { active = a; reveal(a); }
+      } else a.removeAttribute('aria-current');
     });
   };
 
