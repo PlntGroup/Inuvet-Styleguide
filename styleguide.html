@@ -4168,7 +4168,7 @@
         <tr><th>Content-BG</th><td>Grün hell: <code>--green-light</code> (CSS Default) · Hinweis: <code>--box-notice</code> → <code>--color-notice-bg</code></td></tr>
         <tr><th>Gap</th><td><code>0</code> — Medium und Box nahtlos</td></tr>
         <tr><th>Padding</th><td>Content-Box: <code>var(--module)</code> allseitig</td></tr>
-        <tr><th>Medien</th><td>Bild: <code>&lt;img&gt;</code> · Video: <code>.media-video</code> im Bild-Slot · ohne Viewport: Höhe aus Dateiproportion oder festem Verhältnis steuert die Zeile · grüne Box zieht mit · Lottie: <code>.section-type__animation</code> · native JSON-Ratio oder festes Verhältnis · Shopify: Toggle Medien-Typ (Default Bild)</td></tr>
+        <tr><th>Medien</th><td>Bild: <code>&lt;img&gt;</code> · Video: <code>.media-video</code> im Bild-Slot · ohne Viewport: Höhe aus Dateiproportion oder festem Verhältnis steuert die Zeile · grüne Box zieht mit · Lottie: <code>.section-type__animation</code> · native JSON-Ratio oder festes Verhältnis · Shopify: Toggle Medien-Typ (Default Bild) · Video: optional Mobil-Video (Setting „Video Mobil“, wie Hero V3)</td></tr>
         <tr><th>Bildformat</th><td>Wie V1 → <a href="#hero-media-ratio">Bildformat</a></td></tr>
         <tr><th>Mobile-Bild</th><td>Optional · <code>&lt;picture&gt;</code> · Breakpoint 767px · nur bei Medien-Typ Bild</td></tr>
         <tr><th>Media-Labels</th><td>Wie V1 → <a href="#hero-v1-labels">Media-Labels</a> (Bild, Lottie oder Video)</td></tr>
@@ -4296,7 +4296,7 @@
       <h3 class="sg-h3 --top" id="hero-v2">Variante 2 — Vollbild + Content-Box</h3>
       <p>Bild, Lottie oder Video edge-to-edge · Content-Box überlagert · Box am Satzspiegel (<code>.section-type__inner</code>) · H2. Medien-Typ wie V1 · kein Stack-Padding · optional Außen-Margin <code>--mt</code>/<code>--mb</code>.</p>
       <table class="spec-table">
-        <tr><th>Medien</th><td>Bild: <code>position: absolute; inset: 0</code> · <code>object-fit: cover</code> · Lottie: gleicher Slot <code>.section-type__image</code> · <code>preserveAspectRatio="xMidYMid slice"</code> (Cover) · Shopify: Toggle Medien-Typ</td></tr>
+        <tr><th>Medien</th><td>Bild: <code>position: absolute; inset: 0</code> · <code>object-fit: cover</code> · Lottie: gleicher Slot <code>.section-type__image</code> · <code>preserveAspectRatio="xMidYMid slice"</code> (Cover) · Shopify: Toggle Medien-Typ · Video: optional Mobil-Video (Setting „Video Mobil“, wie Hero V3)</td></tr>
         <tr><th>Zuschnitt</th><td>Default Cover. Optional <code>--media-ratio</code>: Motiv vollständig, Section-Höhe = Breite × Höhe. Mit <code>--viewport</code>: contain in der Viewport-Fläche. Shopify: „Medium-Zuschnitt“</td></tr>
         <tr><th>Box</th><td><code>.section-type__inner</code> + <code>.section-type__content</code> · rechts (links mit <code>--reverse</code>) · vertikal zentriert · BG <code>--green-light</code> (Default) · Farbe optional <code>--box-white</code> (<code>--bg</code>) / <code>--box-notice</code> (<code>--color-notice-bg</code>) über <code>--box-bg</code> · Transparenz optional <code>--box-soft</code> / <code>--box-glass</code> (gilt für jede Farbe) · Shopify: <code>box_color</code>, <code>box_opacity</code></td></tr>
         <tr><th>Layout</th><td>Headline + <code>.section-type__bottom.flow</code> (Body + <code>.btn-row</code>)</td></tr>
