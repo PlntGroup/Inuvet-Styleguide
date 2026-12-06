@@ -6,7 +6,7 @@
   <title>Design System – inuvet</title>
   <link rel="stylesheet" href="https://use.typekit.net/vhh5bbc.css">
   <link id="font-planimol" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400&amp;display=swap" disabled>
-  <link rel="stylesheet" href="planet-brands.css?v=219">
+  <link rel="stylesheet" href="planet-brands.css?v=221">
   <link rel="stylesheet" href="brand-planimol.css?v=2">
   <link rel="stylesheet" href="brand-manukalind.css?v=2">
   <link rel="stylesheet" href="brand-eqx.css?v=4">
@@ -4493,6 +4493,72 @@
         </div>
       </div>
       <p class="sg-caption">Medien-Typ Lottie · Asset <code>Inuvet_Alena_Animation_Labor_2x1.json</code> · Cover <code>xMidYMid slice</code> · Overlay bleibt.</p>
+
+      <h3 class="sg-h3 --top" id="hero-v3-blur">Variante 3 mit Unschärfe hinter Text — <code>--blur</code></h3>
+      <p>Progressiver Blur hinter dem Textblock: drei Ebenen mit wachsender Unschärfe, weich ausgeblendet, dazu ein dunkler Verlauf. Das Bild bleibt oben klar (Overlay nur 0.08). Am besten mit <code>--viewport</code>, Text unten links und einem detailreichen Bild.</p>
+      <table class="spec-table">
+        <tr><th>Markup</th><td><code>&lt;div class="section-type__blur" aria-hidden="true"&gt;</code> mit drei leeren <code>&lt;span&gt;</code> · zwischen <code>__image</code> und <code>__content</code></td></tr>
+        <tr><th>Ebenen</th><td><code>backdrop-filter: blur()</code> 4 / 12 / 28 px · je <code>mask-image: linear-gradient()</code> · Ebenen sind Geschwister (Filter/Maske am Eltern-Element würde den Hintergrund abschneiden)</td></tr>
+        <tr><th>Fläche</th><td>Desktop 50 % der Höhe, mit <code>--blur-lg</code> 65 % · Mobil immer 65 % · Token <code>--v4-blur-size</code> · Verlauf <code>--v4-blur-shade</code> (0.38 / mobil 0.45)</td></tr>
+        <tr><th>Richtung</th><td>Folgt der Text-Position: <code>--content-bottom</code> von unten, <code>--content-top</code> von oben · <code>--content-center</code>: keine Unschärfe, normales Overlay</td></tr>
+        <tr><th>Text</th><td>Desktop <code>--align-left</code> (Satzspiegel) empfohlen, Innenabstand oben/unten <code>--module-2xl</code> · Mobil <code>--align-m-left</code> optional</td></tr>
+        <tr><th>Fallback</th><td>Ohne <code>backdrop-filter</code> und bei <code>prefers-reduced-transparency</code>: nur dunkler Verlauf (0.6)</td></tr>
+        <tr><th>Medien</th><td>Bild empfohlen · Video möglich, kostet auf älteren Geräten Leistung</td></tr>
+        <tr><th>Shopify</th><td>Hero V3 · Checkbox „Unschärfe hinter Text“ (<code>blur_text</code>) · „Unschärfe-Fläche“ normal / groß (<code>blur_size</code>) · wirkt nur bei Text oben/unten, dann ist der Overlay-Regler ausgeblendet</td></tr>
+      </table>
+
+      <div class="sg-demo --flush">
+        <div class="section-type --v4 --blur --viewport --content-bottom --align-left --align-m-left">
+          <div class="section-type__image">
+            <img src="assets/brands/inuvet/images/Inuvet_Hunde-Wiese_01.jpg" alt="" width="3798" height="2532" loading="lazy">
+          </div>
+          <div class="section-type__blur" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="section-type__content flow">
+            <h1 class="section-type__headline">Gesundheit, die man sieht</h1>
+            <p class="section-type__body">Ergänzungsfuttermittel aus der Tierarztpraxis – entwickelt mit Tierärzt*innen.</p>
+            <div class="section-type--v4__cta">
+              <a class="btn --primary">Produkte entdecken</a>
+              <a class="btn --ghost">Für Praxen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sg-caption"><code>--blur</code> + <code>--viewport</code> + <code>--content-bottom</code> + <code>--align-left</code> · Vollbild-Mockup: <a href="pages/Hero-Blur.html">pages/Hero-Blur.html</a>.</p>
+
+      <div class="sg-demo --flush">
+        <div class="section-type --v4 --blur --viewport --content-top --align-left">
+          <div class="section-type__image">
+            <img src="assets/brands/inuvet/images/Inuvet_Hunde-Wiese_01.jpg" alt="" width="3798" height="2532" loading="lazy">
+          </div>
+          <div class="section-type__blur" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="section-type__content flow">
+            <h1 class="section-type__headline">Text oben</h1>
+            <p class="section-type__body">Mit <code>--content-top</code> kommt die Unschärfe von oben.</p>
+            <div class="section-type--v4__cta">
+              <a class="btn --primary">Primäre Aktion</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sg-caption"><code>--blur</code> + <code>--content-top</code>.</p>
+
+      <div class="sg-demo --flush">
+        <div class="section-type --v4 --blur --blur-lg --viewport --content-bottom --align-left --align-m-left">
+          <div class="section-type__image">
+            <img src="assets/brands/inuvet/images/Inuvet_Hunde-Wiese_01.jpg" alt="" width="3798" height="2532" loading="lazy">
+          </div>
+          <div class="section-type__blur" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="section-type__content flow">
+            <h1 class="section-type__headline">Größere Fläche</h1>
+            <p class="section-type__body">Mit <code>--blur-lg</code> reicht die Unschärfe auf Desktop über 65 % der Höhe.</p>
+            <div class="section-type--v4__cta">
+              <a class="btn --primary">Primäre Aktion</a>
+              <a class="btn --ghost">Sekundäre Aktion</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sg-caption"><code>--blur</code> + <code>--blur-lg</code> · Shopify: „Unschärfe-Fläche: groß“.</p>
     </section>
 
     <section class="sg-section-v2 flow" id="D4">

@@ -2288,6 +2288,73 @@
     .section-type.--v4.--content-center { align-items: center; }
     .section-type.--v4.--content-bottom { align-items: flex-end; }
   }
+  /* ─── Hero V3 mit Unschärfe hinter dem Text (--blur) ───
+     Markup: <div class="section-type__blur" aria-hidden="true"><span></span><span></span><span></span></div>
+     zwischen __image und __content. Drei Ebenen mit wachsender Unschärfe, jede per Maske weich ausgeblendet
+     (progressiver Blur). Ebenen sind Geschwister: ein Eltern-Element mit Filter/Maske würde den Hintergrund abschneiden.
+     Richtung folgt der Text-Position: unten (Default) oder oben. Bei --content-center keine Unschärfe. */
+  .section-type.--v4.--blur {
+    --v4-overlay: 0.08;
+    --v4-blur-size: 50%;
+    --v4-blur-shade: 0.38;
+  }
+  /* Größere Fläche (Shopify: „Unschärfe-Fläche: groß“). Mobil gilt immer 65 %. */
+  .section-type.--v4.--blur.--blur-lg { --v4-blur-size: 65%; }
+  .section-type.--v4 .section-type__blur { display: none; }
+  .section-type.--v4.--blur .section-type__blur {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--v4-blur-size);
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to top, rgb(0 0 0 / var(--v4-blur-shade)), rgb(0 0 0 / calc(var(--v4-blur-shade) * 0.4)) 55%, transparent);
+  }
+  .section-type.--v4.--blur .section-type__blur > span {
+    position: absolute;
+    inset: 0;
+    --v4-blur-dir: to top;
+  }
+  .section-type.--v4.--blur .section-type__blur > span:nth-child(1) {
+    -webkit-backdrop-filter: blur(4px) saturate(1.1);
+    backdrop-filter: blur(4px) saturate(1.1);
+    -webkit-mask-image: linear-gradient(var(--v4-blur-dir), #000 45%, transparent);
+    mask-image: linear-gradient(var(--v4-blur-dir), #000 45%, transparent);
+  }
+  .section-type.--v4.--blur .section-type__blur > span:nth-child(2) {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    -webkit-mask-image: linear-gradient(var(--v4-blur-dir), #000 25%, transparent 70%);
+    mask-image: linear-gradient(var(--v4-blur-dir), #000 25%, transparent 70%);
+  }
+  .section-type.--v4.--blur .section-type__blur > span:nth-child(3) {
+    -webkit-backdrop-filter: blur(28px);
+    backdrop-filter: blur(28px);
+    -webkit-mask-image: linear-gradient(var(--v4-blur-dir), #000 10%, transparent 45%);
+    mask-image: linear-gradient(var(--v4-blur-dir), #000 10%, transparent 45%);
+  }
+  /* Text oben: Unschärfe von oben */
+  .section-type.--v4.--blur.--content-top .section-type__blur {
+    inset: 0 0 auto;
+    background: linear-gradient(to bottom, rgb(0 0 0 / var(--v4-blur-shade)), rgb(0 0 0 / calc(var(--v4-blur-shade) * 0.4)) 55%, transparent);
+  }
+  .section-type.--v4.--blur.--content-top .section-type__blur > span { --v4-blur-dir: to bottom; }
+  .section-type.--v4.--blur.--content-center { --v4-overlay: 0.22; }
+  .section-type.--v4.--blur.--content-center .section-type__blur { display: none; }
+  /* Text sitzt mit etwas Luft zur Kante */
+  .section-type.--v4.--blur:not(.--content-center) .section-type__content { padding-block: var(--module-2xl); }
+  @media (max-width: 767px) {
+    .section-type.--v4.--blur { --v4-blur-size: 65%; --v4-blur-shade: 0.45; }
+    .section-type.--v4.--blur:not(.--content-center) .section-type__content { padding-block: var(--module); }
+  }
+  /* Ohne backdrop-filter oder bei reduzierter Transparenz: nur der dunkle Verlauf, etwas kräftiger */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .section-type.--v4.--blur { --v4-blur-shade: 0.6; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .section-type.--v4.--blur { --v4-blur-shade: 0.6; }
+    .section-type.--v4.--blur .section-type__blur > span { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .section-type.--v4 .section-type__image,
     .section-type.--v4 .section-type__image img,
