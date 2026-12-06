@@ -2342,13 +2342,37 @@
     background: linear-gradient(to bottom, rgb(0 0 0 / var(--v4-blur-shade)), rgb(0 0 0 / calc(var(--v4-blur-shade) * 0.4)) 55%, transparent);
   }
   .section-type.--v4.--blur.--content-top .section-type__blur > span { --v4-blur-dir: to bottom; }
-  .section-type.--v4.--blur.--content-center { --v4-overlay: 0.22; }
+  .section-type.--v4.--blur.--content-center { --v4-overlay: var(--v4-overlay-user, 0.22); }
   .section-type.--v4.--blur.--content-center .section-type__blur { display: none; }
   /* Text sitzt mit etwas Luft zur Kante */
   .section-type.--v4.--blur:not(.--content-center) .section-type__content { padding-block: var(--module-2xl); }
   @media (max-width: 767px) {
     .section-type.--v4.--blur { --v4-blur-size: 65%; --v4-blur-shade: 0.45; }
     .section-type.--v4.--blur:not(.--content-center) .section-type__content { padding-block: var(--module); }
+  }
+  /* Text-Position nur mobil (--content-m-top | --content-m-center | --content-m-bottom), überschreibt --content-*.
+     Ohne Klasse gilt die Desktop-Position. Die Unschärfe folgt mobil dieser Position; bei Mitte keine Unschärfe,
+     Overlay dann aus --v4-overlay-user (Regler, Inline-Style) oder 0.22. */
+  @media (max-width: 767px) {
+    .section-type.--v4.--content-m-top { align-items: flex-start; }
+    .section-type.--v4.--content-m-center { align-items: center; }
+    .section-type.--v4.--content-m-bottom { align-items: flex-end; }
+    .section-type.--v4.--blur.--content-m-top,
+    .section-type.--v4.--blur.--content-m-bottom { --v4-overlay: 0.08; }
+    .section-type.--v4.--blur.--content-m-top .section-type__blur {
+      display: block;
+      inset: 0 0 auto;
+      background: linear-gradient(to bottom, rgb(0 0 0 / var(--v4-blur-shade)), rgb(0 0 0 / calc(var(--v4-blur-shade) * 0.4)) 55%, transparent);
+    }
+    .section-type.--v4.--blur.--content-m-top .section-type__blur > span { --v4-blur-dir: to bottom; }
+    .section-type.--v4.--blur.--content-m-bottom .section-type__blur {
+      display: block;
+      inset: auto 0 0;
+      background: linear-gradient(to top, rgb(0 0 0 / var(--v4-blur-shade)), rgb(0 0 0 / calc(var(--v4-blur-shade) * 0.4)) 55%, transparent);
+    }
+    .section-type.--v4.--blur.--content-m-bottom .section-type__blur > span { --v4-blur-dir: to top; }
+    .section-type.--v4.--blur.--content-m-center { --v4-overlay: var(--v4-overlay-user, 0.22); }
+    .section-type.--v4.--blur.--content-m-center .section-type__blur { display: none; }
   }
   /* Ohne backdrop-filter oder bei reduzierter Transparenz: nur der dunkle Verlauf, etwas kräftiger */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

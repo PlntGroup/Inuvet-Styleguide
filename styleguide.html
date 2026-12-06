@@ -6,7 +6,7 @@
   <title>Design System – inuvet</title>
   <link rel="stylesheet" href="https://use.typekit.net/vhh5bbc.css">
   <link id="font-planimol" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400&amp;display=swap" disabled>
-  <link rel="stylesheet" href="planet-brands.css?v=222">
+  <link rel="stylesheet" href="planet-brands.css?v=223">
   <link rel="stylesheet" href="brand-planimol.css?v=2">
   <link rel="stylesheet" href="brand-manukalind.css?v=2">
   <link rel="stylesheet" href="brand-eqx.css?v=4">
@@ -4417,7 +4417,8 @@
         <tr><th>Headline</th><td>H1-Stufe · weiß · <code>text-shadow</code> · Shopify: Tag H1|H2 einstellbar</td></tr>
         <tr><th>Overlay</th><td><code>rgba(0,0,0,0.22)</code> via <code>::before</code></td></tr>
         <tr><th>Content</th><td>Horizontal zentriert (Default) · <code>max-width: 44rem</code> · <code>.section-type__content.flow</code> · Desktop: <code>--align-left</code> (Block links am Satzspiegel) oder <code>--align-right</code> (Text bündig zur zweiten Spalte von <code>.col-grid[data-cols="2"]</code>, linksbündig) · Mobil: <code>--align-m-left</code> · Shopify: <code>text_align</code> / <code>text_align_mobile</code></td></tr>
-        <tr><th>Text-Position</th><td><code>--content-top</code> / <code>--content-center</code> (Default) / <code>--content-bottom</code> · Desktop und Mobil gleich · Shopify: Setting <code>content_position</code></td></tr>
+        <tr><th>Text-Position</th><td><code>--content-top</code> / <code>--content-center</code> (Default) / <code>--content-bottom</code> · gilt für Desktop und Mobil · Shopify: Setting <code>content_position</code></td></tr>
+        <tr><th>Text-Position mobil</th><td>Optional <code>--content-m-top</code> / <code>--content-m-center</code> / <code>--content-m-bottom</code> (bis 767 px), überschreibt <code>--content-*</code> · ohne Klasse wie Desktop · Shopify: Setting <code>content_position_mobile</code> (Default „Wie Desktop“)</td></tr>
         <tr><th>Höhe</th><td>Default: Band <code>min-height: 60vh</code> · <code>--viewport</code>: <code>height: calc(100dvh − Header)</code>, <strong>kein</strong> <code>--section-max-height</code>-Deckel · Desktop und Mobil gleich</td></tr>
         <tr><th>Ghost-Button</th><td><code>.btn.--ghost</code> in Content: weiß, ohne Border</td></tr>
         <tr><th>Spacing</th><td><code>.section-type__content.flow</code> · Headline→Body <code>--half-module</code> · Body→CTA <code>calc(var(--half-module) * 1.5)</code> via <code>* + .section-type--v4__cta</code> (A.7)</td></tr>
@@ -4501,7 +4502,7 @@
         <tr><th>Markup</th><td><code>&lt;div class="section-type__blur" aria-hidden="true"&gt;</code> mit drei leeren <code>&lt;span&gt;</code> · zwischen <code>__image</code> und <code>__content</code></td></tr>
         <tr><th>Ebenen</th><td><code>backdrop-filter: blur()</code> 4 / 12 / 28 px · je <code>mask-image: linear-gradient()</code> · Ebenen sind Geschwister (Filter/Maske am Eltern-Element würde den Hintergrund abschneiden)</td></tr>
         <tr><th>Fläche</th><td>Desktop 50 % der Höhe, mit <code>--blur-lg</code> 65 % · Mobil immer 65 % · Token <code>--v4-blur-size</code> · Verlauf <code>--v4-blur-shade</code> (0.38 / mobil 0.45)</td></tr>
-        <tr><th>Richtung</th><td>Folgt der Text-Position: <code>--content-bottom</code> von unten, <code>--content-top</code> von oben · <code>--content-center</code>: keine Unschärfe, normales Overlay</td></tr>
+        <tr><th>Richtung</th><td>Folgt der Text-Position: <code>--content-bottom</code> von unten, <code>--content-top</code> von oben · <code>--content-center</code>: keine Unschärfe, normales Overlay · mobil folgt sie <code>--content-m-*</code>; ist eine der beiden Positionen Mitte, gilt dort das Overlay aus dem Regler (<code>--v4-overlay-user</code>, sonst 0.22)</td></tr>
         <tr><th>Text</th><td>Desktop <code>--align-left</code> (Satzspiegel) empfohlen, Innenabstand oben/unten <code>--module-2xl</code> · Mobil <code>--align-m-left</code> optional</td></tr>
         <tr><th>Fallback</th><td>Ohne <code>backdrop-filter</code> und bei <code>prefers-reduced-transparency</code>: nur dunkler Verlauf (0.6)</td></tr>
         <tr><th>Medien</th><td>Bild empfohlen · Video möglich, kostet auf älteren Geräten Leistung</td></tr>
