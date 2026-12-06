@@ -103,6 +103,15 @@
     --icon-box-md: calc(var(--base) * 2.75);
     --progress-bar-height: calc(var(--base) * 0.625);
 
+    /* Diagramme (.bar-chart, .chart-legend): zwei Stufen Grün, validiert mit dem dataviz-Validator
+       (Farbsehschwäche ΔE 15, normal ΔE 16). Kontrast unter 3:1 → Legende, Tooltip und Tabelle tragen die Werte. */
+    --chart-1: var(--green-hover);
+    --chart-2: color-mix(in srgb, var(--green) 75%, var(--bg));
+    --chart-grid: var(--border-light);
+    --chart-gap: calc(var(--base) * 0.125);      /* 2 px Flächenspalt zwischen gestapelten Segmenten */
+    --chart-bar-max: calc(var(--base) * 1.5);    /* Säule max. 24 px breit */
+    --chart-height: calc(var(--module) * 4);
+
     --announcement-height: calc(var(--module) * 0.67);
     --nav-height: calc(var(--module) * 2.5);
     --header-height: calc(var(--announcement-height) + var(--nav-height));  /* announcement + nav */
@@ -4421,7 +4430,8 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   /* ─── Kennzahl (.stat) ───
      .flow.stat: .label-caps + Zahl (.h1 / .h2) + Hinweis (.form-hint) oder Link (.btn.--ghost.--sm), eng als eine Einheit.
      .stat-grid: mehrere Kennzahlen nebeneinander (--stat-cols, Standard 3); untereinander (mobil) ein Modul Abstand,
-     damit klar bleibt, was wozu gehört. Beispiele: Freigabe-Megamenü, Provisionsseite. */
+     damit klar bleibt, was wozu gehört. .stat-grid.--mobile-2: mobil zwei nebeneinander (vier Kennzahlen als 2 × 2).
+     Beispiele: Freigabe-Megamenü, Provisionsseite, Historie. */
   .stat.flow > * + *,
   .stat.flow > * + :is(.form-hint, .btn),
   .stat.flow > .label-caps + :is(h1, h2, h3, h4, h5, h6) { --flow-space: calc(var(--base) * 0.25); }
@@ -4432,6 +4442,71 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   }
   @media (max-width: 767px) {
     .stat-grid { grid-template-columns: 1fr; row-gap: var(--module); }
+    .stat-grid.--mobile-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* kurze Zahlen, z. B. Historie */
+  }
+
+  /* ─── Diagramm-Legende (.chart-legend) ───
+     <ul class="chart-legend"><li><span class="chart-legend__swatch" style="--swatch: var(--chart-1)"></span>Label</li>…</ul> */
+  .chart-legend {
+    display: flex; flex-wrap: wrap; gap: calc(var(--base) * 0.5) var(--gutter);
+    margin: 0; padding: 0; list-style: none;
+    font-size: var(--text-sm); color: var(--fg-muted);
+  }
+  .chart-legend li { display: inline-flex; align-items: center; gap: calc(var(--base) * 0.5); }
+  .chart-legend__swatch { width: calc(var(--base) * 0.75); height: calc(var(--base) * 0.75); background: var(--swatch); flex: none; }
+
+  /* ─── Säulendiagramm (.bar-chart) ───
+     y-Achse (.bar-chart__y) · Plotfläche (.bar-chart__plot, --chart-cols) mit Hilfslinien (.bar-chart__grid)
+     und Säulen (.bar-chart__col = button, Segmente .bar-chart__seg mit --seg, oben → unten gestapelt) ·
+     x-Achse (.bar-chart__x) · ein Tooltip (.bar-chart__tip, per JS positioniert). Werte zusätzlich als Tabelle (.visually-hidden). */
+  .bar-chart {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: calc(var(--base) * 0.5);
+  }
+  .bar-chart__y {
+    position: relative; height: var(--chart-height);
+    min-width: calc(var(--base) * 1.25);
+    font-size: var(--text-xs); color: var(--fg-muted); text-align: right;
+  }
+  .bar-chart__y span { position: absolute; right: 0; transform: translateY(50%); line-height: 1; }
+  .bar-chart__plot {
+    position: relative; height: var(--chart-height);
+    display: grid; grid-template-columns: repeat(var(--chart-cols, 12), minmax(0, 1fr));
+    align-items: end;
+    border-bottom: 1px solid var(--fg-muted);   /* Grundlinie */
+  }
+  .bar-chart__grid { position: absolute; inset: 0; pointer-events: none; }
+  .bar-chart__grid span { position: absolute; left: 0; right: 0; border-top: 1px solid var(--chart-grid); }
+  .bar-chart__col {
+    position: relative; height: 100%;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+    gap: var(--chart-gap);
+    padding: 0; border: 0; background: none; cursor: default;
+  }
+  .bar-chart__col:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .bar-chart__seg { display: block; width: min(60%, var(--chart-bar-max)); background: var(--seg); transition: opacity var(--anim-fast); }
+  .bar-chart:has(.bar-chart__col:hover) .bar-chart__col:not(:hover) .bar-chart__seg { opacity: 0.45; }
+  .bar-chart__x {
+    grid-column: 2;
+    display: grid; grid-template-columns: repeat(var(--chart-cols, 12), minmax(0, 1fr));
+    margin-top: calc(var(--base) * 0.5);
+    font-size: var(--text-xs); color: var(--fg-muted); text-align: center;
+  }
+  .bar-chart__tip {
+    position: absolute; z-index: var(--z-dropdown);
+    transform: translate(-50%, calc(-100% - var(--base) * 0.5));
+    padding: calc(var(--base) * 0.5) calc(var(--base) * 0.75);
+    background: var(--fg); color: var(--bg);
+    font-size: var(--text-sm); line-height: 1.4; white-space: nowrap;
+    pointer-events: none;
+  }
+  .bar-chart__tip[hidden] { display: none; }
+  .bar-chart__tip strong { display: block; }
+  .bar-chart__tip i { display: inline-block; width: calc(var(--base) * 0.625); height: calc(var(--base) * 0.625); margin-right: calc(var(--base) * 0.375); background: var(--swatch); }
+  @media (max-width: 767px) {
+    .bar-chart__x span:nth-last-child(even) { visibility: hidden; }   /* mobil jeden zweiten Monat beschriften, vom letzten (aktuellen) aus */
   }
 
   /* ─── Check List + CMS-Aufzählungen (.rte ul) ───

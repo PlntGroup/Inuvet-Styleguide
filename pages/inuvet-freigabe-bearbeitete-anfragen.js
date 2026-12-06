@@ -67,14 +67,14 @@ function renderProcessedRequests() {
   const count = rows.length;
   if (countEl) {
     countEl.textContent = String(count);
-    countEl.setAttribute('aria-label', `${count} bearbeitete Anfragen`);
+    countEl.setAttribute('aria-label', `${count} Einträge in der Historie`);
   }
 
   if (tableWrap) tableWrap.hidden = count === 0;
   if (emptyEl) emptyEl.hidden = count !== 0;
   if (emptyTitle) {
     emptyTitle.textContent = all.length === 0
-      ? 'Noch keine bearbeiteten Anfragen'
+      ? 'Noch keine Einträge in der Historie'
       : 'Keine Anfragen für diesen Filter';
   }
 

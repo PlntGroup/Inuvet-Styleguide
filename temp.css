@@ -4,3 +4,6 @@
    Wenn festgehalten → nach planet-brands.css verschieben und hier löschen.
    NIEMALS in Produktion einbinden.
    ══════════════════════════════════════════════════════════════ */
+
+/* Mockup-Zustände (Beispielpraxis / neue Praxis): hidden schlägt display von .col-grid */
+[data-state][hidden], [data-overview][hidden] { display: none; }

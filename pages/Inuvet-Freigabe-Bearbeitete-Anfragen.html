@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>inuvet – Tierarzt-Empfehlung – Bearbeitete Anfragen</title>
+  <title>inuvet – Tierarzt-Empfehlung – Historie</title>
   <link rel="stylesheet" href="https://use.typekit.net/vhh5bbc.css">
-<link rel="stylesheet" href="../planet-brands.css?v=212">
+<link rel="stylesheet" href="../planet-brands.css?v=218">
 <link rel="stylesheet" href="../brand-inuvet.css?v=1">
   <link rel="stylesheet" href="inuvet-freigabe-portal.css?v=8">
+  <link rel="stylesheet" href="../temp.css?v=13">
+  <link rel="stylesheet" href="../mockup-ui.css?v=2">
+  <script src="../mockup-ui.js?v=3" defer></script>
 </head>
 <body>
 <!-- Material Icons filled 24px (Apache-2.0, Google). UI chrome only — not Inuvet_Icon_* brand drawings. -->
@@ -119,7 +122,7 @@
       <div class="nav-item__dropdown">
         <a href="Inuvet-Freigabe-Ausstellen.html">Freigabe ausstellen</a>
         <a href="Inuvet-Freigabe-Offene-Anfragen.html">Offene Anfragen <span class="circle-badge --num" data-nav-open-count hidden aria-hidden="true">0</span></a>
-        <a href="Inuvet-Freigabe-Bearbeitete-Anfragen.html" aria-current="page">Bearbeitete Anfragen</a>
+        <a href="Inuvet-Freigabe-Bearbeitete-Anfragen.html" aria-current="page">Historie</a>
         <a href="Inuvet-Provision-Uebersicht.html">Meine Provisionen</a>
         <a href="Inuvet-Freigabe-Programm.html">So funktioniert's</a>
       </div>
@@ -148,7 +151,7 @@
     <a href="Inuvet-Freigabe-Ausstellen.html" onclick="closeMobile(); return false;">Freigabe <span class="circle-badge --num" data-nav-open-count hidden aria-hidden="true">0</span></a>
     <a href="Inuvet-Freigabe-Ausstellen.html" class="--indent" onclick="closeMobile(); return false;">Freigabe ausstellen</a>
     <a href="Inuvet-Freigabe-Offene-Anfragen.html" class="--indent" onclick="closeMobile(); return false;">Offene Anfragen <span class="circle-badge --num" data-nav-open-count hidden aria-hidden="true">0</span></a>
-    <a href="Inuvet-Freigabe-Bearbeitete-Anfragen.html" class="--indent" aria-current="page" onclick="closeMobile(); return false;">Bearbeitete Anfragen</a>
+    <a href="Inuvet-Freigabe-Bearbeitete-Anfragen.html" class="--indent" aria-current="page" onclick="closeMobile(); return false;">Historie</a>
     <a href="Inuvet-Provision-Uebersicht.html" class="--indent" onclick="closeMobile(); return false;">Meine Provisionen</a>
     <a href="Inuvet-Freigabe-Programm.html" class="--indent" onclick="closeMobile(); return false;">So funktioniert's</a>
   </div>
@@ -157,14 +160,70 @@
 <main class="container">
   <header class="page-header">
     <h1>
-      Bearbeitete Anfragen
-      <span class="circle-badge --num" id="processedCount" aria-label="Anzahl bearbeiteter Anfragen">0</span>
+      Historie
+      <span class="circle-badge --num" id="processedCount" aria-label="Anzahl Einträge in der Historie">0</span>
     </h1>
+    <p class="page-header__aside form-hint" data-overview>Letzte 12 Monate · <span data-period>Januar bis Dezember 2026</span></p>
   </header>
 
-  <div class="notice --compact freigabe-price-hint" role="note">
-    <svg class="material-icons notice__icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-info"></use></svg>
-    <p>* Preise = Verkaufspreis; zahlt der Tierbesitzer beim Einlösen.</p>
+  <!-- Auswertung der letzten 12 Monate (früher eigene Seite „Übersicht“): Kennzahlen + Verlauf über der Liste.
+       Nur sichtbar, wenn es Einträge gibt (Menüpunkt ebenso). -->
+  <div class="col-grid --spaced" data-cols="1" data-overview>
+    <!-- Kennzahlen (.stat-grid, System). Quellen (Theme, Liquid):
+         Freigaben = prescriptions_used mit accepted true oder item_quantity > 0 (wie Historie)
+         Eingelöst = davon item_quantity > 0 · Offen = open_prescription_requests.size
+         Provision bisher = Summe commission_paid_out, _spent, _to_pay, _to_spend (Kunden-Metafelder, sholesfap) -->
+    <section class="flow" aria-labelledby="kpiTitle">
+      <h2 id="kpiTitle" class="visually-hidden">Kennzahlen</h2>
+      <div class="stat-grid --mobile-2" style="--stat-cols: 4">
+        <div class="flow stat">
+          <p class="label-caps">Freigaben ausgestellt</p>
+          <p class="h1" data-count-up>142</p>
+          <p class="form-hint">in den letzten 12 Monaten</p>
+        </div>
+        <div class="flow stat">
+          <p class="label-caps">Davon eingelöst</p>
+          <p class="h1" data-count-up>96</p>
+          <p class="form-hint">von Tierhalter*innen bestellt</p>
+        </div>
+        <div class="flow stat">
+          <p class="label-caps">Offene Anfragen</p>
+          <p class="h1" data-count-up>3</p>
+          <p class="form-hint"><a href="Inuvet-Freigabe-Offene-Anfragen.html">Jetzt bearbeiten</a></p>
+        </div>
+        <div class="flow stat">
+          <p class="label-caps">Provision bisher</p>
+          <p class="h1" data-count-up>509,30&nbsp;€</p>
+          <p class="form-hint"><a href="Inuvet-Provision-Uebersicht.html">Zu deinen Provisionen</a></p>
+        </div>
+      </div>
+    </section>
+    <!-- Verlauf: Säulen je Monat, gestapelt eingelöst + nur freigegeben (= Freigaben gesamt).
+         Quelle: prescriptions_used, gruppiert nach decided_at (Monat). System: .bar-chart -->
+    <section class="flow" aria-labelledby="trendTitle">
+      <div class="flow">
+        <h2 id="trendTitle">Freigaben pro Monat</h2>
+        <ul class="chart-legend">
+          <li><span class="chart-legend__swatch" style="--swatch: var(--chart-1)"></span>eingelöst</li>
+          <li><span class="chart-legend__swatch" style="--swatch: var(--chart-2)"></span>freigegeben, noch nicht eingelöst</li>
+        </ul>
+      </div>
+      <div class="bar-chart" id="trendChart" role="group" aria-label="Freigaben pro Monat, Werte in der Tabelle darunter"></div>
+      <table class="visually-hidden" id="trendTable">
+        <caption>Freigaben pro Monat</caption>
+        <thead><tr><th scope="col">Monat</th><th scope="col">Freigaben</th><th scope="col">eingelöst</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </div>
+
+  <!-- Listenkopf: H2 links, Preis-Hinweis (gilt für die Tabelle) rechts — .page-header + __aside (System) -->
+  <div class="page-header mt-1" data-overview>
+    <h2 id="listTitle">Alle Einträge</h2>
+    <div class="notice --compact freigabe-price-hint page-header__aside" role="note">
+      <svg class="material-icons notice__icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-info"></use></svg>
+      <p>* Preise = Verkaufspreis; zahlt der Tierbesitzer beim Einlösen.</p>
+    </div>
   </div>
 
   <div class="data-table-bulk" id="processedFilters">
@@ -220,12 +279,24 @@
 
   <div class="empty-state" id="processedEmpty" hidden>
     <svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-history"></use></svg>
-    <p class="empty-state__title" id="processedEmptyTitle">Noch keine bearbeiteten Anfragen</p>
+    <p class="empty-state__title" id="processedEmptyTitle">Noch keine Einträge in der Historie</p>
   </div>
 </main>
 
+<!-- Mockup-Kontext -->
+<button class="mockup-fab" type="button" onclick="document.getElementById('mockupFabPanel').classList.toggle('--open')">⚙ Mockup-Kontext</button>
+<div class="mockup-fab-panel" id="mockupFabPanel">
+  <div class="mockup-fab-panel__title">Mockup-Kontext</div>
+  <p>Alle Zahlen sind Beispielwerte. Im Theme kommen sie aus den Kunden-Metafeldern der Praxis (sholesfap).</p>
+  <div class="mockup-fab-panel__field">
+    <label for="ctxState">Praxis</label>
+    <select id="ctxState"><option value="filled">Beispielpraxis (12 Monate)</option><option value="empty">Neue Praxis (keine Freigaben)</option></select>
+  </div>
+</div>
+
 <script src="../planet-brands.js"></script>
-<script src="inuvet-freigabe-mock.js?v=19"></script>
-<script src="inuvet-freigabe-bearbeitete-anfragen.js?v=8"></script>
+<script src="inuvet-freigabe-mock.js?v=23"></script>
+<script src="inuvet-freigabe-bearbeitete-anfragen.js?v=9"></script>
+<script src="inuvet-freigabe-uebersicht.js?v=6"></script>
 </body>
 </html>

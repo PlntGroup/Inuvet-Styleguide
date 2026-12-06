@@ -440,6 +440,33 @@ function empfehlungSyncNavCountBadges(selector, count) {
   });
 }
 
+/* Praxis-Zustand (Mockup): „empty“ = noch keine Freigaben.
+   Dann ist die Historie (mit Auswertung) ohne Inhalt → Menüpunkt ausblenden.
+   Im Theme: Liquid-Bedingung customer.metafields.custom.prescriptions_used.value.size > 0. */
+const EMPFEHLUNG_PRACTICE_KEY = 'empfehlung-practice-state';
+const EMPFEHLUNG_CONTENT_PAGES = ['Inuvet-Freigabe-Bearbeitete-Anfragen.html'];
+
+function empfehlungGetPracticeState() {
+  try { return localStorage.getItem(EMPFEHLUNG_PRACTICE_KEY) || 'filled'; } catch { return 'filled'; }
+}
+
+function empfehlungSetPracticeState(state) {
+  try { localStorage.setItem(EMPFEHLUNG_PRACTICE_KEY, state); } catch { /* ignore */ }
+  empfehlungApplyPracticeState();
+}
+
+function empfehlungApplyPracticeState() {
+  const empty = empfehlungGetPracticeState() === 'empty';
+  EMPFEHLUNG_CONTENT_PAGES.forEach(href => {
+    document.querySelectorAll(`a[href="${href}"]`).forEach(a => {
+      if (a.closest('main')) return;
+      const el = a.parentElement?.tagName === 'LI' ? a.parentElement : a;
+      el.hidden = empty;
+      el.style.display = empty ? 'none' : ''; // Nav-Links haben display: flex, das [hidden] überstimmt
+    });
+  });
+}
+
 /** Nav-Badges + Seiten-Zähler (H1) für offene Anfragen synchronisieren. */
 function empfehlungSyncOpenRequestNavBadges() {
   empfehlungEnsurePortalSubnav();
@@ -464,6 +491,8 @@ function empfehlungSyncOpenRequestNavBadges() {
 
   /* Footer auf allen Menu-A-Portal-Seiten (= Collection-Footer) */
   empfehlungEnsurePortalFooter();
+
+  empfehlungApplyPracticeState();
 }
 
 /* Desktop-Subnav unter dem Header — Mockup, zusätzlich zum Dropdown (alter Shop). */
@@ -476,8 +505,8 @@ function empfehlungEnsurePortalSubnav() {
   const items = [
     { href: 'Inuvet-Freigabe-Ausstellen.html', label: 'Freigabe ausstellen' },
     { href: 'Inuvet-Freigabe-Offene-Anfragen.html', label: 'Offene Anfragen', badge: true },
-    { href: 'Inuvet-Freigabe-Bearbeitete-Anfragen.html', label: 'Bearbeitete Anfragen' },
-    { href: '#', label: 'Meine Provisionen' },
+    { href: 'Inuvet-Freigabe-Bearbeitete-Anfragen.html', label: 'Historie' },
+    { href: 'Inuvet-Provision-Uebersicht.html', label: 'Meine Provisionen' },
     { href: 'Inuvet-Freigabe-Programm.html', label: 'So funktioniert\'s' },
   ];
 
@@ -507,8 +536,8 @@ function empfehlungEnsurePortalFooter() {
           <li><span>Produkte</span></li>
           <li><a href="Inuvet-Freigabe-Ausstellen.html">Freigabe ausstellen</a></li>
           <li><a href="Inuvet-Freigabe-Offene-Anfragen.html">Offene Anfragen</a></li>
-          <li><a href="Inuvet-Freigabe-Bearbeitete-Anfragen.html">Bearbeitete Anfragen</a></li>
-          <li><a href="#">Meine Provisionen</a></li>
+          <li><a href="Inuvet-Freigabe-Bearbeitete-Anfragen.html">Historie</a></li>
+          <li><a href="Inuvet-Provision-Uebersicht.html">Meine Provisionen</a></li>
           <li><a href="Inuvet-Freigabe-Programm.html">So funktioniert's</a></li>
         </ul>
       </div>
@@ -682,7 +711,7 @@ function empfehlungFlattenDeclinedRows() {
     });
 }
 
-/* Bearbeitete Anfragen — Beispielzeilen (bleiben nach Reload).
+/* Historie — Beispielzeilen (bleiben nach Reload).
    Session-Freigaben und -Ablehnungen kommen zusätzlich dazu.
    purchased = Tierhalter hat die Freigabe schon eingelöst. */
 const EMPFEHLUNG_PROCESSED_SEED = [

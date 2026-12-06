@@ -483,7 +483,7 @@
       <h3 class="sg-h3 --top" id="A4-data-table"><code>.rte.--data-table</code> — Daten-Listen</h3>
       <div class="col-grid" data-cols="2">
         <p>Erweiterung für Portal- und Übersichtstabellen (nicht CMS-Fließtext). Wrapper <code>.rte.--data-table</code> + native <code>&lt;table&gt;</code>. Jede <code>&lt;td&gt;</code> trägt <code>data-label</code> (= Spaltenname) für die Mobile-Ausgabe. Styles in <code>planet-brands.css</code> (A.4, direkt nach <code>.rte table</code>).</p>
-        <p>Referenz: <a href="pages/Inuvet-Freigabe-Offene-Anfragen.html">Offene Anfragen</a> · <a href="pages/Inuvet-Freigabe-Bearbeitete-Anfragen.html">Bearbeitete Anfragen</a> · Zeilen-Aktionen: Icon-Buttons <code>.btn.--icon.--sm.--success/--danger</code> oder Links <code>.order-item__link</code> in <code>.data-table-actions</code> · Bulk: <code>.data-table-bulk</code> mit <code>.form-field.--sm</code>-Select · Follow-up (<code>.data-table-bulk__followup</code>) mit Notiz + Bestätigen erst nach Aktionswahl.</p>
+        <p>Referenz: <a href="pages/Inuvet-Freigabe-Offene-Anfragen.html">Offene Anfragen</a> · <a href="pages/Inuvet-Freigabe-Bearbeitete-Anfragen.html">Historie</a> · Zeilen-Aktionen: Icon-Buttons <code>.btn.--icon.--sm.--success/--danger</code> oder Links <code>.order-item__link</code> in <code>.data-table-actions</code> · Bulk: <code>.data-table-bulk</code> mit <code>.form-field.--sm</code>-Select · Follow-up (<code>.data-table-bulk__followup</code>) mit Notiz + Bestätigen erst nach Aktionswahl.</p>
       </div>
 
       <table class="spec-table">
@@ -3418,7 +3418,7 @@
         <tr><th><code>--header-height</code></th><td><code>calc(var(--announcement-height) + var(--nav-height))</code> · nur bei Sticky-Bar (<code>body.--ann-sticky</code>) für <code>scroll-padding-top</code></td></tr>
         <tr><th><code>body.--ann-sticky</code></th><td>Opt-in: Bar + Nav sticky · <code>scroll-padding-top: var(--header-height)</code> · Shopify: <code>.announcement-bar.--scroll-away</code> am Section-Wrapper</td></tr>
         <tr><th><code>aria-current="page"</code></th><td>Aktiver Bereich: direkter Link, Trigger oder Dropdown-Link · <code>--fg</code>, bold · Dropdown-Treffer heben den Eltern-Trigger via <code>:has()</code> hervor</td></tr>
-        <tr><th><code>[data-nav-open-count]</code></th><td>Zähler-Badge in Trigger, Dropdown-Link, Subnav und Mobile-Menu (<code>.circle-badge.--num</code>) · <code>hidden</code> bei 0 · Sync per Page-JS (z.&nbsp;B. <code>empfehlungSyncOpenRequestNavBadges</code>) · nur Offene Anfragen, nicht „Bearbeitete Anfragen“</td></tr>
+        <tr><th><code>[data-nav-open-count]</code></th><td>Zähler-Badge in Trigger, Dropdown-Link, Subnav und Mobile-Menu (<code>.circle-badge.--num</code>) · <code>hidden</code> bei 0 · Sync per Page-JS (z.&nbsp;B. <code>empfehlungSyncOpenRequestNavBadges</code>) · nur Offene Anfragen, nicht „Historie“</td></tr>
         <tr><th><code>.nav-hamburger.icon-badged</code></th><td>Hamburger mit <code>.badge.--count</code> oben rechts — Mobile-Ersatz für den Zähler in der Desktop-Nav</td></tr>
         <tr><th><code>.nav-item.--end</code> (Land)</th><td>Länder-/Locale-Umschalter in <code>.nav-right</code> · Trigger zeigt ISO-Code (<code>DE</code>) · Dropdown mit Markt-Namen · Mockup: DACH (<code>de</code> · <code>at</code> · <code>ch</code>) · JS: <code>initNavCountry()</code> in <code>planet-brands.js</code></td></tr>
         <tr><th>Account</th><td><code>&lt;shopify-account class="nav-account"&gt;</code> · signed-out: Icon <code>person</code> · New Customer Accounts Sheet · Spec → <a href="#E6">E.6</a></td></tr>
@@ -3603,7 +3603,7 @@
     &lt;a href="#" onclick="closeMobile(); return false;"&gt;Empfehlung&lt;/a&gt;
     &lt;a href="Inuvet-Freigabe-Ausstellen.html" class="--indent" aria-current="page" onclick="closeMobile(); return false;"&gt;Empfehlung ausstellen&lt;/a&gt;
     &lt;a href="Inuvet-Freigabe-Offene-Anfragen.html" class="--indent" onclick="closeMobile(); return false;"&gt;Offene Anfragen&lt;/a&gt;
-    &lt;a href="Inuvet-Freigabe-Bearbeitete-Anfragen.html" class="--indent" onclick="closeMobile(); return false;"&gt;Bearbeitete Anfragen&lt;/a&gt;
+    &lt;a href="Inuvet-Freigabe-Bearbeitete-Anfragen.html" class="--indent" onclick="closeMobile(); return false;"&gt;Historie&lt;/a&gt;
     &lt;a href="#" class="--indent" onclick="closeMobile(); return false;"&gt;Meine Provisionen&lt;/a&gt;
     &lt;a href="Inuvet-Freigabe-Programm.html" class="--indent" onclick="closeMobile(); return false;"&gt;So funktioniert's&lt;/a&gt;
     &lt;a href="#" onclick="closeMobile(); return false;"&gt;Über uns&lt;/a&gt;
@@ -3623,7 +3623,7 @@
   &lt;div class="nav-item__dropdown"&gt;
     &lt;a href="Inuvet-Freigabe-Ausstellen.html" aria-current="page"&gt;Empfehlung ausstellen&lt;/a&gt;
     &lt;a href="Inuvet-Freigabe-Offene-Anfragen.html"&gt;Offene Anfragen&lt;/a&gt;
-    &lt;a href="Inuvet-Freigabe-Bearbeitete-Anfragen.html"&gt;Bearbeitete Anfragen&lt;/a&gt;
+    &lt;a href="Inuvet-Freigabe-Bearbeitete-Anfragen.html"&gt;Historie&lt;/a&gt;
     &lt;a href="#"&gt;Meine Provisionen&lt;/a&gt;
     &lt;a href="Inuvet-Freigabe-Programm.html"&gt;So funktioniert's&lt;/a&gt;
   &lt;/div&gt;
@@ -5774,7 +5774,7 @@
       <h3 class="sg-h3 --top"><code>.page-header</code> — Seitenkopf</h3>
       <div class="col-grid" data-cols="2">
         <p>Seitenkopf für Portal- und Listen-Seiten: <code>&lt;header class="page-header"&gt;</code> mit H1, optional ein Zähler als <code>.circle-badge.--num</code> inline daneben. Abstand zum Seiteninhalt: <code>--module</code>.</p>
-        <p>Referenz: <a href="pages/Inuvet-Freigabe-Offene-Anfragen.html">Offene Anfragen</a> · <a href="pages/Inuvet-Freigabe-Bearbeitete-Anfragen.html">Bearbeitete Anfragen</a>. Im Shopify-Theme für Account-, Bestell- und Portal-Übersichten.</p>
+        <p>Referenz: <a href="pages/Inuvet-Freigabe-Offene-Anfragen.html">Offene Anfragen</a> · <a href="pages/Inuvet-Freigabe-Bearbeitete-Anfragen.html">Historie</a>. Im Shopify-Theme für Account-, Bestell- und Portal-Übersichten.</p>
       </div>
       <div class="sg-demo --white">
         <header class="page-header" style="margin-bottom: 0;">
