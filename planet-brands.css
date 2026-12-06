@@ -2382,12 +2382,69 @@
     .section-type.--v4.--blur { --v4-blur-shade: 0.6; }
     .section-type.--v4.--blur .section-type__blur > span { display: none; }
   }
+  /* ─── Hero V3: Hinweis für eine zweite Zielgruppe (.section-type__aside, Section-Klasse --aside), nur Desktop ───
+     Markup: <div class="section-type__aside flow"> mit <p> (Fließtext, Zielgruppe vorweg) + .btn.--ghost, nach __content.
+     Mit --align-left / --align-right: in der Spalte gegenüber, am Satzspiegel (Text linksbündig); unten bündig mit der
+     CTA-Zeile (gleicher Innenabstand wie __content, Ghostlink so hoch wie die Buttons). Bei Text oben oder Mitte sitzt er unten.
+     Zentriert: eigene Zeile unter dem Textblock, abgesetzt durch eine feine helle Linie. Mobil ausgeblendet
+     (dort übernimmt eine eigene Section). */
+  .section-type.--v4 .section-type__aside { display: none; }
+  @media (min-width: 768px) {
+    .section-type.--v4.--aside { flex-wrap: wrap; align-content: center; }
+    .section-type.--v4.--aside.--content-top { align-content: flex-start; }
+    .section-type.--v4.--aside.--content-bottom { align-content: flex-end; }
+    .section-type.--v4 .section-type__aside {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 calc(100% - var(--margin) * 2);
+      max-width: 44rem;
+      margin-inline: var(--margin);
+      padding: calc(var(--base) / 2) 0 var(--module);
+      border-top: 1px solid color-mix(in srgb, var(--bg) 35%, transparent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: var(--bg);
+      text-shadow: 0 1px 14px var(--color-overlay-dark);
+      animation: heroFadeUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.7s both;
+    }
+    .section-type.--v4 .section-type__aside p {
+      margin: 0;
+      font-size: var(--text-base);
+      line-height: var(--lh-base);
+      color: color-mix(in srgb, var(--bg) 85%, transparent);
+    }
+    .section-type.--v4 .section-type__aside .btn.--ghost { color: var(--bg); border: none; text-shadow: none; white-space: nowrap; }
+    .section-type.--v4.--aside .section-type__content,
+    .section-type.--v4.--aside.--blur:not(.--content-center) .section-type__content { padding-bottom: var(--half-module); }
+    .section-type.--v4.--aside.--blur:not(.--content-center) .section-type__aside { padding-bottom: var(--module-2xl); }
+
+    .section-type.--v4.--aside:is(.--align-left, .--align-right) { flex-wrap: nowrap; }
+    .section-type.--v4.--aside:is(.--align-left, .--align-right) .section-type__content { padding-bottom: var(--module); }
+    .section-type.--v4.--aside:is(.--align-left, .--align-right) .section-type__aside {
+      flex: 0 0 auto;
+      max-width: 22rem;
+      align-self: flex-end;
+      align-items: flex-start;
+      text-align: left;
+      margin-inline: 0;
+      padding: var(--module) var(--margin);
+      border-top: 0;
+    }
+    .section-type.--v4.--aside.--align-left .section-type__aside { margin-right: max(0px, calc((100% - var(--container-max)) / 2)); }
+    .section-type.--v4.--aside.--align-right .section-type__aside { order: -1; margin-left: max(0px, calc((100% - var(--container-max)) / 2)); }
+    .section-type.--v4.--aside.--blur:not(.--content-center):is(.--align-left, .--align-right) .section-type__content,
+    .section-type.--v4.--aside.--blur:not(.--content-center):is(.--align-left, .--align-right) .section-type__aside { padding-bottom: var(--module-2xl); }
+    .section-type.--v4.--aside.--contained .section-type__aside { padding-inline: var(--module); }
+  }
   @media (prefers-reduced-motion: reduce) {
     .section-type.--v4 .section-type__image,
     .section-type.--v4 .section-type__image img,
     .section-type.--v4 .section-type__image video,
     .section-type.--v4 .section-type__image lottie-player,
-    .section-type.--v4 .section-type__content > * { animation: none; }
+    .section-type.--v4 .section-type__content > *,
+    .section-type.--v4 .section-type__aside { animation: none; }
   }
 
   /* ═══════════════════════════════════════════
