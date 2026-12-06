@@ -4565,7 +4565,7 @@
       <h3 class="sg-h3 --top" id="hero-v3-aside">Variante 3 mit Hinweis für eine zweite Zielgruppe — <code>--aside</code></h3>
       <p>Kurzer Hinweis neben den Buttons, z. B. für Tierbesitzer auf einer Seite, die sich an Praxen richtet. Er ist nachrangig: ein Satz Fließtext (Zielgruppe vorweg) + Ghostlink. Desktop in der freien Spalte gegenüber dem Text, auf Höhe der Buttons. Nur Desktop.</p>
       <table class="spec-table">
-        <tr><th>Markup</th><td>Section-Klasse <code>--aside</code> · nach <code>__content</code>: <code>&lt;div class="section-type__aside flow"&gt;</code> mit <code>&lt;p&gt;</code> (<code>--text-base</code>, <code>--bg</code> 85 %, Zielgruppe vorweg, nicht fett) + <code>.btn.--ghost</code> (bricht nicht um)</td></tr>
+        <tr><th>Markup</th><td>Section-Klasse <code>--aside</code> · nach <code>__content</code>: <code>&lt;div class="section-type__aside flow"&gt;</code> mit <code>&lt;p&gt;</code> (<code>--text-base</code>, <code>--bg</code> 85 %, Zielgruppe vorweg, nicht fett) + <code>.btn.--ghost</code> (bricht nicht um, optional <code>.--with-icon</code> mit Icon vorweg, z. B. <code>location_on</code>)</td></tr>
         <tr><th>Desktop</th><td>Mit <code>--align-left</code>: Block rechts am Satzspiegel, Text linksbündig · mit <code>--align-right</code>: links · unten bündig mit der CTA-Zeile (gleicher Innenabstand wie der Textblock, Ghostlink so hoch wie die Buttons) · max. 22rem · bei Text oben oder Mitte unten in der Ecke</td></tr>
         <tr><th>Zentriert</th><td>Eigene Zeile unter dem Textblock, feine helle Linie oben (<code>--bg</code> 35 %), Abstand <code>--base / 2</code></td></tr>
         <tr><th>Mobil</th><td>Ausgeblendet · für Tierbesitzer gibt es mobil eine eigene Section (in Planung)</td></tr>
@@ -4589,7 +4589,7 @@
           </div>
           <div class="section-type__aside flow">
             <p>Für Tierbesitzer: Finde heraus, ob es inuvet auch bei deiner Tierarztpraxis gibt.</p>
-            <a class="btn --ghost" href="#hero-v3-aside">Zum Praxisfinder</a>
+            <a class="btn --ghost --with-icon" href="#hero-v3-aside"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-location_on"></use></svg> Zum Praxisfinder</a>
           </div>
         </div>
       </div>
@@ -4611,7 +4611,7 @@
           </div>
           <div class="section-type__aside flow">
             <p>Für Tierbesitzer: Finde heraus, ob es inuvet auch bei deiner Tierarztpraxis gibt.</p>
-            <a class="btn --ghost" href="#hero-v3-aside">Zum Praxisfinder</a>
+            <a class="btn --ghost --with-icon" href="#hero-v3-aside"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-location_on"></use></svg> Zum Praxisfinder</a>
           </div>
         </div>
       </div>
