@@ -1307,6 +1307,7 @@
     .nav-left > .btn.--icon,
     .nav-right > .btn.--icon,
     .nav-right > .nav-account,
+    .nav-right > .nav-item.--account > .nav-account,
     .nav-hamburger {
       width: calc(var(--base) * 2.25);
       height: calc(var(--base) * 2.25);
@@ -1322,6 +1323,8 @@
       right: calc((100% - 1.25rem) / 2 - 0.25rem);
     }
     .nav-right > .nav-item.--end { display: none; }
+    /* Konto-Menü (.nav-item.--end.--account): mobil bleibt das Icon, das Dropdown ist wie alle aus */
+    .nav-right > .nav-item.--end.--account { display: flex; }
     .mobile-menu.--open { display: flex; flex-direction: column; padding: var(--module); gap: 0.5rem; }
     .mobile-menu .nav-col { display: contents; }
     /* Localization-Form flach halten — sonst liegen Länder-Links inline nebeneinander */
