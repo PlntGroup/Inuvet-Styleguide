@@ -2234,3 +2234,45 @@ function initPdpSlide() {
   });
 }
 document.addEventListener('DOMContentLoaded', initPdpSlide);
+
+/* ─── Parallax beim Scrollen: Hero V3/V4 mit .--parallax (CSS: --parallax, --parallax-y) ───
+   Das Medium wandert um --parallax × Abstand (Section-Mitte ↔ Bildschirmmitte) gegenläufig mit,
+   begrenzt auf den Überstand (--parallax × Section-Höhe). Nur solange die Section sichtbar ist;
+   bei „Bewegung reduzieren“ nichts. Theme-Editor: neu binden nach shopify:section:load.
+   [PORTABEL → Theme] */
+function initParallax() {
+  if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.section-type.--parallax'))
+    .filter(function (el) { return !el.dataset.parallaxReady; });
+  if (!items.length) return;
+  var visible = new Set(initParallax.visible || []);
+  initParallax.visible = visible;
+  var frame = 0;
+  function update() {
+    frame = 0;
+    var vh = window.innerHeight;
+    visible.forEach(function (el) {
+      var strength = parseFloat(getComputedStyle(el).getPropertyValue('--parallax')) || 0;
+      var rect = el.getBoundingClientRect();
+      var max = rect.height * strength;
+      var y = (vh / 2 - (rect.top + rect.height / 2)) * strength;
+      y = Math.max(-max, Math.min(max, y));
+      el.style.setProperty('--parallax-y', y.toFixed(1) + 'px');
+    });
+  }
+  function request() { if (!frame) frame = requestAnimationFrame(update); }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target); });
+    request();
+  });
+  items.forEach(function (el) { el.dataset.parallaxReady = '1'; io.observe(el); });
+  if (!initParallax.bound) {
+    initParallax.bound = true;
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+  }
+  initParallax.request = request;
+  request();
+}
+document.addEventListener('DOMContentLoaded', initParallax);
+document.addEventListener('shopify:section:load', initParallax);

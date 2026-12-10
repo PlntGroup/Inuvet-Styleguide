@@ -2186,6 +2186,20 @@
   .section-type.--v4 .section-type__image video {
     animation: heroPanIn 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
   }
+  /* Parallax beim Scrollen (opt-in .--parallax): Bild/Video wandert langsamer mit als die Seite.
+     --parallax = Stärke (Anteil der Scrollstrecke); das Medium ist oben und unten um diesen Anteil der
+     Section-Höhe größer, damit keine Kante sichtbar wird. initParallax (planet-brands.js) setzt
+     --parallax-y in px. Bei „Bewegung reduzieren“ bleibt alles wie ohne Parallax. */
+  @media (prefers-reduced-motion: no-preference) {
+    .section-type.--v4.--parallax { --parallax: 0.12; }
+    .section-type.--v4.--parallax .section-type__image picture,
+    .section-type.--v4.--parallax .section-type__image .media-video {
+      inset: calc(var(--parallax) * -100%) 0;
+      height: auto;
+      transform: translate3d(0, var(--parallax-y, 0px), 0);
+      will-change: transform;
+    }
+  }
   .section-type.--v4 .section-type__content {
     position: relative;
     z-index: 2;
