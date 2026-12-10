@@ -2202,6 +2202,10 @@
     color: var(--bg);
     margin-bottom: 0;
   }
+  /* Dachzeile (.label-caps über der Headline) auf Bild: hell wie der Fließtext */
+  .section-type.--v4 .section-type__eyebrow {
+    color: color-mix(in srgb, var(--bg) 85%, transparent);
+  }
   /* Ab ~1280px ist die H1 (--text-xl) bei 3.5rem am Deckel. Nur diese Hero-Überschrift wächst weiter. */
   @media (min-width: 1280px) {
     .section-type.--v4 .section-type__headline {
