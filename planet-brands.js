@@ -652,13 +652,41 @@ function initSliders() {
       if (prevBtn) prevBtn.disabled = current === 0;
       if (nextBtn) nextBtn.disabled = current >= maxPage;
     }
-    if (prevBtn) prevBtn.addEventListener('click', function() { if (current > 0) { current--; update(); } });
-    if (nextBtn) nextBtn.addEventListener('click', function() { if (current < getMaxPage()) { current++; update(); } });
+    /* Autoplay: data-autoplay="<Sekunden>" am Slider. Blättert im Kreis, pausiert bei
+       Maus/Fokus über dem Slider und außerhalb des Viewports, stoppt nach dem ersten
+       manuellen Blättern. Aus bei prefers-reduced-motion. */
+    var autoplayMs = (parseFloat(slider.dataset.autoplay) || 0) * 1000;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var autoplayTimer = null, autoplayStopped = autoplayMs <= 0 || reduceMotion;
+    var hovered = false, focused = false, inView = true;
+    function autoplayTick() {
+      if (getMaxPage() === 0) return;
+      current = current >= getMaxPage() ? 0 : current + 1;
+      update();
+    }
+    function autoplaySync() {
+      var run = !autoplayStopped && !hovered && !focused && inView && !document.hidden;
+      if (run && !autoplayTimer) autoplayTimer = setInterval(autoplayTick, autoplayMs);
+      if (!run && autoplayTimer) { clearInterval(autoplayTimer); autoplayTimer = null; }
+    }
+    function autoplayStop() { autoplayStopped = true; autoplaySync(); }
+    if (!autoplayStopped) {
+      slider.addEventListener('mouseenter', function() { hovered = true; autoplaySync(); });
+      slider.addEventListener('mouseleave', function() { hovered = false; autoplaySync(); });
+      slider.addEventListener('focusin', function() { focused = true; autoplaySync(); });
+      slider.addEventListener('focusout', function() { focused = false; autoplaySync(); });
+      document.addEventListener('visibilitychange', autoplaySync);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function(entries) { inView = entries[0].isIntersecting; autoplaySync(); }).observe(slider);
+      }
+    }
+    if (prevBtn) prevBtn.addEventListener('click', function() { autoplayStop(); if (current > 0) { current--; update(); } });
+    if (nextBtn) nextBtn.addEventListener('click', function() { autoplayStop(); if (current < getMaxPage()) { current++; update(); } });
     var startX = 0;
     track.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; }, { passive: true });
     track.addEventListener('touchend', function(e) {
       var diff = startX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 50) { if (diff > 0 && current < getMaxPage()) current++; else if (diff < 0 && current > 0) current--; update(); }
+      if (Math.abs(diff) > 50) { autoplayStop(); if (diff > 0 && current < getMaxPage()) current++; else if (diff < 0 && current > 0) current--; update(); }
     }, { passive: true });
     slides.forEach(function(s, i) {
       if (slider.classList.contains('--featured') || slider.classList.contains('--cols-1') || i < 3) {
@@ -673,6 +701,7 @@ function initSliders() {
     }
     window.addEventListener('resize', function() { update(); });
     update();
+    autoplaySync();
   });
 }
 
