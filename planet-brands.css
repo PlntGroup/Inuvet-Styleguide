@@ -5633,15 +5633,15 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     .testimonial-featured > :not(.testimonial__quote-mark) {
       grid-column: 2 / -1;
     }
-    /* Blätterpfeile in Spalte 1, unten bündig mit der Autorenzeile. Der Slider wird
-       static, damit die Navigation an .testimonial-featured hängt und sein
-       overflow: hidden sie nicht abschneidet. */
+    /* Blätterpfeile rechts in der Autorenzeile, bündig mit dem Ende der Textspalte.
+       Der Slider wird static, damit die Navigation an .testimonial-featured hängt
+       und sein overflow: hidden sie nicht abschneidet. */
     .testimonial-featured > .testimonial-slider.--featured {
       position: static;
     }
     .testimonial-featured > .testimonial-slider.--featured .slider-nav {
       position: absolute;
-      inset-inline-start: 0;
+      inset-inline-end: 0;
       bottom: 0;
       margin-top: 0;
     }
