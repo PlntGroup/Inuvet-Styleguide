@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partnerpraxis-Badge – inuvet (Entwurf)</title>
+  <meta name="robots" content="noindex">
+  <!-- Entwurf der Download-Seite. Nicht im Styleguide, nicht im Theme. Styles kommen live aus dem Styleguide. -->
+  <style>
+    /* Rückfall-Tokens, falls planet-brands.css nicht lädt (Vorschau ohne Netz). Werte aus dem Styleguide. */
+    :root { --module: clamp(1.5rem, 1rem + 2.7vw, 3rem); --half-module: clamp(0.75rem, 0.5rem + 1.35vw, 1.5rem);
+            --fg: #2E2E2E; --fg-muted: #666; --bg: #fff; --border: #d0d0d0; --green: #78b41b; --green-light: #f0fae6;
+            --color-notice-bg: #FEFFDA; --text-sm: 0.875rem; }
+  </style>
+  <link rel="stylesheet" href="https://use.typekit.net/vhh5bbc.css">
+  <link rel="stylesheet" href="../planet-brands.css?v=245">
+  <style>
+    /* Seitenspezifisch, nur mit Tokens */
+    .draft-flag { background: var(--color-notice-bg); padding: calc(var(--half-module) / 2) var(--half-module); font-size: var(--text-sm); }
+    .dl-hero { padding-block: var(--module); }
+    .dl-hero p { max-width: 40rem; }
+    .dl-section { padding-block: var(--module); border-top: 1px solid var(--border); }
+    .dl-steps { counter-reset: step; list-style: none; padding: 0; display: grid; gap: var(--half-module); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+    .dl-steps li { counter-increment: step; border-top: 2px solid var(--green); padding-top: var(--half-module); }
+    .dl-steps li::before { content: counter(step); display: block; font-weight: 700; font-size: 1.5rem; color: var(--green); }
+    .badge-grid { display: grid; gap: var(--half-module); grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr)); }
+    .badge-card { border: 1px solid var(--border); display: grid; grid-template-rows: auto 1fr auto; }
+    .badge-card__stage { background: var(--accent-bg, #f2f2f2); padding: var(--half-module); display: grid; place-items: center; min-height: 12rem; transition: background .2s; }
+    .badge-card__stage img { max-width: 100%; height: auto; display: block; }
+    .badge-card__body { padding: var(--half-module); }
+    .badge-card__meta { color: var(--fg-muted); font-size: var(--text-sm); }
+    .badge-card__actions { padding: 0 var(--half-module) var(--half-module); display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--half-module); row-gap: calc(var(--half-module) / 2); }
+    .btn .material-icons { width: 1.25rem; height: 1.25rem; }
+    .badge-card__actions .btn.--ghost::after { content: none; } /* Kopieren ist keine Weiterleitung: kein Pfeil */
+    .color-pick { display: flex; flex-wrap: wrap; gap: calc(var(--half-module) / 2); border: 0; padding: 0; margin: 0; }
+    .color-pick legend { font-size: var(--text-sm); color: var(--fg-muted); margin-bottom: calc(var(--half-module) / 2); padding: 0; }
+    .color-pick .choice-box { gap: .5em; }
+    .color-pick input { position: absolute; opacity: 0; pointer-events: none; }
+    .color-pick .choice-box:has(input:focus-visible) { outline: 2px solid var(--fg); outline-offset: 2px; }
+    .color-dot { width: 1em; height: 1em; border: 1px solid var(--border); flex: none; }
+    .dl-ways { display: grid; gap: var(--module); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+    .dl-way { border-top: 2px solid var(--green); padding-top: var(--half-module); }
+    .code-box { position: relative; }
+    .code-box pre { background: var(--accent-bg, #f2f2f2); border: 1px solid var(--border); padding: var(--half-module); overflow-x: auto; font-size: var(--text-sm); white-space: pre-wrap; word-break: break-all; margin: 0; }
+    .copy-status { font-size: var(--text-sm); color: var(--green); min-height: 1.5em; }
+    .dont-list { columns: 2 16rem; }
+    .draft-notes { background: var(--color-notice-bg); padding: var(--half-module); }
+    .draft-notes h2 { font-size: 1.25rem; }
+  </style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" id="ui-icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+<symbol id="ui-check" viewBox="0 0 24 24"><g fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></g></symbol>
+<symbol id="ui-content_copy" viewBox="0 0 24 24"><g fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></g></symbol>
+<symbol id="ui-download" viewBox="0 0 24 24"><g fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></g></symbol>
+<symbol id="ui-expand_more" viewBox="0 0 24 24"><g fill="currentColor"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></g></symbol>
+<symbol id="ui-info" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></g></symbol>
+<symbol id="ui-person" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></g></symbol>
+<symbol id="ui-search" viewBox="0 0 24 24"><g fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></g></symbol>
+<symbol id="ui-shopping_cart" viewBox="0 0 24 24"><g fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></g></symbol>
+</svg>
+
+<a class="skip-link" href="#MainContent">Zum Inhalt springen</a>
+<p class="draft-flag"><strong>Mockup</strong> – noch nicht im Shop. <a href="../index.html">Zur Übersicht</a>. Offene Punkte stehen ganz unten auf der Seite.</p>
+
+<nav class="site-nav" aria-label="Seiten-Navigation">
+  <div class="nav-left"></div>
+  <div class="nav-center">
+    <a class="nav-logo" href="#" aria-label="Zur Startseite"><img class="nav-logo__img" src="../assets/brands/inuvet/inuvet-logo.svg" alt="inuvet Logo"></a>
+  </div>
+  <div class="nav-right">
+    <a class="btn --icon" href="#" aria-label="Anmelden"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-person"></use></svg></a>
+    <button class="btn --icon" type="button" aria-label="Suche"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-search"></use></svg></button>
+    <button class="btn --icon" type="button" aria-label="Warenkorb"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-shopping_cart"></use></svg></button>
+  </div>
+</nav>
+
+<main id="MainContent">
+  <div class="container">
+
+    <header class="dl-hero flow">
+      <h1>Das Partnerpraxis-Badge für deine Website</h1>
+      <p>Zeig den Tierhalter*innen auf deiner Praxis-Website, dass du mit inuvet arbeitest. Bild herunterladen, auf deine Website stellen, mit inuvet.com verlinken. Fertig.</p>
+      <div class="btn-row">
+        <a class="btn --ghost" href="#einbau">So baust du es ein</a>
+      </div>
+    </header>
+
+    <section class="dl-section flow" aria-labelledby="motive">
+      <h2 id="motive">1. Motiv auswählen</h2>
+      <p>Wähl die Farbe, die zu deiner Website passt. Die PNG passt in jeden Website-Baukasten. Die SVG ist gestochen scharf, wird aber nicht von jedem Baukasten angenommen. Im Zweifel nimm die PNG.</p>
+      <div class="badge-grid">
+        <article class="badge-card">
+          <div class="badge-card__stage"><img src="partner-badge/inuvet-partnerpraxis-quer.svg" width="290" height="100" alt="Vorschau: Ohne Veti, quer"></div>
+          <div class="badge-card__body flow">
+            <h3>Ohne Veti, quer</h3>
+            <p class="badge-card__meta">Anzeigegröße 290 × 100 px, nicht kleiner</p>
+            <fieldset class="color-pick">
+              <legend>Farbe</legend>
+              <label class="choice-box --sm"><input type="radio" name="c-inuvet-partnerpraxis-quer" value="weiss" checked data-v="{&quot;name&quot;: &quot;inuvet-partnerpraxis-quer&quot;, &quot;svg&quot;: &quot;partner-badge/inuvet-partnerpraxis-quer.svg&quot;, &quot;png&quot;: &quot;partner-badge/inuvet-partnerpraxis-quer@2x.png&quot;, &quot;pngKB&quot;: &quot;5&quot;, &quot;svgKB&quot;: &quot;6&quot;, &quot;code&quot;: &quot;&lt;a href=\&quot;https://inuvet.com/pages/partnerpraxis\&quot;&gt;&lt;img src=\&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-quer.png\&quot; alt=\&quot;inuvet Partnerpraxis\&quot; width=\&quot;290\&quot; height=\&quot;100\&quot;&gt;&lt;/a&gt;&quot;}"><span class="color-dot" style="background:#fff"></span>Weiß</label>
+              <label class="choice-box --sm"><input type="radio" name="c-inuvet-partnerpraxis-quer" value="hellgruen" data-v="{&quot;name&quot;: &quot;inuvet-partnerpraxis-quer-hellgruen&quot;, &quot;svg&quot;: &quot;partner-badge/inuvet-partnerpraxis-quer-hellgruen.svg&quot;, &quot;png&quot;: &quot;partner-badge/inuvet-partnerpraxis-quer-hellgruen@2x.png&quot;, &quot;pngKB&quot;: &quot;5&quot;, &quot;svgKB&quot;: &quot;6&quot;, &quot;code&quot;: &quot;&lt;a href=\&quot;https://inuvet.com/pages/partnerpraxis\&quot;&gt;&lt;img src=\&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-quer-hellgruen.png\&quot; alt=\&quot;inuvet Partnerpraxis\&quot; width=\&quot;290\&quot; height=\&quot;100\&quot;&gt;&lt;/a&gt;&quot;}"><span class="color-dot" style="background:#f0fae6"></span>Hellgrün</label>
+              <label class="choice-box --sm"><input type="radio" name="c-inuvet-partnerpraxis-quer" value="gruen" data-v="{&quot;name&quot;: &quot;inuvet-partnerpraxis-quer-gruen&quot;, &quot;svg&quot;: &quot;partner-badge/inuvet-partnerpraxis-quer-gruen.svg&quot;, &quot;png&quot;: &quot;partner-badge/inuvet-partnerpraxis-quer-gruen@2x.png&quot;, &quot;pngKB&quot;: &quot;5&quot;, &quot;svgKB&quot;: &quot;6&quot;, &quot;code&quot;: &quot;&lt;a href=\&quot;https://inuvet.com/pages/partnerpraxis\&quot;&gt;&lt;img src=\&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-quer-gruen.png\&quot; alt=\&quot;inuvet Partnerpraxis\&quot; width=\&quot;290\&quot; height=\&quot;100\&quot;&gt;&lt;/a&gt;&quot;}"><span class="color-dot" style="background:#78b41b"></span>Grün</label>
+              <label class="choice-box --sm"><input type="radio" name="c-inuvet-partnerpraxis-quer" value="dunkel" data-v="{&quot;name&quot;: &quot;inuvet-partnerpraxis-quer-dunkel&quot;, &quot;svg&quot;: &quot;partner-badge/inuvet-partnerpraxis-quer-dunkel.svg&quot;, &quot;png&quot;: &quot;partner-badge/inuvet-partnerpraxis-quer-dunkel@2x.png&quot;, &quot;pngKB&quot;: &quot;5&quot;, &quot;svgKB&quot;: &quot;6&quot;, &quot;code&quot;: &quot;&lt;a href=\&quot;https://inuvet.com/pages/partnerpraxis\&quot;&gt;&lt;img src=\&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-quer-dunkel.png\&quot; alt=\&quot;inuvet Partnerpraxis\&quot; width=\&quot;290\&quot; height=\&quot;100\&quot;&gt;&lt;/a&gt;&quot;}"><span class="color-dot" style="background:#2E2E2E"></span>Dunkel</label>
+            </fieldset>
+          </div>
+          <div class="badge-card__actions">
+            <button class="btn --primary" type="button" data-copy="code-inuvet-partnerpraxis-quer" data-track="code:inuvet-partnerpraxis-quer"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-content_copy"></use></svg> <span data-label="Einbaucode kopieren">Einbaucode kopieren</span></button>
+            <a class="btn --ghost" data-dl="png" href="partner-badge/inuvet-partnerpraxis-quer@2x.png" download="inuvet-partnerpraxis-quer.png" data-track="png:inuvet-partnerpraxis-quer"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-download"></use></svg> PNG <span>(5 KB)</span></a>
+            <a class="btn --ghost" data-dl="svg" href="partner-badge/inuvet-partnerpraxis-quer.svg" download data-track="svg:inuvet-partnerpraxis-quer"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-download"></use></svg> SVG <span>(6 KB)</span></a>
+            <pre id="code-inuvet-partnerpraxis-quer" hidden>&lt;a href=&quot;https://inuvet.com/pages/partnerpraxis&quot;&gt;&lt;img src=&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-quer.png&quot; alt=&quot;inuvet Partnerpraxis&quot; width=&quot;290&quot; height=&quot;100&quot;&gt;&lt;/a&gt;</pre>
+          </div>
+        </article>
+        <article class="badge-card">
+          <div class="badge-card__stage"><img src="partner-badge/inuvet-partnerpraxis-quadrat.svg" width="180" height="180" alt="Vorschau: Ohne Veti, quadratisch"></div>
+          <div class="badge-card__body flow">
+            <h3>Ohne Veti, quadratisch</h3>
+            <p class="badge-card__meta">Anzeigegröße 180 × 180 px, nicht kleiner</p>
+            <fieldset class="color-pick">
+              <legend>Farbe</legend>
+              <label class="choice-box --sm"><input type="radio" name="c-inuvet-partnerpraxis-quadrat" value="weiss" checked data-v="{&quot;name&quot;: &quot;inuvet-partnerpraxis-quadrat&quot;, &quot;svg&quot;: &quot;partner-badge/inuvet-partnerpraxis-quadrat.svg&quot;, &quot;png&quot;: &quot;partner-badge/inuvet-partnerpraxis-quadrat@2x.png&quot;, &quot;pngKB&quot;: &quot;5&quot;, &quot;svgKB&quot;: &quot;6&quot;, &quot;code&quot;: &quot;&lt;a href=\&quot;https://inuvet.com/pages/partnerpraxis\&quot;&gt;&lt;img src=\&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-quadrat.png\&quot; alt=\&quot;inuvet Partnerpraxis\&quot; width=\&quot;180\&quot; height=\&quot;180\&quot;&gt;&lt;/a&gt;&quot;}"><span class="color-dot" style="background:#fff"></span>Weiß</label>
+              <label class="choice-box --sm"><input type="radio" name="c-inuvet-partnerpraxis-quadrat" value="hellgruen" data-v="{&quot;name&quot;: &quot;inuvet-partnerpraxis-quadrat-hellgruen&quot;, &quot;svg&quot;: &quot;partner-badge/inuvet-partnerpraxis-quadrat-hellgruen.svg&quot;, &quot;png&quot;: &quot;partner-badge/inuvet-partnerpraxis-quadrat-hellgruen@2x.png&quot;, &quot;pngKB&quot;: &quot;5&quot;, &quot;svgKB&quot;: &quot;6&quot;, &quot;code&quot;: &quot;&lt;a href=\&quot;https://inuvet.com/pages/partnerpraxis\&quot;&gt;&lt;img src=\&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-quadrat-hellgruen.png\&quot; alt=\&quot;inuvet Partnerpraxis\&quot; width=\&quot;180\&quot; height=\&quot;180\&quot;&gt;&lt;/a&gt;&quot;}"><span class="color-dot" style="background:#f0fae6"></span>Hellgrün</label>
+              <label class="choice-box --sm"><input type="radio" name="c-inuvet-partnerpraxis-quadrat" value="gruen" data-v="{&quot;name&quot;: &quot;inuvet-partnerpraxis-quadrat-gruen&quot;, &quot;svg&quot;: &quot;partner-badge/inuvet-partnerpraxis-quadrat-gruen.svg&quot;, &quot;png&quot;: &quot;partner-badge/inuvet-partnerpraxis-quadrat-gruen@2x.png&quot;, &quot;pngKB&quot;: &quot;5&quot;, &quot;svgKB&quot;: &quot;6&quot;, &quot;code&quot;: &quot;&lt;a href=\&quot;https://inuvet.com/pages/partnerpraxis\&quot;&gt;&lt;img src=\&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-quadrat-gruen.png\&quot; alt=\&quot;inuvet Partnerpraxis\&quot; width=\&quot;180\&quot; height=\&quot;180\&quot;&gt;&lt;/a&gt;&quot;}"><span class="color-dot" style="background:#78b41b"></span>Grün</label>
+              <label class="choice-box --sm"><input type="radio" name="c-inuvet-partnerpraxis-quadrat" value="dunkel" data-v="{&quot;name&quot;: &quot;inuvet-partnerpraxis-quadrat-dunkel&quot;, &quot;svg&quot;: &quot;partner-badge/inuvet-partnerpraxis-quadrat-dunkel.svg&quot;, &quot;png&quot;: &quot;partner-badge/inuvet-partnerpraxis-quadrat-dunkel@2x.png&quot;, &quot;pngKB&quot;: &quot;5&quot;, &quot;svgKB&quot;: &quot;6&quot;, &quot;code&quot;: &quot;&lt;a href=\&quot;https://inuvet.com/pages/partnerpraxis\&quot;&gt;&lt;img src=\&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-quadrat-dunkel.png\&quot; alt=\&quot;inuvet Partnerpraxis\&quot; width=\&quot;180\&quot; height=\&quot;180\&quot;&gt;&lt;/a&gt;&quot;}"><span class="color-dot" style="background:#2E2E2E"></span>Dunkel</label>
+            </fieldset>
+          </div>
+          <div class="badge-card__actions">
+            <button class="btn --primary" type="button" data-copy="code-inuvet-partnerpraxis-quadrat" data-track="code:inuvet-partnerpraxis-quadrat"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-content_copy"></use></svg> <span data-label="Einbaucode kopieren">Einbaucode kopieren</span></button>
+            <a class="btn --ghost" data-dl="png" href="partner-badge/inuvet-partnerpraxis-quadrat@2x.png" download="inuvet-partnerpraxis-quadrat.png" data-track="png:inuvet-partnerpraxis-quadrat"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-download"></use></svg> PNG <span>(5 KB)</span></a>
+            <a class="btn --ghost" data-dl="svg" href="partner-badge/inuvet-partnerpraxis-quadrat.svg" download data-track="svg:inuvet-partnerpraxis-quadrat"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-download"></use></svg> SVG <span>(6 KB)</span></a>
+            <pre id="code-inuvet-partnerpraxis-quadrat" hidden>&lt;a href=&quot;https://inuvet.com/pages/partnerpraxis&quot;&gt;&lt;img src=&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-quadrat.png&quot; alt=&quot;inuvet Partnerpraxis&quot; width=&quot;180&quot; height=&quot;180&quot;&gt;&lt;/a&gt;</pre>
+          </div>
+        </article>
+        <article class="badge-card">
+          <div class="badge-card__stage"><img src="partner-badge/inuvet-partnerpraxis-veti-daumen-quer.svg" width="440" height="100" alt="Vorschau: Veti „Daumen hoch“, quer"></div>
+          <div class="badge-card__body flow">
+            <h3>Veti „Daumen hoch“, quer</h3>
+            <p class="badge-card__meta">Anzeigegröße 440 × 100 px, nicht kleiner</p>
+            <fieldset class="color-pick">
+              <legend>Farbe</legend>
+              <label class="choice-box --sm"><input type="radio" name="c-inuvet-partnerpraxis-veti-daumen-quer" value="weiss" checked data-v="{&quot;name&quot;: &quot;inuvet-partnerpraxis-veti-daumen-quer&quot;, &quot;svg&quot;: &quot;partner-badge/inuvet-partnerpraxis-veti-daumen-quer.svg&quot;, &quot;png&quot;: &quot;partner-badge/inuvet-partnerpraxis-veti-daumen-quer@2x.png&quot;, &quot;pngKB&quot;: &quot;12&quot;, &quot;svgKB&quot;: &quot;32&quot;, &quot;code&quot;: &quot;&lt;a href=\&quot;https://inuvet.com/pages/partnerpraxis\&quot;&gt;&lt;img src=\&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-veti-daumen-quer.png\&quot; alt=\&quot;inuvet Partnerpraxis\&quot; width=\&quot;440\&quot; height=\&quot;100\&quot;&gt;&lt;/a&gt;&quot;}"><span class="color-dot" style="background:#fff"></span>Weiß</label>
+              <label class="choice-box --sm"><input type="radio" name="c-inuvet-partnerpraxis-veti-daumen-quer" value="hellgruen" data-v="{&quot;name&quot;: &quot;inuvet-partnerpraxis-veti-daumen-quer-hellgruen&quot;, &quot;svg&quot;: &quot;partner-badge/inuvet-partnerpraxis-veti-daumen-quer-hellgruen.svg&quot;, &quot;png&quot;: &quot;partner-badge/inuvet-partnerpraxis-veti-daumen-quer-hellgruen@2x.png&quot;, &quot;pngKB&quot;: &quot;13&quot;, &quot;svgKB&quot;: &quot;32&quot;, &quot;code&quot;: &quot;&lt;a href=\&quot;https://inuvet.com/pages/partnerpraxis\&quot;&gt;&lt;img src=\&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-veti-daumen-quer-hellgruen.png\&quot; alt=\&quot;inuvet Partnerpraxis\&quot; width=\&quot;440\&quot; height=\&quot;100\&quot;&gt;&lt;/a&gt;&quot;}"><span class="color-dot" style="background:#f0fae6"></span>Hellgrün</label>
+            </fieldset>
+          </div>
+          <div class="badge-card__actions">
+            <button class="btn --primary" type="button" data-copy="code-inuvet-partnerpraxis-veti-daumen-quer" data-track="code:inuvet-partnerpraxis-veti-daumen-quer"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-content_copy"></use></svg> <span data-label="Einbaucode kopieren">Einbaucode kopieren</span></button>
+            <a class="btn --ghost" data-dl="png" href="partner-badge/inuvet-partnerpraxis-veti-daumen-quer@2x.png" download="inuvet-partnerpraxis-veti-daumen-quer.png" data-track="png:inuvet-partnerpraxis-veti-daumen-quer"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-download"></use></svg> PNG <span>(12 KB)</span></a>
+            <a class="btn --ghost" data-dl="svg" href="partner-badge/inuvet-partnerpraxis-veti-daumen-quer.svg" download data-track="svg:inuvet-partnerpraxis-veti-daumen-quer"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-download"></use></svg> SVG <span>(32 KB)</span></a>
+            <pre id="code-inuvet-partnerpraxis-veti-daumen-quer" hidden>&lt;a href=&quot;https://inuvet.com/pages/partnerpraxis&quot;&gt;&lt;img src=&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-veti-daumen-quer.png&quot; alt=&quot;inuvet Partnerpraxis&quot; width=&quot;440&quot; height=&quot;100&quot;&gt;&lt;/a&gt;</pre>
+          </div>
+        </article>
+        <article class="badge-card">
+          <div class="badge-card__stage"><img src="partner-badge/inuvet-partnerpraxis-veti-umarmung-quer.svg" width="440" height="100" alt="Vorschau: Veti „Umarmung“, quer"></div>
+          <div class="badge-card__body flow">
+            <h3>Veti „Umarmung“, quer</h3>
+            <p class="badge-card__meta">Anzeigegröße 440 × 100 px, nicht kleiner</p>
+            <fieldset class="color-pick">
+              <legend>Farbe</legend>
+              <label class="choice-box --sm"><input type="radio" name="c-inuvet-partnerpraxis-veti-umarmung-quer" value="weiss" checked data-v="{&quot;name&quot;: &quot;inuvet-partnerpraxis-veti-umarmung-quer&quot;, &quot;svg&quot;: &quot;partner-badge/inuvet-partnerpraxis-veti-umarmung-quer.svg&quot;, &quot;png&quot;: &quot;partner-badge/inuvet-partnerpraxis-veti-umarmung-quer@2x.png&quot;, &quot;pngKB&quot;: &quot;16&quot;, &quot;svgKB&quot;: &quot;72&quot;, &quot;code&quot;: &quot;&lt;a href=\&quot;https://inuvet.com/pages/partnerpraxis\&quot;&gt;&lt;img src=\&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-veti-umarmung-quer.png\&quot; alt=\&quot;inuvet Partnerpraxis\&quot; width=\&quot;440\&quot; height=\&quot;100\&quot;&gt;&lt;/a&gt;&quot;}"><span class="color-dot" style="background:#fff"></span>Weiß</label>
+              <label class="choice-box --sm"><input type="radio" name="c-inuvet-partnerpraxis-veti-umarmung-quer" value="hellgruen" data-v="{&quot;name&quot;: &quot;inuvet-partnerpraxis-veti-umarmung-quer-hellgruen&quot;, &quot;svg&quot;: &quot;partner-badge/inuvet-partnerpraxis-veti-umarmung-quer-hellgruen.svg&quot;, &quot;png&quot;: &quot;partner-badge/inuvet-partnerpraxis-veti-umarmung-quer-hellgruen@2x.png&quot;, &quot;pngKB&quot;: &quot;16&quot;, &quot;svgKB&quot;: &quot;72&quot;, &quot;code&quot;: &quot;&lt;a href=\&quot;https://inuvet.com/pages/partnerpraxis\&quot;&gt;&lt;img src=\&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-veti-umarmung-quer-hellgruen.png\&quot; alt=\&quot;inuvet Partnerpraxis\&quot; width=\&quot;440\&quot; height=\&quot;100\&quot;&gt;&lt;/a&gt;&quot;}"><span class="color-dot" style="background:#f0fae6"></span>Hellgrün</label>
+            </fieldset>
+          </div>
+          <div class="badge-card__actions">
+            <button class="btn --primary" type="button" data-copy="code-inuvet-partnerpraxis-veti-umarmung-quer" data-track="code:inuvet-partnerpraxis-veti-umarmung-quer"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-content_copy"></use></svg> <span data-label="Einbaucode kopieren">Einbaucode kopieren</span></button>
+            <a class="btn --ghost" data-dl="png" href="partner-badge/inuvet-partnerpraxis-veti-umarmung-quer@2x.png" download="inuvet-partnerpraxis-veti-umarmung-quer.png" data-track="png:inuvet-partnerpraxis-veti-umarmung-quer"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-download"></use></svg> PNG <span>(16 KB)</span></a>
+            <a class="btn --ghost" data-dl="svg" href="partner-badge/inuvet-partnerpraxis-veti-umarmung-quer.svg" download data-track="svg:inuvet-partnerpraxis-veti-umarmung-quer"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-download"></use></svg> SVG <span>(72 KB)</span></a>
+            <pre id="code-inuvet-partnerpraxis-veti-umarmung-quer" hidden>&lt;a href=&quot;https://inuvet.com/pages/partnerpraxis&quot;&gt;&lt;img src=&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-veti-umarmung-quer.png&quot; alt=&quot;inuvet Partnerpraxis&quot; width=&quot;440&quot; height=&quot;100&quot;&gt;&lt;/a&gt;</pre>
+          </div>
+        </article>
+        <article class="badge-card">
+          <div class="badge-card__stage"><img src="partner-badge/inuvet-partnerpraxis-veti-umarmung-quadrat.svg" width="240" height="240" alt="Vorschau: Veti „Umarmung“, quadratisch"></div>
+          <div class="badge-card__body flow">
+            <h3>Veti „Umarmung“, quadratisch</h3>
+            <p class="badge-card__meta">Anzeigegröße 240 × 240 px, nicht kleiner</p>
+            <fieldset class="color-pick">
+              <legend>Farbe</legend>
+              <label class="choice-box --sm"><input type="radio" name="c-inuvet-partnerpraxis-veti-umarmung-quadrat" value="weiss" checked data-v="{&quot;name&quot;: &quot;inuvet-partnerpraxis-veti-umarmung-quadrat&quot;, &quot;svg&quot;: &quot;partner-badge/inuvet-partnerpraxis-veti-umarmung-quadrat.svg&quot;, &quot;png&quot;: &quot;partner-badge/inuvet-partnerpraxis-veti-umarmung-quadrat@2x.png&quot;, &quot;pngKB&quot;: &quot;22&quot;, &quot;svgKB&quot;: &quot;72&quot;, &quot;code&quot;: &quot;&lt;a href=\&quot;https://inuvet.com/pages/partnerpraxis\&quot;&gt;&lt;img src=\&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-veti-umarmung-quadrat.png\&quot; alt=\&quot;inuvet Partnerpraxis\&quot; width=\&quot;240\&quot; height=\&quot;240\&quot;&gt;&lt;/a&gt;&quot;}"><span class="color-dot" style="background:#fff"></span>Weiß</label>
+              <label class="choice-box --sm"><input type="radio" name="c-inuvet-partnerpraxis-veti-umarmung-quadrat" value="hellgruen" data-v="{&quot;name&quot;: &quot;inuvet-partnerpraxis-veti-umarmung-quadrat-hellgruen&quot;, &quot;svg&quot;: &quot;partner-badge/inuvet-partnerpraxis-veti-umarmung-quadrat-hellgruen.svg&quot;, &quot;png&quot;: &quot;partner-badge/inuvet-partnerpraxis-veti-umarmung-quadrat-hellgruen@2x.png&quot;, &quot;pngKB&quot;: &quot;22&quot;, &quot;svgKB&quot;: &quot;72&quot;, &quot;code&quot;: &quot;&lt;a href=\&quot;https://inuvet.com/pages/partnerpraxis\&quot;&gt;&lt;img src=\&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-veti-umarmung-quadrat-hellgruen.png\&quot; alt=\&quot;inuvet Partnerpraxis\&quot; width=\&quot;240\&quot; height=\&quot;240\&quot;&gt;&lt;/a&gt;&quot;}"><span class="color-dot" style="background:#f0fae6"></span>Hellgrün</label>
+            </fieldset>
+          </div>
+          <div class="badge-card__actions">
+            <button class="btn --primary" type="button" data-copy="code-inuvet-partnerpraxis-veti-umarmung-quadrat" data-track="code:inuvet-partnerpraxis-veti-umarmung-quadrat"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-content_copy"></use></svg> <span data-label="Einbaucode kopieren">Einbaucode kopieren</span></button>
+            <a class="btn --ghost" data-dl="png" href="partner-badge/inuvet-partnerpraxis-veti-umarmung-quadrat@2x.png" download="inuvet-partnerpraxis-veti-umarmung-quadrat.png" data-track="png:inuvet-partnerpraxis-veti-umarmung-quadrat"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-download"></use></svg> PNG <span>(22 KB)</span></a>
+            <a class="btn --ghost" data-dl="svg" href="partner-badge/inuvet-partnerpraxis-veti-umarmung-quadrat.svg" download data-track="svg:inuvet-partnerpraxis-veti-umarmung-quadrat"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-download"></use></svg> SVG <span>(72 KB)</span></a>
+            <pre id="code-inuvet-partnerpraxis-veti-umarmung-quadrat" hidden>&lt;a href=&quot;https://inuvet.com/pages/partnerpraxis&quot;&gt;&lt;img src=&quot;https://inuvet.com/cdn/shop/files/inuvet-partnerpraxis-veti-umarmung-quadrat.png&quot; alt=&quot;inuvet Partnerpraxis&quot; width=&quot;240&quot; height=&quot;240&quot;&gt;&lt;/a&gt;</pre>
+          </div>
+        </article>
+      </div>
+      <p class="copy-status" role="status" aria-live="polite" id="copy-status"></p>
+    </section>
+
+    <section class="dl-section flow" aria-labelledby="einbau" id="einbau">
+      <h2>2. So baust du es ein</h2>
+      <div class="dl-ways">
+        <div class="dl-way flow">
+          <h3>Weg A: Einbaucode einfügen</h3>
+          <p>Am schnellsten. Klick beim Motiv auf <strong>Einbaucode kopieren</strong> und füg den Code in deine Website ein, z. B. in ein HTML-Element im Footer. Bild, Link und Alternativtext sind schon drin.</p>
+          <p class="badge-card__meta">Das Bild wird dabei von inuvet.com geladen. Erwähne das in deiner Datenschutzerklärung. Wenn du das nicht möchtest, nimm Weg B.</p>
+        </div>
+        <div class="dl-way flow">
+          <h3>Weg B: Bild hochladen und verlinken</h3>
+          <ol>
+            <li>Datei herunterladen und auf deine Website hochladen, am besten in den Footer oder auf die Seite „Über uns“.</li>
+            <li>Das Bild verlinken auf <code>https://inuvet.com/pages/partnerpraxis</code>.</li>
+            <li>Als Alternativtext <code>inuvet Partnerpraxis</code> eintragen.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>Hilfe für deine Website</h3>
+      <p class="badge-card__meta">Die Menüs heißen je nach Version etwas anders.</p>
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-trigger" type="button" aria-expanded="false" onclick="toggleAccordion(this)">WordPress
+            <svg class="material-icons accordion-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-expand_more"></use></svg></button>
+          <div class="accordion-content"><div class="accordion-content__inner flow">
+            <p>Seite oder Footer bearbeiten, Block <strong>Bild</strong> einfügen und die PNG hochladen. In der Werkzeugleiste des Bildes auf <strong>Link</strong> klicken und die Adresse oben eintragen. Den Alternativtext trägst du rechts in den Block-Einstellungen ein. WordPress nimmt SVG ohne Zusatz-Plugin meist nicht an, deshalb hier die PNG nehmen.</p>
+            <p>Für Weg A: Block <strong>Individuelles HTML</strong> einfügen und den Einbaucode hineinkopieren.</p>
+          </div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" type="button" aria-expanded="false" onclick="toggleAccordion(this)">Wix
+            <svg class="material-icons accordion-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-expand_more"></use></svg></button>
+          <div class="accordion-content"><div class="accordion-content__inner flow">
+            <p>Im Editor ein Bild hinzufügen und die PNG hochladen. Bild anklicken, das Link-Symbol wählen, <strong>Webadresse</strong> auswählen und die Adresse oben eintragen. Der Alternativtext steht in den Bildeinstellungen. Bei Wix lieber Weg B nehmen: Eingebetteter Code landet dort in einem eigenen Rahmen, und der Link zählt dann nicht für deine Website.</p>
+          </div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" type="button" aria-expanded="false" onclick="toggleAccordion(this)">Jimdo und andere Baukästen
+            <svg class="material-icons accordion-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-expand_more"></use></svg></button>
+          <div class="accordion-content"><div class="accordion-content__inner flow">
+            <p>Ein Bild-Element einfügen, die PNG hochladen und beim Bild einen Link auf die Adresse oben setzen. Fast jeder Baukasten kann Bilder verlinken. Such im Bild-Menü nach „Link“ oder „Verlinkung“.</p>
+          </div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" type="button" aria-expanded="false" onclick="toggleAccordion(this)">Eigene Website mit HTML
+            <svg class="material-icons accordion-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-expand_more"></use></svg></button>
+          <div class="accordion-content"><div class="accordion-content__inner flow">
+            <p>Weg A: Einbaucode direkt einfügen. Weg B: Datei auf deinen Server laden und im Einbaucode die Adresse bei <code>src</code> auf deine Datei ändern.</p>
+          </div></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" type="button" aria-expanded="false" onclick="toggleAccordion(this)">Text für deine Webagentur
+            <svg class="material-icons accordion-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-expand_more"></use></svg></button>
+          <div class="accordion-content"><div class="accordion-content__inner flow">
+            <div class="code-box"><pre id="agency-text">Hallo,
+
+bitte binde auf unserer Website das Badge „inuvet Partnerpraxis“ ein, am besten im Footer.
+Die Dateien (PNG und SVG) hängen an oder liegen unter: https://inuvet.com/pages/partnerpraxis-badge
+
+- Bild verlinken auf: https://inuvet.com/pages/partnerpraxis
+- Alternativtext: inuvet Partnerpraxis
+- Datei bitte auf unserem eigenen Server ablegen (oder den Einbaucode von der Seite nehmen und die Datenschutzerklärung ergänzen).
+- Nicht kleiner darstellen als auf der Seite angegeben.
+
+Danke!</pre></div>
+            <button class="btn --secondary" type="button" data-copy="agency-text">
+              <svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-content_copy"></use></svg> Text kopieren</button>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dl-section flow" aria-labelledby="regeln">
+      <h2 id="regeln">Bitte beachten</h2>
+      <ul class="dont-list">
+        <li>Das Badge nicht verändern: keine anderen Farben, nicht verzerren, nichts hinzufügen.</li>
+        <li>Nicht kleiner darstellen als angegeben, sonst wird das Logo zu klein.</li>
+        <li>Beim Einbaucode (Weg A) wird das Bild von inuvet.com geladen. Erwähne das in deiner Datenschutzerklärung.</li>
+        <li>Fragen? Schreib uns an <code>[Kontakt einsetzen]</code> oder sprich deine*n Außendienstmitarbeiter*in an.</li>
+      </ul>
+    </section>
+
+    <aside class="dl-section">
+      <div class="draft-notes flow">
+        <h2>Nur im Entwurf: offen vor Go-live</h2>
+        <ol>
+          <li><strong>Linkziel:</strong> <code>/pages/partnerpraxis</code> gibt es noch nicht. Das soll eine eigene Seite für Tierhalter*innen werden. Diese Download-Seite wäre <code>/pages/partnerpraxis-badge</code>, ohne Menüpunkt und mit noindex.</li>
+          <li><strong>Rechtliches:</strong> Name „Partnerpraxis“, Nutzungsrechte an Veti für fremde Websites und <code>rel="sponsored"</code> (nur nötig, wenn es für den Einbau einen Anreiz gibt). Das sollten Fachleute prüfen.</li>
+          <li><strong>Kontakt:</strong> Adresse für Rückfragen einsetzen.</li>
+          <li><strong>Shopify:</strong> Seitenvorlage <code>page.partnerpraxis-badge</code> mit einer Section im inuvet-theme. Die Dateien liegen unter Inhalte → Dateien und werden in der Section ausgewählt. Achtung: Bilder vom Shopify-CDN lädt der Browser trotz <code>download</code> oft nicht herunter, sondern öffnet sie nur. Lösung: je Motiv ein kleines ZIP. Vorher prüfen, ob Shopify ZIP-Dateien unter Inhalte → Dateien annimmt.</li>
+          <li><strong>Einbaucode:</strong> Die Bildadressen im Code (<code>inuvet.com/cdn/shop/files/…</code>) sind Platzhalter. Sie gelten erst, wenn die Dateien unter Inhalte → Dateien liegen. Die Adressen dürfen sich danach nie mehr ändern, sonst sind die Badges auf allen Praxis-Websites kaputt. Dateien deshalb nur über „Ersetzen“ austauschen. Der Hinweis zur Datenschutzerklärung (Weg A) sollte von Fachleuten geprüft werden.</li>
+          <li><strong>Auswertung:</strong> GA4-Event für Download und Kopieren (<code>data-track</code> ist vorbereitet). Ob Praxen das Badge wirklich einbauen, zeigen nur die Backlinks.</li>
+          <li><strong>Sprachen:</strong> AT/CH wie DE. Braucht es EN für UK/IE?</li>
+        </ol>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<script src="../planet-brands.js"></script>
+<script>
+  // Fallback, falls planet-brands.js nicht lädt
+  if (typeof window.toggleAccordion !== "function") {
+    window.toggleAccordion = function (t) { var i = t.closest(".accordion-item"), o = !i.classList.contains("--open"); i.classList.toggle("--open", o); t.setAttribute("aria-expanded", o); };
+  }
+  // Code / Text kopieren
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-copy]"); if (!btn) return;
+    var text = document.getElementById(btn.dataset.copy).textContent;
+    var status = document.getElementById("copy-status");
+    var done = function () {
+      var label = btn.querySelector("span"); if (label) { label.textContent = "Kopiert"; setTimeout(function () { label.textContent = label.dataset.label || "Text kopieren"; }, 2000); }
+      if (status) status.textContent = "In die Zwischenablage kopiert.";
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    function fallback() { var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (err) { status.textContent = "Kopieren nicht möglich, bitte Text markieren."; } ta.remove(); }
+  });
+  // Farbwahl je Motiv: Vorschau, Downloads und Einbaucode umschalten
+  document.addEventListener("change", function (e) {
+    var r = e.target.closest(".color-pick input"); if (!r) return;
+    var card = r.closest(".badge-card"), v = JSON.parse(r.dataset.v);
+    var img = card.querySelector(".badge-card__stage img"); img.src = v.svg;
+    var png = card.querySelector("[data-dl=png]"), svg = card.querySelector("[data-dl=svg]");
+    png.href = v.png; png.setAttribute("download", v.name + ".png"); png.dataset.track = "png:" + v.name; png.querySelector("span").textContent = "(" + v.pngKB + " KB)";
+    svg.href = v.svg; svg.dataset.track = "svg:" + v.name; svg.querySelector("span").textContent = "(" + v.svgKB + " KB)";
+    card.querySelector("pre").textContent = v.code;
+    card.querySelector("[data-copy]").dataset.track = "code:" + v.name;
+  });
+  // Auswertung (Entwurf): nur in der Konsole
+  document.addEventListener("click", function (e) { var a = e.target.closest("[data-track]"); if (a) console.log("[track]", a.dataset.track); });
+</script>
+</body>
+</html>
