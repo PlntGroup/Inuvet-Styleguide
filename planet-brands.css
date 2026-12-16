@@ -6266,6 +6266,9 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .pdp__description { color: var(--fg); font-size: var(--text-base); line-height: var(--lh-base); margin-bottom: var(--half-module); }
   /* USP-Liste (.check-list, global margin:0) in den Info-Spalten-Rhythmus einreihen — sonst klebt der Preis darunter */
   .pdp__info .check-list { margin-bottom: var(--half-module); }
+  /* Fußnote zur USP-Liste (.pdp__type-hint, z. B. „*Allergiker …“): gehört zur Liste — eng darunter, Rhythmus-Abstand danach */
+  .pdp__info .check-list:has(+ .pdp__type-hint) { margin-bottom: 0; }
+  .pdp__info > .check-list + .pdp__type-hint { margin-bottom: var(--half-module); }
   .pdp__info .social-proof { margin-bottom: var(--half-module); }
   .pdp__variants { margin-bottom: var(--half-module); }
   /* Typ-Selektor → Preis: etwas enger als Standard-Rhythmus */
