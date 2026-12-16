@@ -228,7 +228,7 @@ function initAnnouncementBar() {
 document.addEventListener('DOMContentLoaded', initAnnouncementBar);
 
 function toggleAccordion(trigger) {
-  const item = trigger.parentElement;
+  const item = trigger.closest('.accordion-item') || trigger.parentElement; // Button kann in einer Überschrift stecken
   const isOpen = item.classList.toggle('--open');
   trigger.setAttribute('aria-expanded', isOpen);
 }

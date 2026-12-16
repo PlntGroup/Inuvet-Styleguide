@@ -1565,6 +1565,8 @@
   /* Visuelle Überschriften-Klassen für Demo-Zwecke (kein semantisches Gewicht) */
   .h1 { font-size: var(--text-xl); font-weight: 700; line-height: var(--lh-h1); letter-spacing: -0.02em; }
   .h2 { font-size: var(--text-l); font-weight: 700; line-height: var(--lh-h2); }
+  /* Optik einer h4, wenn die Ebene eine andere ist (z. B. h3 im Cookie-Fenster) oder es keine Überschrift sein soll (Footer-Spaltentitel) */
+  .h4 { font-size: var(--text-base); font-weight: 700; line-height: var(--lh-base); }
   code { font-family: monospace; font-size: 0.85em; }
   /* ─── Text Utilities ─── */
   .text-xs   { font-size: var(--text-xs); }
@@ -2237,6 +2239,8 @@
     max-width: 44rem;
     text-shadow: 0 1px 14px var(--color-overlay-dark);
   }
+  /* Weitere Heros als h2 in H1-Größe (.h1, Einstellung „Überschrift groß wie H1“): Abstand darunter wie nach h1 */
+  .section-type__content.flow > .section-type__headline.h1 + * { --flow-space: calc(var(--half-module) * 1.5); }
   .section-type.--v4 .section-type__headline {
     color: var(--bg);
     margin-bottom: 0;
@@ -2556,7 +2560,8 @@
     line-height: var(--lh-base);
   }
   /* Produkt: Headline-Row ist Wrapper (kein h3-Direktkind) — Abstand wie .flow > h3 + * */
-  .flow > .tile__headline-row + * {
+  .flow > .tile__headline-row + *,
+  .flow > .tile__headline + * {
     --flow-space: calc(var(--base) * 0.75);
   }
   .tile > .flow + .tile__price {
@@ -3334,6 +3339,9 @@
     text-align: left;
   }
   .accordion-item:not(.--open) .accordion-trigger:hover { color: var(--fg-muted); }
+  /* Titel als Überschrift (h2 auf der PDP, h3/h4 bei FAQ): <hN class="accordion-heading"><button class="accordion-trigger">.
+     Ebene nur für Gliederung und SEO, die Größe bestimmt weiter der Button. */
+  .accordion-heading { margin: 0; font: inherit; }
   .accordion-icon {
     font-size: calc(var(--base) * 1.25);
     transition: transform var(--anim-fast);
@@ -4785,12 +4793,12 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   :where(.flow, .rte) > h1 + :where(.flow, .rte) > * { --flow-space: var(--half-module); }
   :is(.flow, .rte) > h2 + * { --flow-space: var(--half-module); }
   :is(.flow, .rte) > h3 + * { --flow-space: calc(var(--base) * 0.75); }
-  :is(.flow, .rte) > :is(h4, h5, h6) + * { --flow-space: calc(var(--base) * 0.5); }
+  :is(.flow, .rte) > :is(h4, h5, h6, .h4) + * { --flow-space: calc(var(--base) * 0.5); }
 
   /* Vor Heading: neuer Abschnitt */
   :is(.flow, .rte) > * + :is(h1, h2) { --flow-space: var(--module); }
   :is(.flow, .rte) > * + h3 { --flow-space: var(--half-module); }
-  :is(.flow, .rte) > * + :is(h4, h5, h6) { --flow-space: calc(var(--base) * 1.5); }
+  :is(.flow, .rte) > * + :is(h4, h5, h6, .h4) { --flow-space: calc(var(--base) * 1.5); }
 
   /* Heading auf Heading: Unterüberschrift bleibt nah */
   :is(.flow, .rte) > :is(h1, h2, h3, h4, h5) + :is(h2, h3, h4, h5, h6),
@@ -5109,14 +5117,17 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
      (h3 Newsletter / h4 Links+About) → gleiche Zäsur wie Praxis-Tile (.flow > h3 + *). */
   .footer-col h4,
   .footer-row h4 { margin-bottom: 0; }
+  /* Spaltentitel ohne Überschrift (p.h4, Navigation ist keine Gliederung): Farbe wie h4, nicht wie Fließtext */
+  .footer-col .h4,
+  .footer-row .h4 { color: inherit; }
   .footer-col h3 {
     font-size: var(--text-m);
     font-weight: 700;
     line-height: var(--lh-h3);
     margin: 0;
   }
-  .footer-col.flow > :is(h3, h4) + *,
-  .footer-row.flow > :is(h3, h4) + * {
+  .footer-col.flow > :is(h3, h4, .h4) + *,
+  .footer-row.flow > :is(h3, h4, .h4) + * {
     --flow-space: calc(var(--base) * 0.75);
   }
   /* Form strukturell unter dem Text-Flow */
@@ -8048,8 +8059,11 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     flex: 1;
     padding-top: var(--half-module);
   }
-  /* .blog-card__meta — nutzt .label-caps · Abstand Meta→Titel via .flow > * + h3 */
+  /* .blog-card__meta — nutzt .label-caps · Abstand Meta→Titel siehe unten */
   .blog-card__title { font-size: var(--text-m); font-weight: 700; line-height: var(--lh-h3); }
+  /* Titel ist h2 (Übersicht hat nur die h1 darüber): Abstände wie bei h3 */
+  .flow > * + .blog-card__title { --flow-space: var(--half-module); }
+  .flow > .blog-card__title + * { --flow-space: calc(var(--base) * 0.75); }
   .blog-card__title a,
   .blog-card__title a:visited { color: inherit; text-decoration: none; }
   .blog-card__title a:hover { color: inherit; }
