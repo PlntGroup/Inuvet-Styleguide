@@ -38,7 +38,7 @@ Shopify-`assets/` ist flach. Dateiname = Theme-Asset.
 
 ## Creatives (Anzeigen, Social, Karussells)
 
-Verbindlich ist **Styleguide F.1 Image Ads**: [`styleguide.html#F1`](./styleguide.html#F1), live https://plntgroup.github.io/Inuvet-Styleguide/styleguide.html#F1 (Logo auf Foto weiß, keine Farbflächen hinter Text, kein Button, Schutzzonen je Format, Lesbarkeit, Karussell). F.1 hat Vorrang vor allen älteren Vorlagen im Drive (`01_Corporate_Design/00_Styleguide`, Creative-Ads-README, frühere Kampagnen).
+Verbindlich ist **Styleguide F.1 Image Ads**: [`styleguide.html#F1`](./styleguide.html#F1), live https://plntgroup.github.io/Inuvet-Styleguide/styleguide.html#F1 (Logo auf Foto weiß, keine Farbflächen hinter Text, kein Button, Schutzzonen je Format, Lesbarkeit, Karussell). Für Videos zusätzlich **F.2 Video Ads**: [`styleguide.html#F2`](./styleguide.html#F2) (Szenenablauf 9:16, Untertitel, Bauchbinde, Formate und Schutzzonen, Technik). F.1 hat Vorrang vor allen älteren Vorlagen im Drive (`01_Corporate_Design/00_Styleguide`, Creative-Ads-README, frühere Kampagnen).
 
 Material nur aus den Quellen im Abschnitt „Quellen für Creatives“ der Kurzregeln: https://docs.google.com/document/d/1_kH9xfZcRrAC7xiyhCuPDSYQNc8etbYvrzTVbDR-hVU/edit. Andere Ordner nicht durchsuchen.
 

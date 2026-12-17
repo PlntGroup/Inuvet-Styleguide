@@ -567,6 +567,15 @@ var SG_LOGOS_PHOTO = {
   manukalind: 'assets/brands/manukalind/manukalind-mark-white.svg'
 };
 
+/* Main logo for logo demos and opener/end cards: data-sg-logo="main" / "main-white".
+   ManukaLind: stacked standard logo; the horizontal logo stays for headers. Others: same as above. */
+var SG_LOGOS_MAIN = {
+  manukalind: 'assets/brands/manukalind/manukalind-logo-standard.svg'
+};
+var SG_LOGOS_MAIN_WHITE = {
+  manukalind: 'assets/brands/manukalind/manukalind-logo-standard-white.svg'
+};
+
 var SG_BRANDS = ['planimol', 'campus', 'manukalind', 'eqx'];
 
 function currentSgBrand() {
@@ -588,8 +597,13 @@ function applySgBrand(brand, persist) {
   });
   document.querySelectorAll('[data-sg-logo]').forEach(function (img) {
     var variant = img.getAttribute('data-sg-logo');
-    var map = variant === 'photo' ? SG_LOGOS_PHOTO : variant === 'white' ? SG_LOGOS_WHITE : null;
-    img.src = map && map[brand] ? map[brand] : SG_LOGOS[brand];
+    var isMain = variant === 'main' || variant === 'main-white';
+    var isWhite = variant === 'white' || variant === 'main-white';
+    var map = variant === 'photo' ? SG_LOGOS_PHOTO
+      : isWhite ? (isMain && SG_LOGOS_MAIN_WHITE[brand] ? SG_LOGOS_MAIN_WHITE : SG_LOGOS_WHITE)
+      : null;
+    var base = isMain && SG_LOGOS_MAIN[brand] ? SG_LOGOS_MAIN[brand] : SG_LOGOS[brand];
+    img.src = map && map[brand] ? map[brand] : base;
     img.classList.toggle('sg-logo-white', !!map && !map[brand]);
     img.alt = brand === 'planimol' ? 'Planimol Logo' : brand === 'campus' ? 'inuvet Campus Logo' : brand === 'manukalind' ? 'ManukaLind Logo' : brand === 'eqx' ? 'EQX Logo' : 'inuvet Logo';
   });

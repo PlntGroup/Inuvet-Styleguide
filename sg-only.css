@@ -775,3 +775,93 @@ html[data-brand="eqx"] .color-card[data-sg-brand="eqx"] { display: block; }
 
 /* Markenwechsel: weißes Logo ohne eigene Datei (EQX) */
 .sg-logo-white { filter: brightness(0) invert(1); }
+
+/* ─── F.2 Video Ads ───
+   Mini frames in cqw like F.1. Safe-zone overlay toggled by checkbox (no JS). */
+.sg-carousel.--video { grid-auto-columns: minmax(10rem, 12.5rem); }
+.sg-safezone.--r16x9 { aspect-ratio: 16 / 9; }
+.sg-safezone.--video .sg-safezone__reels { top: 50%; }
+.sg-safezone.--instream .sg-safezone__safe { inset: 5% 5% 20% 5%; }
+.sg-safezone.--instream .sg-safezone__tag.--bottom { bottom: 7%; }
+.sg-video__toggle { width: fit-content; }
+
+.sg-ad.--r16x9 { aspect-ratio: 16 / 9; }
+.sg-ad.--video .sg-ad__zones { display: none; }
+.sg-video:has(.sg-video__toggle input:checked) .sg-ad__zones { display: block; }
+.sg-ad.--video .sg-ad__zone.--reels { top: 50%; }
+.sg-ad.--r16x9 .sg-ad__zone.--top { height: 5%; }
+.sg-ad.--r16x9 .sg-ad__zone.--bottom { height: 20%; }
+.sg-ad.--r16x9 .sg-ad__zone.--left,
+.sg-ad.--r16x9 .sg-ad__zone.--right { top: 5%; bottom: 20%; width: 5%; }
+
+.sg-ad.--video .sg-ad__photo { object-position: 30% 50%; }
+.sg-ad.--video .badge { font-size: 3cqw; padding: 0.6cqw 1.4cqw; }
+.sg-ad.--video .sg-ad__copy { top: 16%; left: 6cqw; right: 6cqw; }
+.sg-ad.--video .sg-ad__copy > p:has(.badge) { font-size: 3cqw; line-height: 1; }
+.sg-ad.--video .sg-ad__headline { font-size: 8.5cqw; }
+.sg-ad.--video .sg-ad__sub { font-size: 3.8cqw; line-height: 1.3; }
+/* Packshot: visible product (PNG alpha box x 9.8–90.3 %, y 24.8–77.4 %) is 73 % of the
+   frame width and centred both ways; its lower right corner may reach into the icon column */
+.sg-ad.--video .sg-ad__pack { left: 50%; top: 50%; bottom: auto; width: 90.6cqw; translate: -50% -51.1%; }
+.sg-ad.--video .sg-ad__label { bottom: 37%; right: 22cqw; } /* clear of the icon column from 50 % */
+.sg-ad__note { font-size: 2.6cqw; }
+
+/* Light scenes: bright category colour, dark text */
+.sg-ad.--light { background: var(--cat-magendarm-light); }
+.sg-ad.--light .sg-ad__headline { color: var(--fg); text-shadow: none; }
+.sg-section-v2 .sg-ad.--light p { color: var(--fg); }
+
+/* Logo scenes: centred in the safe area (14–65 %) */
+.sg-ad.--v-logo { background: var(--green); }
+.sg-ad__mark { position: absolute; left: 50%; top: 39.5%; width: 44cqw; height: auto; translate: -50% -50%; }
+.sg-ad.--v-logo .sg-ad__mark { animation: sg-video-logo 3s ease-out infinite; }
+@keyframes sg-video-logo { 0% { opacity: 0; scale: 0.85; } 30%, 100% { opacity: 1; scale: 1; } }
+.sg-ad__scrim.--full { background: color-mix(in srgb, var(--fg) 45%, transparent); }
+.sg-ad__scrim.--mid { background: linear-gradient(to top, color-mix(in srgb, var(--fg) 30%, transparent) 0%, color-mix(in srgb, var(--fg) 75%, transparent) 38%, transparent 75%); }
+
+/* CTA scene: packshot left, round seal overlapping top right */
+.sg-ad__seal, .sg-section-v2 .sg-ad p.sg-ad__seal {
+  position: absolute; left: 62cqw; top: 29%; width: 28cqw; aspect-ratio: 1; margin: 0; padding: 4cqw;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--green); color: var(--bg);
+  font-size: 3.6cqw; font-weight: 700; line-height: 1.15; text-align: center;
+}
+
+/* Subtitles: one word at a time, bottom edge on the bottom safe zone */
+.sg-ad__subtitle { position: absolute; left: 6cqw; right: 6cqw; bottom: 36%; margin: 0; display: grid; justify-items: center; }
+.sg-ad__subtitle span {
+  grid-area: 1 / 1; padding: 0.6cqw 1.6cqw;
+  background: var(--bg); color: var(--fg); font-size: 7cqw; font-weight: 700; line-height: 1.1;
+  opacity: 0; animation: sg-video-word 3s steps(1, end) infinite;
+}
+.sg-ad__subtitle span:nth-child(2) { animation-delay: 0.6s; }
+.sg-ad__subtitle span:nth-child(3) { animation-delay: 1.2s; }
+.sg-ad__subtitle span:nth-child(4) { animation-delay: 1.8s; }
+.sg-ad__subtitle span:nth-child(5) { animation-delay: 2.4s; }
+@keyframes sg-video-word { 0% { opacity: 1; } 20%, 100% { opacity: 0; } }
+
+/* Lower third: name on top, description below */
+.sg-ad__lower-third { position: absolute; left: 6cqw; right: 6cqw; bottom: 47%; display: grid; justify-items: start; }
+.sg-ad__lower-third p { margin: 0; }
+/* Same size as the subtitles: name bold on --bg, role regular on brand green */
+.sg-section-v2 .sg-ad p.sg-ad__lt-name, .sg-section-v2 .sg-ad p.sg-ad__lt-role { padding: 0.6cqw 1.6cqw; font-size: 7cqw; line-height: 1.1; }
+.sg-section-v2 .sg-ad p.sg-ad__lt-name { background: var(--bg); color: var(--fg); font-weight: 700; }
+.sg-section-v2 .sg-ad p.sg-ad__lt-role { background: var(--green); color: var(--bg); }
+
+/* 16:9: lower third left above the subtitles, bottom zone 20 % */
+.sg-ad.--r16x9 .sg-ad__photo { object-position: 50% 40%; }
+.sg-ad.--r16x9 .sg-ad__subtitle { bottom: 21%; }
+.sg-ad.--r16x9 .sg-ad__subtitle span { font-size: 3.6cqw; padding: 0.4cqw 1cqw; }
+.sg-ad.--r16x9 .sg-ad__lower-third { left: 5cqw; bottom: 34%; }
+.sg-section-v2 .sg-ad.--r16x9 p.sg-ad__lt-name, .sg-section-v2 .sg-ad.--r16x9 p.sg-ad__lt-role { font-size: 3.6cqw; padding: 0.4cqw 1cqw; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-ad.--v-logo .sg-ad__mark, .sg-ad__subtitle span { animation: none; }
+  .sg-ad__subtitle span:nth-child(4) { opacity: 1; }
+}
+
+/* Packshot variant on the brand main colour (logo green, A.1): white text, no scrim;
+   seal inverts to white so it stays visible */
+.sg-ad.--brand { background: var(--green); }
+.sg-ad.--brand .sg-ad__headline { text-shadow: none; }
+.sg-section-v2 .sg-ad.--brand p.sg-ad__seal { background: var(--bg); color: var(--fg); }

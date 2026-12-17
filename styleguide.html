@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="brand-eqx.css?v=4">
   <link rel="stylesheet" href="brand-inuvet.css?v=1">
   <link id="skin-campus" rel="stylesheet" href="brand-campus.css?v=2" disabled>
-  <link rel="stylesheet" href="sg-only.css?v=102">
+  <link rel="stylesheet" href="sg-only.css?v=107">
   <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/lottie-player.js"></script>
   <style>
     html { scroll-padding-top: var(--module); }
@@ -198,6 +198,7 @@
       <div class="sg-nav-group">
         <span class="sg-nav-group__title">F — Creatives</span>
         <a href="#F1">F.1 Image Ads</a>
+        <a href="#F2">F.2 Video Ads</a>
       </div>
 
     </nav>
@@ -229,18 +230,31 @@
         <tr><th>Mindestgröße</th><td><code>3rem</code> = <code>var(--module)</code>. Darunter wird die Wortmarke unleserlich.</td></tr>
         <tr><th>Hintergrund</th><td>Bevorzugt auf Weiß oder <code>--green-light</code>. Auf Brand-Grün (<code>--green</code>) Logo komplett in Weiß.</td></tr>
       </table>
+      <p class="sg-caption" data-sg-brand="manukalind">ManukaLind: Standard ist das gestapelte Logo (<code>manukalind-logo-standard.svg</code>, weiß <code>manukalind-logo-standard-white.svg</code>), Bildmarke <code>#00975f</code> = <code>--green</code>, Wortmarke <code>#000000</code> = <code>--fg</code>. Das Querformat (<code>manukalind-logo.svg</code>) bleibt für Header und schmale Flächen, auf Fotos nur die weiße Bildmarke (<a href="#F1">F.1</a>).</p>
       <div class="col-grid --spaced" data-cols="2">
         <figure>
           <div class="sg-demo --white --center">
-            <img src="assets/brands/inuvet/inuvet-logo.svg" alt="inuvet Logo auf weißem Hintergrund" class="sg-logo-demo" data-sg-logo>
+            <img src="assets/brands/inuvet/inuvet-logo.svg" alt="inuvet Logo auf weißem Hintergrund" class="sg-logo-demo" data-sg-logo="main">
           </div>
           <figcaption class="sg-caption">Logo auf hellem Hintergrund</figcaption>
         </figure>
         <figure>
           <div class="sg-demo --green-solid --center">
-            <img src="assets/brands/inuvet/inuvet-logo.svg" alt="inuvet Logo in Weiß auf grünem Hintergrund" class="sg-logo-demo --invert" data-sg-logo="white">
+            <img src="assets/brands/inuvet/inuvet-logo.svg" alt="inuvet Logo in Weiß auf grünem Hintergrund" class="sg-logo-demo --invert" data-sg-logo="main-white">
           </div>
           <figcaption class="sg-caption">Logo in Weiß auf Markengrün</figcaption>
+        </figure>
+        <figure data-sg-brand="manukalind">
+          <div class="sg-demo --white --center">
+            <img src="assets/brands/manukalind/manukalind-logo.svg" alt="ManukaLind Logo quer auf weißem Hintergrund" class="sg-logo-demo">
+          </div>
+          <figcaption class="sg-caption">Querformat für Header und schmale Flächen</figcaption>
+        </figure>
+        <figure data-sg-brand="manukalind">
+          <div class="sg-demo --green-solid --center">
+            <img src="assets/brands/manukalind/manukalind-logo-white.svg" alt="ManukaLind Logo quer in Weiß auf grünem Hintergrund" class="sg-logo-demo">
+          </div>
+          <figcaption class="sg-caption">Querformat in Weiß auf Markengrün</figcaption>
         </figure>
         <figure data-sg-brand="inuvet">
           <div class="sg-demo --white --stack">
@@ -7880,6 +7894,215 @@
       <p class="sg-caption">Quellen: <a href="https://support.google.com/adspolicy/answer/6363786">Google: Anforderungen an responsive Anzeigen</a> · <a href="https://support.google.com/google-ads/answer/9823397">Google: Best Practices responsive Displayanzeigen</a> · <a href="https://support.google.com/google-ads/answer/1722096">Google: hochgeladene Displayanzeigen</a> · Meta-Werte nach aktuellen Branchenübersichten, z. B. <a href="https://terrads.com/blog/meta-safe-zones-are-percentages">Terrads</a>; Meta selbst zeigt sie in der Vorschau des Werbeanzeigenmanagers.</p>
     </section>
 
+    <section class="sg-section-v2 flow sg-video" id="F2">
+      <h2 class="section-label">F.2 — Video Ads</h2>
+      <div class="col-grid" data-cols="2">
+        <p>Regeln für bezahlte Videoanzeigen bei Meta (Reels, Stories, Feed), TikTok und YouTube. Es gilt alles aus <a href="#F1">F.1 Image Ads</a> (Logo, Texte, Material, Freigabe); hier steht nur, was beim Video dazukommt oder anders ist.</p>
+        <p>Hauptformat ist 9:16. Die Schutzzonen ändern die Plattformen gelegentlich; vor der Produktion die Vorschau im jeweiligen Werbetool prüfen. Stand der Werte: Dezember 2026.</p>
+      </div>
+
+      <h3 class="sg-h3 --top">Ablauf: fünf Szenen in 9:16</h3>
+      <p class="sg-p">Ein Spot von 15 Sekunden. Das Produkt steht spätestens nach 3 Sekunden im Bild, weil viele danach weiterwischen. Alle Inhalte liegen im sicheren Bereich.</p>
+      <label class="form-check sg-video__toggle">
+        <input type="checkbox">
+        <span>Schutzzonen einblenden</span>
+      </label>
+      <div class="sg-carousel --video">
+        <figure class="sg-carousel__card">
+          <div class="sg-ad --r9x16 --video --v-logo">
+            <img src="assets/brands/inuvet/inuvet-logo-weiss.svg" alt="inuvet" class="sg-ad__mark" data-sg-logo="main-white">
+            <div class="sg-ad__zones" aria-hidden="true"><span class="sg-ad__zone --top"></span><span class="sg-ad__zone --bottom"></span><span class="sg-ad__zone --left"></span><span class="sg-ad__zone --right"></span><span class="sg-ad__zone --reels"></span></div>
+          </div>
+          <figcaption class="sg-caption">1 · 0–1,5 s · Logo-Animation</figcaption>
+        </figure>
+        <figure class="sg-carousel__card">
+          <div class="sg-ad --r9x16 --video --light">
+            <div class="sg-ad__copy flow">
+              <p><span class="badge">Magen &amp; Darm</span></p>
+              <h2 class="sg-ad__headline">Stoppt Durchfall. Schnell.</h2>
+            </div>
+            <img src="assets/brands/inuvet/images/Inuvet_EnteroGast_Akut_Packshot_TRANS_beschnitten.png" alt="EnteroGast akut: Tabletten, Pulver-Dose und Sachet" class="sg-ad__pack">
+            <div class="sg-ad__zones" aria-hidden="true"><span class="sg-ad__zone --top"></span><span class="sg-ad__zone --bottom"></span><span class="sg-ad__zone --left"></span><span class="sg-ad__zone --right"></span><span class="sg-ad__zone --reels"></span></div>
+          </div>
+          <figcaption class="sg-caption">2 · 1,5–5 s · Packshot + Benefit</figcaption>
+        </figure>
+        <figure class="sg-carousel__card">
+          <div class="sg-ad --r9x16 --video --quote">
+            <img src="assets/brands/inuvet/images/Inuvet_Hunde-Wiese_01.jpg" alt="Zwei Hunde auf einer Pusteblumenwiese" class="sg-ad__photo">
+            <div class="sg-ad__scrim --mid" aria-hidden="true"></div>
+            <div class="sg-ad__label flow">
+              <svg class="material-icons sg-ad__quote-mark" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-format_quote"></use></svg>
+              <blockquote class="sg-ad__quote"><p>Gutes, hilfreiches Produkt, das von Hunden wie auch Katzen gerne genommen wird.</p></blockquote>
+              <p class="sg-ad__sub"><span class="sg-ad__stars" role="img" aria-label="5 von 5 Sternen"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-star"></use></svg><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-star"></use></svg><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-star"></use></svg><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-star"></use></svg><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-star"></use></svg></span> Stefan · Bewertung im inuvet-Shop</p>
+            </div>
+            <div class="sg-ad__zones" aria-hidden="true"><span class="sg-ad__zone --top"></span><span class="sg-ad__zone --bottom"></span><span class="sg-ad__zone --left"></span><span class="sg-ad__zone --right"></span><span class="sg-ad__zone --reels"></span></div>
+          </div>
+          <figcaption class="sg-caption">3 · 5–10 s · Testimonial</figcaption>
+        </figure>
+        <figure class="sg-carousel__card">
+          <div class="sg-ad --r9x16 --video --light --v-cta">
+            <div class="sg-ad__copy flow">
+              <h2 class="sg-ad__headline">Jetzt in der Tierarztpraxis fragen</h2>
+              <p class="sg-ad__note">Diät-Ergänzungsfuttermittel</p>
+            </div>
+            <img src="assets/brands/inuvet/images/Inuvet_EnteroGast_Akut_Packshot_TRANS_beschnitten.png" alt="EnteroGast akut: Tabletten, Pulver-Dose und Sachet" class="sg-ad__pack">
+            <p class="sg-ad__seal">Nur in deiner Tierarzt&shy;praxis</p>
+            <div class="sg-ad__zones" aria-hidden="true"><span class="sg-ad__zone --top"></span><span class="sg-ad__zone --bottom"></span><span class="sg-ad__zone --left"></span><span class="sg-ad__zone --right"></span><span class="sg-ad__zone --reels"></span></div>
+          </div>
+          <figcaption class="sg-caption">4 · 10–13 s · CTA + Badge</figcaption>
+        </figure>
+        <figure class="sg-carousel__card">
+          <div class="sg-ad --r9x16 --video --v-end">
+            <img src="assets/brands/inuvet/images/Inuvet_Hunde-Wiese_01.jpg" alt="Zwei Hunde auf einer Pusteblumenwiese" class="sg-ad__photo">
+            <div class="sg-ad__scrim --full" aria-hidden="true"></div>
+            <img src="assets/brands/inuvet/inuvet-logo-weiss.svg" alt="inuvet" class="sg-ad__mark" data-sg-logo="photo">
+            <div class="sg-ad__zones" aria-hidden="true"><span class="sg-ad__zone --top"></span><span class="sg-ad__zone --bottom"></span><span class="sg-ad__zone --left"></span><span class="sg-ad__zone --right"></span><span class="sg-ad__zone --reels"></span></div>
+          </div>
+          <figcaption class="sg-caption">5 · 13–15 s · Logo weiß auf Film</figcaption>
+        </figure>
+      </div>
+      <table class="spec-table">
+        <tr><th>1 Logo-Animation</th><td>Freigegebene Logo-Animation, Logo weiß auf Markengrün (<a href="#A1">A.1</a>). Höchstens 1,5 s. Das erste Bild ist oft das Vorschaubild: im Werbetool ein Bild aus Szene 2 als Vorschau wählen.</td></tr>
+        <tr><th>2 Packshot + Benefit</th><td>Was kann das Produkt: Badge und eine Headline aus dem Text-Master bzw. der Kurzbeschreibung (<code>custom.kurzbeschreibung</code>), höchstens zwei Zeilen. Kein zweiter Textblock, damit der Packshot groß bleibt; weitere Benefits in eine eigene Szene. Packshot freigestellt (<code>_TRANS_beschnitten.png</code>) auf der hellen Kategoriefarbe (<code>--cat-*-light</code>), Groß und mittig: Das sichtbare Produkt ist 73 % der Bildbreite breit und steht horizontal und vertikal in der Bildmitte. Maßgeblich ist das Produkt, nicht die PNG mit ihrem transparenten Rand. Die rechte untere Ecke darf dabei in die Symbolspalte ragen, Text und Logo nie. Kein Text darf verdeckt werden. Text dunkel, Badge der Kategorie (<a href="#B2">B.2</a>). Variante auf Markengrün siehe unten.</td></tr>
+        <tr><th>3 Testimonial</th><td>Anführungszeichen-Icon, Zitat, darunter Name. Es gelten die Regeln für Zitate aus F.1: Reviews.io, wörtlich, nur Vorname, keine Wirk- oder Heilaussagen, rechtlich prüfen. Spricht eine Person selbst in die Kamera: Bauchbinde statt Namenszeile, dazu Untertitel. Ein rundes Porträt neben dem Namen nur mit Einwilligung der Person.</td></tr>
+        <tr><th>4 CTA + Badge</th><td>Call-to-Action als reiner Text, kein Button: Der Button kommt aus dem Werbeanzeigenmanager. Packshot so groß wie in Szene 2, mit rundem Störer in Markengrün, Text weiß: „Nur in deiner Tierarztpraxis“. Der Störer überlappt den Packshot oben rechts und bleibt außerhalb der Symbolspalte. Pflichtangabe (z. B. „Diät-Ergänzungsfuttermittel“) lesbar, mind. 22&nbsp;px auf 1080&nbsp;px Breite.</td></tr>
+        <tr><th>5 Endkarte</th><td>Logo weiß auf Film (Foto oder Video, abgedunkelt mit <code>--fg</code> bei etwa 45 %) oder auf Markengrün wie in Szene 1. Kein weiterer Text. 1,5–2 s stehen lassen.</td></tr>
+        <tr><th>6 Sekunden</th><td>Für YouTube Bumper (bis 6 s, nicht überspringbar) und kurze Varianten: ohne Logo-Animation, nur Szene 2 (0–3 s), Szene 4 (3–5 s) und Szene 5 (5–6 s).</td></tr>
+      </table>
+
+      <h4 class="sg-h3 --top">Packshot auf Markengrün</h4>
+      <p class="sg-p">Alternative zu Szene 2 und 4: Fläche in der Hauptfarbe der Marke, bei inuvet das Markengrün <code>--green</code>, auf dem auch das Logo steht (<a href="#A1">A.1</a>). Gleicher Aufbau, Text weiß, kein Verlauf.</p>
+      <div class="sg-carousel --video">
+        <figure class="sg-carousel__card">
+          <div class="sg-ad --r9x16 --video --brand">
+            <div class="sg-ad__copy flow">
+              <p><span class="badge">Magen &amp; Darm</span></p>
+              <h2 class="sg-ad__headline">Stoppt Durchfall. Schnell.</h2>
+            </div>
+            <img src="assets/brands/inuvet/images/Inuvet_EnteroGast_Akut_Packshot_TRANS_beschnitten.png" alt="EnteroGast akut: Tabletten, Pulver-Dose und Sachet" class="sg-ad__pack">
+            <div class="sg-ad__zones" aria-hidden="true"><span class="sg-ad__zone --top"></span><span class="sg-ad__zone --bottom"></span><span class="sg-ad__zone --left"></span><span class="sg-ad__zone --right"></span><span class="sg-ad__zone --reels"></span></div>
+          </div>
+          <figcaption class="sg-caption">2 · Markengrün</figcaption>
+        </figure>
+        <figure class="sg-carousel__card">
+          <div class="sg-ad --r9x16 --video --brand --v-cta">
+            <div class="sg-ad__copy flow">
+              <h2 class="sg-ad__headline">Jetzt in der Tierarztpraxis fragen</h2>
+              <p class="sg-ad__note">Diät-Ergänzungsfuttermittel</p>
+            </div>
+            <img src="assets/brands/inuvet/images/Inuvet_EnteroGast_Akut_Packshot_TRANS_beschnitten.png" alt="EnteroGast akut: Tabletten, Pulver-Dose und Sachet" class="sg-ad__pack">
+            <p class="sg-ad__seal">Nur in deiner Tierarzt&shy;praxis</p>
+            <div class="sg-ad__zones" aria-hidden="true"><span class="sg-ad__zone --top"></span><span class="sg-ad__zone --bottom"></span><span class="sg-ad__zone --left"></span><span class="sg-ad__zone --right"></span><span class="sg-ad__zone --reels"></span></div>
+          </div>
+          <figcaption class="sg-caption">4 · Markengrün</figcaption>
+        </figure>
+      </div>
+      <table class="spec-table">
+        <tr><th>Fläche</th><td><code>--green</code>, die Hauptfarbe der Marke. Bei den anderen Marken deren Hauptfarbe, wie sie hinter dem weißen Logo steht.</td></tr>
+        <tr><th>Text und Badge</th><td>Headline, CTA und Pflichtangabe weiß. Das Badge bleibt in der Kategoriefarbe.</td></tr>
+        <tr><th>Störer</th><td>Auf Markengrün invertiert: Kreis weiß, Text <code>--fg</code>, sonst verschwindet er in der Fläche.</td></tr>
+        <tr><th>Im Spot</th><td>Eine Fläche pro Spot: Szene 2 und 4 entweder beide hell oder beide auf Markengrün.</td></tr>
+      </table>
+
+      <h3 class="sg-h3 --top">Gestaltung</h3>
+      <table class="spec-table">
+        <tr><th>Ohne Ton verständlich</th><td>Die meisten schauen ohne Ton. Alles Gesprochene steht als Untertitel im Bild (eingebrannt), jede Botschaft auch als Text. Musik nur mit Lizenz, Lizenz im Markenverzeichnis ablegen.</td></tr>
+        <tr><th>Text</th><td>Wie in F.1 direkt auf dem Bild, lesbar über einen Verlauf aus <code>--fg</code> bzw. auf heller Kategoriefarbe dunkel. Eine Aussage je Szene, höchstens zwei Zeilen Headline, jede Texttafel mindestens 2 s sichtbar. Ausnahme: Untertitel und Bauchbinde stehen auf einer Fläche, weil das Bild darunter sich bewegt.</td></tr>
+        <tr><th>Bewegung</th><td>Harte Schnitte oder kurze Blenden (bis 0,3 s). Text blendet kurz ein (0,3 s, leicht von unten) und steht dann still. Keine Effektblenden, kein Wackeln, kein Text, der durchs Bild läuft.</td></tr>
+        <tr><th>Button</th><td>Keinen gestalten, auch nicht im Video. Die Aufforderung steht als Text in Szene 4.</td></tr>
+        <tr><th>Lottie</th><td>Animationen aus <code>02_Animationen</code> dürfen als eigene Szene oder statt eines Fotos laufen. Export nach den Regeln in F.1 (Länge = Lottie-Dauer oder Vielfaches, gleiche Bildrate).</td></tr>
+      </table>
+
+      <h3 class="sg-h3 --top">Untertitel und Bauchbinde</h3>
+      <p class="sg-p">Untertitel: ein Wort pro Einblendung, synchron zur Sprache. Bauchbinde: Name oben, Beschreibung darunter, sobald eine Person zum ersten Mal spricht.</p>
+      <div class="sg-carousel --video">
+        <figure class="sg-carousel__card">
+          <div class="sg-ad --r9x16 --video">
+            <img src="assets/brands/inuvet/images/Praxis_Hund-Behandlungstisch_BRK08088_1x1.jpg" alt="Tierärztin untersucht einen kleinen Hund auf dem Behandlungstisch" class="sg-ad__photo">
+            <p class="sg-ad__subtitle" aria-label="Untertitel: Bei und nach akutem Durchfall."><span>Bei</span><span>und</span><span>nach</span><span>akutem</span><span>Durchfall.</span></p>
+            <div class="sg-ad__zones" aria-hidden="true"><span class="sg-ad__zone --top"></span><span class="sg-ad__zone --bottom"></span><span class="sg-ad__zone --left"></span><span class="sg-ad__zone --right"></span><span class="sg-ad__zone --reels"></span></div>
+          </div>
+          <figcaption class="sg-caption">Untertitel · Wort für Wort</figcaption>
+        </figure>
+        <figure class="sg-carousel__card">
+          <div class="sg-ad --r9x16 --video">
+            <img src="assets/brands/inuvet/images/Praxis_Hund-Behandlungstisch_BRK08088_1x1.jpg" alt="Tierärztin untersucht einen kleinen Hund auf dem Behandlungstisch" class="sg-ad__photo">
+            <div class="sg-ad__lower-third">
+              <p class="sg-ad__lt-name">Vorname Name</p>
+              <p class="sg-ad__lt-role">Tierärztin</p>
+            </div>
+            <div class="sg-ad__zones" aria-hidden="true"><span class="sg-ad__zone --top"></span><span class="sg-ad__zone --bottom"></span><span class="sg-ad__zone --left"></span><span class="sg-ad__zone --right"></span><span class="sg-ad__zone --reels"></span></div>
+          </div>
+          <figcaption class="sg-caption">Bauchbinde · oben Name, unten Beschreibung</figcaption>
+        </figure>
+      </div>
+      <figure class="sg-ad-wide">
+        <div class="sg-ad --r16x9 --video">
+          <img src="assets/brands/inuvet/images/Praxis_Hund-Behandlungstisch_BRK08088_1x1.jpg" alt="Tierärztin untersucht einen kleinen Hund auf dem Behandlungstisch" class="sg-ad__photo">
+          <div class="sg-ad__lower-third">
+            <p class="sg-ad__lt-name">Vorname Name</p>
+            <p class="sg-ad__lt-role">Tierärztin</p>
+          </div>
+          <p class="sg-ad__subtitle" aria-label="Untertitel: Bei und nach akutem Durchfall."><span>Bei</span><span>und</span><span>nach</span><span>akutem</span><span>Durchfall.</span></p>
+          <div class="sg-ad__zones" aria-hidden="true"><span class="sg-ad__zone --top"></span><span class="sg-ad__zone --bottom"></span><span class="sg-ad__zone --left"></span><span class="sg-ad__zone --right"></span></div>
+        </div>
+        <figcaption class="sg-caption">16:9 · YouTube In-Stream · Bauchbinde links, Untertitel mittig über der unteren Schutzzone</figcaption>
+      </figure>
+      <table class="spec-table">
+        <tr><th>Untertitel</th><td>Gesprochenes wörtlich, ein Wort pro Einblendung, Satzzeichen bleiben am Wort. Mittig, Unterkante auf der Kante der unteren Schutzzone. Fläche <code>--bg</code>, Text <code>--fg</code>, fett, Markenschrift, keine Rundung. Größe etwa 7 % der Bildbreite (76&nbsp;px bei 1080&nbsp;px), im Querformat etwa 3,6 %.</td></tr>
+        <tr><th>Bauchbinde</th><td>Linksbündig am Rand des sicheren Bereichs, über den Untertiteln, in derselben Schriftgröße wie die Untertitel. Oben der Name: Fläche <code>--bg</code>, Text <code>--fg</code>, fett. Darunter die Beschreibung: Fläche Markengrün, Text weiß, normal; kurz halten (Beruf oder Rolle, eine Zeile). 3–5 s beim ersten Auftritt der Person. Tierärzt*innen mit Titel und vollem Namen, Kund*innen nur mit Vornamen; immer mit Einwilligung.</td></tr>
+        <tr><th>Gleichzeitig</th><td>Bauchbinde und Untertitel dürfen zusammen stehen. Eine Texttafel (Headline) nie zusammen mit Bauchbinde.</td></tr>
+      </table>
+
+      <h3 class="sg-h3 --top">Formate und Schutzzonen</h3>
+      <p class="sg-p">Schraffiert: Hier liegen Profil, Bildunterschrift, Symbole, Fortschrittsbalken oder der Button der Plattform. Kein Text, kein Logo, kein Packshot. Das Video selbst läuft bis an den Rand.</p>
+      <div class="col-grid --spaced" data-cols="4">
+        <figure>
+          <div class="sg-safezone --r9x16 --story --video" role="img" aria-label="9:16, 1080 mal 1920 Pixel: oben 269, unten 672, seitlich je 65 Pixel frei, rechts ab halber Höhe Symbolspalte">
+            <span class="sg-safezone__tag --top">oben 14 % · 269 px</span>
+            <span class="sg-safezone__safe">950 × 979 px</span>
+            <span class="sg-safezone__reels" aria-hidden="true"></span>
+            <span class="sg-safezone__tag --bottom">unten 35 % · 672 px</span>
+          </div>
+          <figcaption class="sg-caption">9:16 · 1080 × 1920 · Reels, Stories, TikTok, YouTube Shorts · seitlich 6 % · dunkler: Symbolspalte ab halber Höhe</figcaption>
+        </figure>
+        <figure>
+          <div class="sg-safezone --r4x5 --feed" role="img" aria-label="4:5, 1080 mal 1350 Pixel, 5 Prozent Rand rundum">
+            <span class="sg-safezone__safe">972 × 1215 px</span>
+          </div>
+          <figcaption class="sg-caption">4:5 · 1080 × 1350 · Meta Feed · Rand rundum 5 %</figcaption>
+        </figure>
+        <figure>
+          <div class="sg-safezone --r1x1 --feed" role="img" aria-label="1:1, 1080 mal 1080 Pixel, 5 Prozent Rand rundum">
+            <span class="sg-safezone__safe">972 × 972 px</span>
+          </div>
+          <figcaption class="sg-caption">1:1 · 1080 × 1080 · Meta Feed, Karussell · Rand rundum 5 %</figcaption>
+        </figure>
+        <figure>
+          <div class="sg-safezone --r16x9 --instream" role="img" aria-label="16:9, 1920 mal 1080 Pixel: oben und seitlich 5 Prozent, unten 20 Prozent frei">
+            <span class="sg-safezone__safe">1728 × 810 px</span>
+            <span class="sg-safezone__tag --bottom">unten 20 % · 216 px</span>
+          </div>
+          <figcaption class="sg-caption">16:9 · 1920 × 1080 · YouTube In-Stream · oben/seitlich 5 %, unten 20 % (Fortschritt, Überspringen, Link)</figcaption>
+        </figure>
+      </div>
+      <table class="spec-table">
+        <tr><th>Reihenfolge</th><td>Zuerst 9:16 produzieren. Der sichere Bereich von 9:16 liegt fast ganz im mittigen 4:5-Ausschnitt, 4:5 lässt sich deshalb meist ableiten. 1:1 und 16:9 neu setzen: im Querformat Text links, Packshot rechts.</td></tr>
+        <tr><th>9:16</th><td>Werte von Meta (wie F.1). TikTok und YouTube Shorts haben ähnliche Bedienelemente, ihre Symbolspalte beginnt aber höher. Deshalb gilt im Video: rechts unten ab halber Höhe (21 % breit) kein Text und kein Logo. Nur der mittige Packshot darf mit seiner Ecke hineinragen.</td></tr>
+        <tr><th>16:9</th><td>Richtwert für YouTube In-Stream: oben links Anzeigenhinweis, unten Fortschrittsbalken, Link und „Überspringen“. Wichtiges in den ersten 5 s, danach kann übersprungen werden.</td></tr>
+      </table>
+
+      <h3 class="sg-h3 --top">Technik</h3>
+      <table class="spec-table">
+        <tr><th>Datei</th><td>MP4, H.264, Ton AAC. Auflösung wie in der Formattabelle, nicht hochskalieren.</td></tr>
+        <tr><th>Bildrate</th><td>Konstant 30 fps, bei Praxis-Footage die Bildrate der Aufnahme (25 fps). Lottie-Szenen mit der Bildrate der Lottie.</td></tr>
+        <tr><th>Länge</th><td>Standard 15 s, kurze Variante 6 s. Längere Spots nur für Erklärvideos.</td></tr>
+        <tr><th>Untertitel</th><td>Immer eingebrannt. Für YouTube zusätzlich als SRT-Datei hochladen.</td></tr>
+        <tr><th>Freigabe</th><td>Wie F.1: Material nur mit Status „freigegeben“, erkennbare Personen nur mit Einwilligung, Aussagen zu Wirkung und Anwendung vor der Schaltung rechtlich prüfen.</td></tr>
+      </table>
+      <p class="sg-caption">Meta-Werte wie in F.1. TikTok, YouTube Shorts und YouTube In-Stream sind Richtwerte nach Branchenübersichten; die Plattformen zeigen ihre Bedienelemente in der Vorschau des jeweiligen Werbetools.</p>
+    </section>
+
   </main>
 </div>
 
@@ -8181,6 +8404,6 @@
 </div>
 
 <script src="planet-brands.js?v=33"></script>
-<script src="sg-only.js?v=13"></script>
+<script src="sg-only.js?v=14"></script>
 </body>
 </html>
