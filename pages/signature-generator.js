@@ -122,6 +122,11 @@
       topHeader: 'Header-Bild',
       topPortrait: 'Portrait',
       uploadHint: 'JPG, PNG, GIF oder WebP, max. 2 MB.',
+      photoUrl: 'Link zum Portrait-Bild',
+      photoUrlHint: 'Link muss direkt auf die Bilddatei zeigen und öffentlich erreichbar sein (https://). Freigabelinks von Google Drive, OneDrive oder Dropbox funktionieren nicht. Am besten quadratisch, mind. 160 × 160 px.',
+      photoUrlInvalid: 'Bitte einen vollständigen Link mit https:// einfügen.',
+      photoUrlLoadError: 'Unter diesem Link wurde kein Bild gefunden — bitte prüfen, ob er direkt auf die Bilddatei zeigt und öffentlich ist.',
+      photoUrlNotSquare: 'Bild ist nicht quadratisch — in Outlook kann es verzerrt erscheinen.',
       uploadBtn: 'Bild hochladen',
       uploading: 'Wird hochgeladen …',
       uploadDone: 'Bild hochgeladen',
@@ -235,6 +240,11 @@
       topHeader: 'Image d’en-tête',
       topPortrait: 'Portrait',
       uploadHint: 'JPG, PNG, GIF ou WebP, max. 2 Mo.',
+      photoUrl: 'Lien vers la photo portrait',
+      photoUrlHint: 'Le lien doit pointer directement vers le fichier image et être accessible publiquement (https://). Les liens de partage Google Drive, OneDrive ou Dropbox ne fonctionnent pas. Idéalement carrée, min. 160 × 160 px.',
+      photoUrlInvalid: 'Veuillez insérer un lien complet commençant par https://.',
+      photoUrlLoadError: 'Aucune image trouvée à ce lien — vérifiez qu’il pointe directement vers le fichier image et qu’il est public.',
+      photoUrlNotSquare: 'L’image n’est pas carrée — elle peut apparaître déformée dans Outlook.',
       uploadBtn: 'Téléverser une image',
       uploading: 'Téléversement …',
       uploadDone: 'Image téléversée',
@@ -348,6 +358,11 @@
       topHeader: 'Immagine header',
       topPortrait: 'Ritratto',
       uploadHint: 'JPG, PNG, GIF o WebP, max. 2 MB.',
+      photoUrl: 'Link alla foto ritratto',
+      photoUrlHint: 'Il link deve puntare direttamente al file immagine ed essere accessibile pubblicamente (https://). I link di condivisione di Google Drive, OneDrive o Dropbox non funzionano. Meglio quadrata, min. 160 × 160 px.',
+      photoUrlInvalid: 'Inserite un link completo che inizi con https://.',
+      photoUrlLoadError: 'Nessuna immagine trovata a questo link — verificate che punti direttamente al file immagine e che sia pubblico.',
+      photoUrlNotSquare: 'L’immagine non è quadrata — in Outlook potrebbe apparire distorta.',
       uploadBtn: 'Carica immagine',
       uploading: 'Caricamento …',
       uploadDone: 'Immagine caricata',
@@ -461,6 +476,11 @@
       topHeader: 'Imagen de cabecera',
       topPortrait: 'Retrato',
       uploadHint: 'JPG, PNG, GIF o WebP, máx. 2 MB.',
+      photoUrl: 'Enlace a la foto de retrato',
+      photoUrlHint: 'El enlace debe apuntar directamente al archivo de imagen y ser público (https://). Los enlaces para compartir de Google Drive, OneDrive o Dropbox no funcionan. Mejor cuadrada, mín. 160 × 160 px.',
+      photoUrlInvalid: 'Insertad un enlace completo que empiece por https://.',
+      photoUrlLoadError: 'No se encontró ninguna imagen en este enlace — comprobad que apunte directamente al archivo y que sea público.',
+      photoUrlNotSquare: 'La imagen no es cuadrada — en Outlook puede verse deformada.',
       uploadBtn: 'Subir imagen',
       uploading: 'Subiendo …',
       uploadDone: 'Imagen subida',
@@ -574,6 +594,11 @@
       topHeader: 'Headerafbeelding',
       topPortrait: 'Portret',
       uploadHint: 'JPG, PNG, GIF of WebP, max. 2 MB.',
+      photoUrl: 'Link naar portretfoto',
+      photoUrlHint: 'De link moet direct naar het afbeeldingsbestand verwijzen en openbaar toegankelijk zijn (https://). Deellinks van Google Drive, OneDrive of Dropbox werken niet. Bij voorkeur vierkant, min. 160 × 160 px.',
+      photoUrlInvalid: 'Voeg een volledige link in die begint met https://.',
+      photoUrlLoadError: 'Onder deze link is geen afbeelding gevonden — controleer of hij direct naar het bestand verwijst en openbaar is.',
+      photoUrlNotSquare: 'Afbeelding is niet vierkant — in Outlook kan ze vervormd worden weergegeven.',
       uploadBtn: 'Afbeelding uploaden',
       uploading: 'Bezig met uploaden …',
       uploadDone: 'Afbeelding geüpload',
@@ -687,6 +712,11 @@
       topHeader: 'Header image',
       topPortrait: 'Portrait',
       uploadHint: 'JPG, PNG, GIF or WebP, max. 2 MB.',
+      photoUrl: 'Link to portrait image',
+      photoUrlHint: 'The link must point directly to the image file and be publicly accessible (https://). Share links from Google Drive, OneDrive or Dropbox won’t work. Ideally square, min. 160 × 160 px.',
+      photoUrlInvalid: 'Please paste a full link starting with https://.',
+      photoUrlLoadError: 'No image found at this link — check that it points directly to the image file and is public.',
+      photoUrlNotSquare: 'Image is not square — it may look distorted in Outlook.',
       uploadBtn: 'Upload image',
       uploading: 'Uploading …',
       uploadDone: 'Image uploaded',
@@ -1512,6 +1542,63 @@
     return 'none';
   }
 
+  function isHttpsUrl(str) {
+    return /^https:\/\/[^\s/$.?#][^\s]*$/i.test(str);
+  }
+
+  // Portrait per Link: Format prüfen und testweise laden, damit kaputte
+  // oder nicht öffentliche Links vor dem Kopieren auffallen.
+  var photoUrlStatus = document.getElementById('photo-url-status');
+  var photoUrlField = fields.photo.closest('.form-field');
+  var photoCheckTimer = null;
+  var photoCheckId = 0;
+  var photoBrokenUrl = '';
+
+  function setPhotoUrlStatus(key, isError) {
+    photoUrlStatus.textContent = key ? currentUi()[key] : '';
+    photoUrlStatus.classList.toggle('--error', !!isError);
+    photoUrlField.classList.toggle('--error', !!isError);
+  }
+
+  function checkPhotoUrl() {
+    clearTimeout(photoCheckTimer);
+    var id = ++photoCheckId;
+    var url = fields.photo.value.trim();
+    if (!url) {
+      setPhotoUrlStatus('', false);
+      return;
+    }
+    if (!isHttpsUrl(url)) {
+      setPhotoUrlStatus('photoUrlInvalid', true);
+      return;
+    }
+    photoCheckTimer = setTimeout(function () {
+      var img = new Image();
+      img.onload = function () {
+        if (id !== photoCheckId) return;
+        if (photoBrokenUrl === url) {
+          photoBrokenUrl = '';
+          updateNow();
+        }
+        var square = Math.abs(img.naturalWidth - img.naturalHeight) <= 2;
+        setPhotoUrlStatus(square ? '' : 'photoUrlNotSquare', false);
+      };
+      img.onerror = function () {
+        if (id !== photoCheckId) return;
+        photoBrokenUrl = url;
+        setPhotoUrlStatus('photoUrlLoadError', true);
+        updateNow();
+      };
+      img.src = url;
+    }, 400);
+  }
+
+  function photoForSignature(topImage) {
+    var url = fields.photo.value.trim();
+    if (topImage !== 'portrait' || !isHttpsUrl(url) || url === photoBrokenUrl) return '';
+    return url;
+  }
+
   function readFields() {
     var topImage = getTopImageType();
     return {
@@ -1524,7 +1611,7 @@
       quote: fields.quote.value || '',
       personalOn: fields.personalOn.checked,
       topImage: topImage,
-      photo: topImage === 'portrait' ? fields.photo.value.trim() : '',
+      photo: photoForSignature(topImage),
       header: topImage === 'header' ? fields.header.value.trim() : '',
       company: fields.company.value || '',
       street: fields.street.value || '',
@@ -1665,6 +1752,7 @@
     });
 
     renderInstructions(ui);
+    checkPhotoUrl();
   }
 
   function applyLocale(id) {
@@ -1929,6 +2017,7 @@
       })
       .then(function (url) {
         fields[target].value = url;
+        if (target === 'photo') checkPhotoUrl();
         updateNow();
         setUploadStatus(statusEl, currentUi().uploadDone, false);
         showToast(currentUi().uploadDone, 'success');
@@ -1979,6 +2068,7 @@
   fields.topImagePortrait.addEventListener('change', toggleTopImage);
   fields.socialFacebook.addEventListener('change', toggleSocialFields);
   fields.socialInstagram.addEventListener('change', toggleSocialFields);
+  fields.photo.addEventListener('input', checkPhotoUrl);
   copyBtn.addEventListener('click', copy);
   document.getElementById('html-btn').addEventListener('click', downloadHtml);
   document.getElementById('thunderbird-btn').addEventListener('click', downloadForThunderbird);

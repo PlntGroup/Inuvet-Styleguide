@@ -171,7 +171,12 @@
           </div>
 
           <div class="sig-photo-wrap" id="photo-wrap">
-            <input id="f-photo" type="hidden" value="https://image.email.inuvet.com/lib/fe2b11737364047b7c1477/m/1/94ec4747-3a90-410e-b6f1-143a0e651845.jpg">
+            <div class="form-field sig-photo-url">
+              <input id="f-photo" type="url" placeholder=" " value="https://image.email.inuvet.com/lib/fe2b11737364047b7c1477/m/1/94ec4747-3a90-410e-b6f1-143a0e651845.jpg" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="photo-url-hint photo-url-status">
+              <label for="f-photo" data-i18n="photoUrl">Link zum Portrait-Bild</label>
+            </div>
+            <p class="sig-field-hint" id="photo-url-hint" data-i18n="photoUrlHint">Link muss direkt auf die Bilddatei zeigen und öffentlich erreichbar sein (https://). Freigabelinks von Google Drive, OneDrive oder Dropbox funktionieren nicht. Am besten quadratisch, mind. 160 × 160 px.</p>
+            <p class="sig-field-hint sig-upload__status" id="photo-url-status" aria-live="polite"></p>
             <div class="sig-upload">
               <button type="button" class="btn --secondary --sm --with-icon" data-upload-target="photo">
                 <svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-cloud_upload"></use></svg>

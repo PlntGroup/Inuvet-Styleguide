@@ -129,6 +129,14 @@
   margin-top: var(--half-module);
 }
 
+.sig-photo-url {
+  margin-bottom: 0;
+}
+
+.sig-upload__status:empty {
+  display: none;
+}
+
 .sig-field-hint {
   color: var(--fg-muted);
   font-size: var(--text-sm);
