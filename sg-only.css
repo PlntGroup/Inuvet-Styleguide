@@ -823,7 +823,7 @@ html[data-brand="eqx"] .color-card[data-sg-brand="eqx"] { display: block; }
 .sg-ad__seal, .sg-section-v2 .sg-ad p.sg-ad__seal {
   position: absolute; left: 62cqw; top: 29%; width: 28cqw; aspect-ratio: 1; margin: 0; padding: 4cqw;
   display: grid; place-items: center; border-radius: 50%;
-  background: var(--green); color: var(--bg);
+  background: var(--color-amber); color: var(--fg); /* warm accent of the brand */
   font-size: 3.6cqw; font-weight: 700; line-height: 1.15; text-align: center;
 }
 
@@ -860,8 +860,8 @@ html[data-brand="eqx"] .color-card[data-sg-brand="eqx"] { display: block; }
   .sg-ad__subtitle span:nth-child(4) { opacity: 1; }
 }
 
-/* Packshot variant on the brand main colour (logo green, A.1): white text, no scrim;
-   seal inverts to white so it stays visible */
+/* Packshot variant on the brand main colour (logo green, A.1): white text, no scrim */
 .sg-ad.--brand { background: var(--green); }
 .sg-ad.--brand .sg-ad__headline { text-shadow: none; }
-.sg-section-v2 .sg-ad.--brand p.sg-ad__seal { background: var(--bg); color: var(--fg); }
+/* Seal: ManukaLind's warm accent is honey */
+html[data-brand="manukalind"] .sg-section-v2 .sg-ad p.sg-ad__seal { background: var(--color-honey); }
