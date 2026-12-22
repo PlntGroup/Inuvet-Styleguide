@@ -8242,6 +8242,28 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     .article-sidebar:has(> .article-toc:only-child) { display: none; }
   }
 
+  /* ─── Artikel teilen ───
+     Label (.label-caps) + Textlinks mit Icon (.link.--with-icon) · Snippet article-share.
+     Desktop: in der Sidebar unter dem Inhaltsverzeichnis · Mobile und ohne Sidebar: am Artikelende.
+     Nur Links und Browser-Funktionen, keine Skripte der Netzwerke. */
+  .article-share { display: flex; flex-direction: column; gap: calc(var(--base) * 0.75); }
+  .article-share__links { display: flex; flex-wrap: wrap; gap: calc(var(--base) * 0.5) var(--base); }
+  .article-share button.link { padding: 0; border: none; background: none; font: inherit; cursor: pointer; }
+  .article-share .link[hidden] { display: none; }
+  .article-toc + .article-share { margin-top: var(--half-module); }
+  .article > .article-share {
+    max-width: 65ch;
+    margin-top: var(--module);
+    padding-top: var(--half-module);
+    border-top: 1px solid var(--border-light);
+  }
+  @media (min-width: 768px) {
+    .article-sidebar + .article > .article-share { display: none; }
+  }
+  @media (max-width: 767px) {
+    .article-head + .article-layout > .article-sidebar { display: none; }
+  }
+
   /* ─── Keyframes ─── */
   @keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
   @keyframes toastIn { from { opacity: 0; transform: translateX(1rem); } to { opacity: 1; transform: translateX(0); } }

@@ -570,6 +570,53 @@ function initArticleToc() {
 document.addEventListener('DOMContentLoaded', initArticleToc);
 
 /* ═══════════════════════════════════════════════════════
+   ARTIKEL TEILEN (.article-share)
+   [PORTABEL → Theme]
+   Link kopieren mit Rückmeldung im Button; „Teilen“ öffnet das
+   Teilen-Menü des Geräts und erscheint nur, wo es das gibt.
+   WhatsApp und E-Mail sind normale Links.
+   ═══════════════════════════════════════════════════════ */
+
+function initArticleShare() {
+  if (!navigator.share) return;
+  document.querySelectorAll('[data-share-native]').forEach(btn => { btn.hidden = false; });
+}
+
+function showArticleLinkCopied(btn) {
+  const label = btn.querySelector('[data-share-label]');
+  const icon = btn.querySelector('use');
+  if (!label || btn.dataset.copied) return;
+  const text = label.textContent;
+  const href = icon ? icon.getAttribute('href') : '';
+  btn.dataset.copied = '1';
+  label.textContent = btn.dataset.copiedLabel || text;
+  if (icon) icon.setAttribute('href', '#ui-check');
+  setTimeout(() => {
+    label.textContent = text;
+    if (icon) icon.setAttribute('href', href);
+    delete btn.dataset.copied;
+  }, 2000);
+}
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-share-copy], [data-share-native]');
+  if (!btn) return;
+  const box = btn.closest('.article-share');
+  const url = (box && box.dataset.shareUrl) || window.location.href;
+  if (btn.hasAttribute('data-share-native')) {
+    // Abbrechen im Teilen-Menü wirft einen Fehler — kein Problem, nichts zu tun
+    navigator.share({ title: box.dataset.shareTitle || document.title, url }).catch(() => {});
+    return;
+  }
+  const fallback = () => window.prompt(btn.textContent.trim(), url);
+  if (!navigator.clipboard) { fallback(); return; }
+  navigator.clipboard.writeText(url).then(() => showArticleLinkCopied(btn), fallback);
+});
+
+document.addEventListener('DOMContentLoaded', initArticleShare);
+document.addEventListener('shopify:section:load', initArticleShare);
+
+/* ═══════════════════════════════════════════════════════
    TESTIMONIAL GRID (Mobile: erste 3 sichtbar, Rest per Button)
    [PORTABEL → Theme]
    ═══════════════════════════════════════════════════════ */

@@ -111,7 +111,7 @@ Liquid-Dateien gibt es in zwei Klassen.
 
 | Art | Dateien |
 |---|---|
-| Snippets | `icon`, `ui-icon-sprite`, `lottie-player`, `media-video`, `section-type-media`, `section-heading`, `section-anchor-attr`, `section-stack-class`, `pdp-accordion`, `pdp-accordion-table`, `social-proof`, `brand-logo`, `brand-favicon` |
+| Snippets | `icon`, `ui-icon-sprite`, `article-share`, `lottie-player`, `media-video`, `section-type-media`, `section-heading`, `section-anchor-attr`, `section-stack-class`, `pdp-accordion`, `pdp-accordion-table`, `social-proof`, `brand-logo`, `brand-favicon` |
 | Sections | `hero-v1`, `hero-v2`, `hero-v3`, `tiles`, `benefits`, `praxis`, `faq`, `pdp-faq`, `featured-collection`, `testimonials`, `animation-slider`, `story-bar`, `key-ingredients`, `section-divider`, `blog`, `article`, `collections`, `page`, `404` |
 
 Dateinamen seit 08.11.2026 (vorher → jetzt): `section-type` → `hero-v1`, `section-type-v3` → `hero-v2`, `section-type-v4` → `hero-v3`, `content-tiles` → `tiles`, `indication-slider` → `animation-slider`, `story-iconslider` → `story-bar`. Editor-Namen: „Hero V1 – Bild + Text“, „Hero V2 – Vollbild + Box“, „Hero V3 – Vollbild + Text“, „Kacheln – Inhalt/Produkte/Kategorien“, „FAQ – frei/Produkt“, „Story-Leiste“, „Slideshow mit Animation“ (max. 25 Zeichen, Shopify-Grenze).
