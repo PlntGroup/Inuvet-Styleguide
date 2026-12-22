@@ -8147,6 +8147,43 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .article__header h1 { margin-top: calc(var(--base) * 0.5); margin-bottom: var(--half-module); }
   .article__hero { aspect-ratio: 16 / 9; margin-bottom: var(--module); }
   /* .article__body — nutzt .rte */
+  /* Artikelkopf über dem Raster: Datum, Titel, Autor, Tags in Spalte 1, Bild in Spalten 2–3.
+     Gleiches 3-Spalten-Raster wie .article-layout, Bild und Fließtext beginnen an derselben Kante. */
+  .article-head {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+    align-items: center;
+    margin-bottom: calc(var(--module) * 1.5);
+  }
+  .article-head > .article__header { margin-bottom: 0; }
+  .article-head > .article__header:only-child { grid-column: 1 / -1; } /* ohne Bild */
+  .article-head > .article__hero { grid-column: 2 / -1; margin-bottom: 0; }
+  .article-head h1 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    hyphenate-limit-chars: 11 5 5; /* schmale Spalte: nur lange Wörter trennen */
+  }
+  .article-head .article__tags { margin-top: var(--half-module); }
+  /* Lesebreite nur im Artikel, nicht auf Seiten und Doku mit breiten Tabellen */
+  .article-head + .article-layout .article__body { max-width: 65ch; }
+  .article-head.--sidebar-end { grid-auto-flow: dense; }
+  .article-head.--sidebar-end > .article__header:not(:only-child) { grid-column: 3; }
+  .article-head.--sidebar-end > .article__hero { grid-column: 1 / 3; }
+  @media (max-width: 1023px) {
+    /* Spalte 1 wird für Titel zu schmal: Titel und Bild je zur Hälfte */
+    .article-head { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .article-head > .article__hero { grid-column: 2; aspect-ratio: 3 / 2; }
+    .article-head.--sidebar-end > .article__header:not(:only-child) { grid-column: 2; }
+    .article-head.--sidebar-end > .article__hero { grid-column: 1; }
+  }
+  @media (max-width: 767px) {
+    .article-head { grid-template-columns: minmax(0, 1fr); margin-bottom: var(--module); }
+    .article-head > .article__hero,
+    .article-head.--sidebar-end > .article__header:not(:only-child),
+    .article-head.--sidebar-end > .article__hero { grid-column: 1; }
+  }
   .article__author { display: flex; align-items: center; gap: var(--half-module); }
   .article__author-avatar {
     width: calc(var(--base) * 3);

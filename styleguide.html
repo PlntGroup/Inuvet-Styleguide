@@ -7376,7 +7376,7 @@
         </div>
         <div class="rule">
           <h4>Artikel-Detailseite</h4>
-          <p>3-Spalten-Raster wie <code>.tile-grid.--cols-3</code> im gemeinsamen <code>.container</code>: Sidebar = Spalte 1, Fließtext = Spalten 2–3. Optional <code>.--sidebar-end</code> (Theme-Setting „Sidebar rechts“): Text 1–2, Sidebar 3. Hero-Bild, Body via <code>.rte</code>. Sidebar: Autor + Tags via <code>.filter-tag</code> (<a href="#E3">E.3</a>), darunter Inhaltsverzeichnis automatisch bei h2 im Text.</p>
+          <p>3-Spalten-Raster wie <code>.tile-grid.--cols-3</code> im gemeinsamen <code>.container</code>: oben der Artikelkopf <code>.article-head</code> mit Datum, Titel, Autor und Tags in Spalte 1 und Bild in Spalten 2–3, darunter <code>.article-layout</code> mit Inhaltsverzeichnis in Spalte 1 (automatisch bei h2 im Text) und Fließtext ab Spalte 2, höchstens <code>65ch</code> breit. Bild und Text beginnen an derselben Kante. Optional <code>.--sidebar-end</code> auf beiden (Theme-Setting „Sidebar rechts“): gespiegelt. Tags via <code>.filter-tag</code> (<a href="#E3">E.3</a>), Body via <code>.rte</code>.</p>
         </div>
       </div>
 
@@ -7390,12 +7390,13 @@
         <tr><th><code>.blog-card__excerpt</code></th><td><code>var(--fg-muted)</code>, line-clamp 3 Zeilen · im <code>.flow</code></td></tr>
         <tr><th><code>.blog-card__cta</code></th><td>„Weiterlesen"-Link · <code>var(--green)</code> · außerhalb <code>.flow</code> · <code>margin-top: auto</code> (strukturell, Karten unten bündig)</td></tr>
         <tr><th><code>.article-layout</code></th><td>3 Spalten · Sidebar Spalte 1, Text 2–3 · <code>.--sidebar-end</code>: Text 1–2, Sidebar 3 · nur Desktop</td></tr>
-        <tr><th><code>.article__header</code></th><td>Meta (<code>.label-caps</code>) + h1-Titel</td></tr>
+        <tr><th><code>.article-head</code></th><td>Artikelkopf direkt vor <code>.article-layout</code> · gleiches 3-Spalten-Raster · <code>.article__header</code> Spalte 1, <code>.article__hero</code> Spalten 2–3, vertikal mittig · Abstand darunter <code>calc(var(--module) * 1.5)</code> · unter 1024px je zur Hälfte (Bild 3:2), unter 768px untereinander · ohne Bild: Kopf über die volle Breite</td></tr>
+        <tr><th><code>.article__header</code></th><td>Meta (<code>.label-caps</code>) + h1-Titel, im Artikel dazu Autor und Tags · Titel im <code>.article-head</code>: <code>text-wrap: balance</code>, Silbentrennung erst ab 11 Buchstaben</td></tr>
         <tr><th><code>.article__hero</code></th><td>16:9, <code>.placeholder-bg</code></td></tr>
-        <tr><th><code>.article__body</code></th><td>Bestehende <code>.rte</code>-Klasse (<a href="#A4">A.4</a>)</td></tr>
+        <tr><th><code>.article__body</code></th><td>Bestehende <code>.rte</code>-Klasse (<a href="#A4">A.4</a>) · nach <code>.article-head</code>: <code>max-width: 65ch</code> (rund 80 Zeichen pro Zeile)</td></tr>
         <tr><th><code>.article__author</code></th><td>Flex, rundes Avatar · Bild aus Metafeld <code>custom.author_avatar</code> · ohne Bild: <code>person</code>-Icon im Kreis · Name <code>article.author</code> · Rolle <code>custom.author_role</code></td></tr>
-        <tr><th><code>.article-toc</code></th><td>Inhaltsverzeichnis in der <code>.article-sidebar</code> — unter Autor + Tags, automatisch bei h2 im Text · ohne Überschrift · Anker-Links auf h2-IDs · Schrift <code>--text-base</code> · Zeilen-Padding <code>calc(var(--base) * 0.4)</code> (wie RTE-Tabellen) · nach <code>.article__tags</code> extra <code>--half-module</code> (zusammen mit Sidebar-Gap = <code>--module</code>) · Linien oben, dazwischen und unten (<code>--border-light</code>) · aktiver Abschnitt via <code>initArticleToc()</code> (<code>planet-brands.js</code>, Scrollspy, <code>aria-current</code>) · nur Desktop (TOC <code>display: none</code>) — Sidebar nur aus TOC entfällt auf Mobile komplett · Referenz: <a href="pages/Tierarzt-Empfehlung-Info.html">Tierarzt-Empfehlung-Doku</a></td></tr>
-        <tr><th><code>.article__tags</code></th><td>Flex-wrap · <code>.filter-tag</code> Atom</td></tr>
+        <tr><th><code>.article-toc</code></th><td>Inhaltsverzeichnis in der <code>.article-sidebar</code> — im Artikel allein, auf Doku-Seiten unter Autor + Tags, automatisch bei h2 im Text · ohne Überschrift · Anker-Links auf h2-IDs · Schrift <code>--text-base</code> · Zeilen-Padding <code>calc(var(--base) * 0.4)</code> (wie RTE-Tabellen) · nach <code>.article__tags</code> extra <code>--half-module</code> (zusammen mit Sidebar-Gap = <code>--module</code>) · Linien oben, dazwischen und unten (<code>--border-light</code>) · aktiver Abschnitt via <code>initArticleToc()</code> (<code>planet-brands.js</code>, Scrollspy, <code>aria-current</code>) · nur Desktop (TOC <code>display: none</code>) — Sidebar nur aus TOC entfällt auf Mobile komplett · Referenz: <a href="pages/Tierarzt-Empfehlung-Info.html">Tierarzt-Empfehlung-Doku</a></td></tr>
+        <tr><th><code>.article__tags</code></th><td>Flex-wrap · <code>.filter-tag</code> Atom · im Artikel erst ab zwei Tags: der erste steht als verlinkte Kategorie über dem Titel</td></tr>
       </table>
 
       <h3 class="sg-h3 --top">Blog-Übersicht</h3>
@@ -7440,8 +7441,11 @@
 
       <h3 class="sg-h3 --top">Artikel-Detailseite</h3>
       <div class="sg-demo --white">
-        <div class="article-layout">
-          <aside class="article-sidebar">
+        <article>
+        <div class="article-head">
+          <header class="article__header">
+            <span class="label-caps">12.04.26 · Ernährung</span>
+            <h1>5 Wege wie Omega-3 die Gelenkgesundheit deines Hundes verbessert</h1>
             <div class="article__author">
               <div class="article__author-avatar"><svg class="material-icons" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><use href="#ui-person"></use></svg></div>
               <div>
@@ -7455,27 +7459,33 @@
               <span class="filter-tag">Ernährung</span>
               <span class="filter-tag">Hund</span>
             </div>
+          </header>
+          <div class="article__hero placeholder-bg"></div>
+        </div>
+        <div class="article-layout">
+          <aside class="article-sidebar">
+            <nav class="article-toc" aria-label="Inhalt">
+              <a href="#demo-wirkung">Entzündungshemmende Wirkung</a>
+              <a href="#demo-schmerz">Schmerzlinderung ohne Nebenwirkungen</a>
+              <a href="#demo-dosierung">Dosierung und Quellen</a>
+            </nav>
           </aside>
-          <article class="article">
-            <header class="article__header">
-              <span class="label-caps">12.04.26 · Ernährung</span>
-              <h1>5 Wege wie Omega-3 die Gelenkgesundheit deines Hundes verbessert</h1>
-            </header>
-            <div class="article__hero placeholder-bg"></div>
+          <div class="article">
             <div class="article__body rte">
               <p>Omega-3-Fettsäuren sind essenzielle Nährstoffe, die der Körper nicht selbst herstellen kann. Für Hunde – besonders solche mit Gelenkbeschwerden oder hohem Aktivitätsniveau – kann eine gezielte Supplementierung einen spürbaren Unterschied machen.</p>
-              <h2>Entzündungshemmende Wirkung</h2>
+              <h2 id="demo-wirkung">Entzündungshemmende Wirkung</h2>
               <p>EPA und DHA, zwei langkettige Omega-3-Fettsäuren, hemmen entzündungsfördernde Prostaglandine und können so Schwellungen und Steifheit in den Gelenken reduzieren.</p>
-              <h2>Schmerzlinderung ohne Nebenwirkungen</h2>
+              <h2 id="demo-schmerz">Schmerzlinderung ohne Nebenwirkungen</h2>
               <p>Im Gegensatz zu NSAIDs haben Omega-3-Präparate bei empfohlener Dosierung kaum Nebenwirkungen. Sie eignen sich daher auch für Langzeittherapie bei chronisch erkrankten Tieren.</p>
               <blockquote>„Gerade bei älteren Hunden mit Osteoarthritis sehen wir signifikante Verbesserungen, wenn Omega-3 konsequent eingesetzt wird." — Dr. Mara Hofer, Tierärztin</blockquote>
-              <h2>Dosierung und Quellen</h2>
+              <h2 id="demo-dosierung">Dosierung und Quellen</h2>
               <p>Empfohlen werden 50–75 mg EPA+DHA pro kg Körpergewicht täglich. Gute Quellen sind Fischöl, Krillöl oder spezielle Ergänzungsfuttermittel.</p>
             </div>
-          </article>
+          </div>
         </div>
+        </article>
       </div>
-      <p class="sg-caption">3-Spalten-Raster · Sidebar sticky (Desktop, Spalte 1) · Fließtext Spalten 2–3 via <code>.rte</code> · <code>.--sidebar-end</code> tauscht die Seiten.</p>
+      <p class="sg-caption">Kopf und Text im selben 3-Spalten-Raster · Inhaltsverzeichnis sticky (Desktop, Spalte 1) · Fließtext ab Spalte 2, höchstens <code>65ch</code>, via <code>.rte</code> · <code>.--sidebar-end</code> tauscht die Seiten.</p>
 
       <h3 class="sg-h3 --top" id="shopify-blog">Shopify-Mapping</h3>
       <div class="col-grid" data-cols="2">
@@ -7485,8 +7495,8 @@
       <table class="spec-table">
         <tr><th>Grid</th><td><code>{% for article in blog.articles %}</code> → <code>.blog-card</code> · Bild <code>article.image | image_url</code> · Excerpt <code>article.excerpt_or_content | strip_html | truncate</code></td></tr>
         <tr><th>Meta</th><td><code>article.published_at | date</code> + erster Tag → <code>.blog-card__meta.label-caps</code></td></tr>
-        <tr><th>Artikel</th><td><code>article.title</code> → <code>.article__header</code> · <code>article.content</code> → <code>.article__body.rte</code> · Hero <code>article.image</code> · Layout <code>.article-layout</code>: Sidebar Spalte 1, Text Spalten 2–3 · Setting <code>sidebar_end</code> → <code>.--sidebar-end</code></td></tr>
-        <tr><th>Autor / Tags</th><td><code>article.author</code> → <code>.article__author</code> · <code>article.tags</code> → <code>.article__tags</code> mit <code>.filter-tag</code> · bei h2 zusätzlich TOC darunter</td></tr>
+        <tr><th>Artikel</th><td><code>article.title</code> → <code>.article__header</code> · <code>article.content</code> → <code>.article__body.rte</code> · Hero <code>article.image</code> · beides im <code>.article-head</code>, darunter <code>.article-layout</code>: Inhaltsverzeichnis Spalte 1, Text ab Spalte 2 · Setting <code>sidebar_end</code> → <code>.--sidebar-end</code> auf beiden</td></tr>
+        <tr><th>Autor / Tags</th><td><code>article.author</code> → <code>.article__author</code> · <code>article.tags</code> → <code>.article__tags</code> mit <code>.filter-tag</code> · beides im Artikelkopf · TOC in der Sidebar nur bei h2</td></tr>
         <tr><th>Pagination</th><td><code>{% paginate blog.articles by 9 %}</code> → <code>.pagination</code> (→ <a href="#C6">C.6</a>)</td></tr>
       </table>
       <p class="sg-caption">Blog- und Artikel-Sections über native <code>blog</code>/<code>article</code>-Objekte · Fließtext immer via <code>.rte</code> auf <code>article.content</code>.</p>
