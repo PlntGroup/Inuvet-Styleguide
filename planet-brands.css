@@ -8072,8 +8072,9 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   }
   /* .blog-card__meta — nutzt .label-caps · Abstand Meta→Titel siehe unten */
   .blog-card__title { font-size: var(--text-m); font-weight: 700; line-height: var(--lh-h3); }
-  /* Titel ist h2 (Übersicht hat nur die h1 darüber): Abstände wie bei h3 */
-  .flow > * + .blog-card__title { --flow-space: var(--half-module); }
+  /* Datum und Titel gehören zusammen: gleicher Abstand wie im Artikelkopf (.article__header h1) */
+  .flow > .blog-card__meta + .blog-card__title { --flow-space: calc(var(--base) * 0.5); }
+  /* Titel ist h2 (Übersicht hat nur die h1 darüber): Abstand danach wie bei h3 */
   .flow > .blog-card__title + * { --flow-space: calc(var(--base) * 0.75); }
   .blog-card__title a,
   .blog-card__title a:visited { color: inherit; text-decoration: none; }
