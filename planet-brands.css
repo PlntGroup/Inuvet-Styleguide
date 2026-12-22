@@ -188,6 +188,14 @@
   a:not([class]):hover {
     color: var(--green-hover);
   }
+  /* CMS-Links mit fremder Klasse (z. B. aus altem Theme oder App) fielen auf Browser-Blau zurück.
+     :where = Spezifität 0: Buttons und Komponenten mit eigener Farbe gewinnen immer. */
+  :where(.rte a) {
+    color: var(--color-link);
+    text-decoration: none;
+    transition: color var(--anim-fast);
+  }
+  :where(.rte a:hover) { color: var(--green-hover); }
   /* Browser setzt sonst Unterstrich auf :hover — überall Farbe, nie Linie. */
   a:hover {
     text-decoration: none;

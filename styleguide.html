@@ -727,7 +727,7 @@
         </div>
       </div>
 
-      <p>Semantische Aliases zeigen auf <code>--green</code>: <code>--color-action</code> (CTAs), <code>--color-success</code> (Erfolg), <code>--color-link</code> (Fließtext-Links). Klassenlose Links (<code>a:not([class])</code>): <code>--green</code>, Hover <code>--green-hover</code> — ohne Unterstrich. Kein globales <code>:visited</code> — das wäre spezifischer als Nav/TOC und färbt Chrome grün. Komponenten setzen ihre Linkfarbe selbst; <code>a:not([class])</code> gilt bereits inkl. besuchter Links.</p>
+      <p>Semantische Aliases zeigen auf <code>--green</code>: <code>--color-action</code> (CTAs), <code>--color-success</code> (Erfolg), <code>--color-link</code> (Fließtext-Links). Klassenlose Links (<code>a:not([class])</code>): <code>--green</code>, Hover <code>--green-hover</code> — ohne Unterstrich. Im <code>.rte</code> gilt dasselbe für Links mit fremder Klasse (<code>:where(.rte a)</code>, Komponenten mit eigener Farbe gewinnen). Kein globales <code>:visited</code> — das wäre spezifischer als Nav/TOC und färbt Chrome grün. Komponenten setzen ihre Linkfarbe selbst; <code>a:not([class])</code> gilt bereits inkl. besuchter Links.</p>
 
       <h3 class="sg-h3 --top"><code>--cat-*</code></h3>
       <p data-sg-brand="inuvet">Jede Produktkategorie hat eine Hauptfarbe (<code>--cat-X</code>) und eine helle Abstufung (<code>--cat-X-light</code>). Oben die Hauptfarbe, unten die helle Variante.</p>
