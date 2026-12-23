@@ -161,6 +161,19 @@ Gleiche Typen in jedem Store, eigene Einträge je Marke. Storefront-Zugriff `PUB
 
 Lotties liegen unter Inhalt → Dateien; Theme-Assets sind nur Fallback.
 
+### Felder der Standardseite (Section `page`)
+
+Metafelder am Objekt Seite, je Store anlegen, sobald sie gebraucht werden. Alle freiwillig: Leere Felder erscheinen nicht. Titel und Text kommen aus der Seite selbst.
+
+| Anzeigename | Metafeld | Typ | Ausgabe |
+|---|---|---|---|
+| Einleitung | `custom.intro` | mehrzeiliger Text | unter dem Titel (`.article__intro`) |
+| Bild | `custom.header_image` | Datei (Bild) | im Seitenkopf rechts, nie beschnitten, am besten 16:9 |
+| Button | `custom.button` | Link (Text + URL) | unter der Einleitung |
+| Passende Produkte | `custom.products` | Liste von Produkten | Produktkarten unter dem Text |
+
+Inhaltsverzeichnis automatisch ab zwei h2 im Seitentext.
+
 ---
 
 ## 7. Naturalrabatt (nur inuvet)

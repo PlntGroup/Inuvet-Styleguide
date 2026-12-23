@@ -220,6 +220,7 @@
   .rte h2, .rte h3, .rte h4 { line-height: 1.2; }
   .rte blockquote { padding-left: var(--half-module); border-left: 2px solid var(--green); font-size: var(--text-m); font-style: italic; }
   .rte figure img { width: 100%; height: auto; display: block; border: 1px solid var(--border-light); }
+  .rte :is(iframe[src*="youtube"], iframe[src*="vimeo"]) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
   .rte figcaption { font-size: var(--text-xs); font-style: italic; color: var(--fg-muted); margin-top: calc(var(--base) * 0.5); }
   .rte pre { background: var(--accent-bg); border: 1px solid var(--border-light); border-left: 3px solid var(--green); padding: var(--half-module); overflow-x: auto; }
   .rte pre code { font-family: 'Courier New', monospace; font-size: var(--text-xs); line-height: 1.6; color: var(--fg); background: none; }
@@ -8160,6 +8161,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   /* Im Theme-Rahmen (.article-layout mit Kapitel-Navigation, Text = .article-main):
      Raster, Breite und Abstände kommen vom Rahmen, der Shopify-Container wird neutral. */
   main .article-main > .shopify-policy__container { display: block; max-width: none; margin: 0; padding: 0; }
+  .article-sidebar.--title + .article-main .shopify-policy__body { margin-top: 0; } /* Titel steht in der Sidebar */
   /* ─── Artikel-Detailseite ─── */
   .article__header { margin-bottom: var(--half-module); }
   .article__header h1 { margin-top: calc(var(--base) * 0.5); margin-bottom: var(--half-module); }
@@ -8177,12 +8179,13 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .article-head > .article__header { margin-bottom: 0; }
   .article-head > .article__header:only-child { grid-column: 1 / -1; } /* ohne Bild */
   .article-head > .article__hero { grid-column: 2 / -1; margin-bottom: 0; }
-  .article-head h1 {
+  :is(.article-head, .article-sidebar.--title) h1 {
     text-wrap: balance;
     overflow-wrap: break-word;
     hyphens: auto;
     hyphenate-limit-chars: 11 5 5; /* schmale Spalte: nur lange Wörter trennen */
   }
+  :is(.article-head, .article-sidebar.--title) h1:last-child { margin-bottom: 0; } /* nur Titel */
   .article-head .article__tags { margin-top: var(--half-module); }
   /* Lesebreite nur im Artikel, nicht auf Seiten und Doku mit breiten Tabellen */
   .article-head + .article-layout .article__body { max-width: 65ch; }
@@ -8202,6 +8205,39 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     .article-head.--sidebar-end > .article__header:not(:only-child),
     .article-head.--sidebar-end > .article__hero { grid-column: 1; }
   }
+  /* Standardseite: gleicher Kopf mit Einleitung und Button statt Datum und Autor */
+  .article__intro { font-size: var(--text-m); line-height: var(--lh-base); }
+  .article-head > .article__header:only-child > .article__intro { max-width: 65ch; }
+  .article__cta { margin-top: var(--half-module); }
+  /* Bild nie beschneiden (Illustrationen) · 16:9 füllt die Fläche ganz */
+  .article__hero.--contain img { object-fit: contain; object-position: left; }
+  @media (max-width: 767px) {
+    .article-head > .article__hero.--contain { aspect-ratio: auto; }
+    .article__hero.--contain img { height: auto; }
+  }
+  /* Lesebreite auf Seiten: Text, Überschriften und Videos, Tabellen behalten die volle Breite.
+     --measure wird einmal in der Textgröße berechnet (@property), sonst wären 65ch in Überschriften breiter als der Satzspiegel. */
+  @property --measure { syntax: "<length>"; inherits: true; initial-value: 640px; }
+  :is(.article-head + .article-layout, .article-layout.--compact) > .article-main > .rte,
+  .article-layout.--compact .shopify-policy__body > .rte { --measure: 65ch; }
+  :is(.article-head + .article-layout, .article-layout.--compact) > .article-main > .rte > :not(table),
+  .article-layout.--compact .shopify-policy__body > .rte > :not(table) { max-width: var(--measure); }
+  /* Seite ohne Bild: kein eigener Kopf, Titel und Einleitung stehen in Spalte 1 neben dem Text, Inhaltsverzeichnis darunter */
+  .article-sidebar.--title .article__header { margin-bottom: 0; }
+  .article-sidebar.--title h1 { margin-top: 0; }
+  .article-sidebar.--title > .article-toc { margin-top: var(--half-module); }
+  @media (min-width: 1024px) {
+    .article-sidebar.--title { padding-bottom: var(--base); } /* Unterlängen im Titel nicht abschneiden */
+    .article-sidebar.--title + .article-main { padding-top: calc(var(--base) * 0.5); } /* Textbeginn auf Höhe des Titels */
+  }
+  @media (max-width: 1023px) {
+    /* Spalte 1 wird für Titel und Einleitung zu schmal: Kopf über dem Text */
+    .article-sidebar.--title { display: block; position: static; max-height: none; padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+    .article-sidebar.--title,
+    .article-sidebar.--title + .article-main { grid-column: 1 / -1; }
+    .article-sidebar.--title > .article-toc { display: none; }
+  }
+  .article__products { margin-top: var(--module); }
   .article__author { display: flex; align-items: center; gap: var(--half-module); }
   .article__author-avatar {
     width: calc(var(--base) * 3);
