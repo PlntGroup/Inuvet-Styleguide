@@ -8082,7 +8082,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   }
   /* .blog-card__meta — nutzt .label-caps · Abstand Meta→Titel siehe unten */
   .blog-card__title { font-size: var(--text-m); font-weight: 700; line-height: var(--lh-h3); }
-  /* Datum und Titel gehören zusammen: gleicher Abstand wie im Artikelkopf (.article__header h1) */
+  /* Datum und Titel gehören zusammen: gleicher Abstand wie im Artikelkopf (.article__header) */
   .flow > .blog-card__meta + .blog-card__title { --flow-space: calc(var(--base) * 0.5); }
   /* Titel ist h2 (Übersicht hat nur die h1 darüber): Abstand danach wie bei h3 */
   .flow > .blog-card__title + * { --flow-space: calc(var(--base) * 0.75); }
@@ -8164,7 +8164,9 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .article-sidebar.--title + .article-main .shopify-policy__body { margin-top: 0; } /* Titel steht in der Sidebar */
   /* ─── Artikel-Detailseite ─── */
   .article__header { margin-bottom: var(--half-module); }
-  .article__header h1 { margin-top: calc(var(--base) * 0.5); margin-bottom: var(--half-module); }
+  /* Abstände im Kopf nur über .flow (A.7): <header class="article__header flow">. Datum gehört eng zum Titel. */
+  .article__header > .label-caps + h1 { --flow-space: calc(var(--base) * 0.5); }
+  .article__header > .article__tags { --flow-space: var(--half-module); }
   .article__hero { aspect-ratio: 16 / 9; margin-bottom: var(--module); }
   /* .article__body — nutzt .rte */
   /* Artikelkopf über dem Raster: Datum, Titel, Autor, Tags in Spalte 1, Bild in Spalten 2–3.
@@ -8185,8 +8187,6 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     hyphens: auto;
     hyphenate-limit-chars: 11 5 5; /* schmale Spalte: nur lange Wörter trennen */
   }
-  :is(.article-head, .article-sidebar.--title) h1:last-child { margin-bottom: 0; } /* nur Titel */
-  .article-head .article__tags { margin-top: var(--half-module); }
   /* Lesebreite nur im Artikel, nicht auf Seiten und Doku mit breiten Tabellen */
   .article-head + .article-layout .article__body { max-width: 65ch; }
   .article-head.--sidebar-end { grid-auto-flow: dense; }
@@ -8208,7 +8208,6 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   /* Standardseite: gleicher Kopf mit Einleitung und Button statt Datum und Autor */
   .article__intro { font-size: var(--text-m); line-height: var(--lh-base); }
   .article-head > .article__header:only-child > .article__intro { max-width: 65ch; }
-  .article__cta { margin-top: var(--half-module); }
   /* Bild nie beschneiden (Illustrationen) · 16:9 füllt die Fläche ganz */
   .article__hero.--contain img { object-fit: contain; object-position: left; }
   @media (max-width: 767px) {
@@ -8224,7 +8223,6 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   .article-layout.--compact .shopify-policy__body > .rte > :not(table) { max-width: var(--measure); }
   /* Seite ohne Bild: kein eigener Kopf, Titel und Einleitung stehen in Spalte 1 neben dem Text, Inhaltsverzeichnis darunter */
   .article-sidebar.--title .article__header { margin-bottom: 0; }
-  .article-sidebar.--title h1 { margin-top: 0; }
   .article-sidebar.--title > .article-toc { margin-top: var(--half-module); }
   @media (min-width: 1024px) {
     .article-sidebar.--title { padding-bottom: var(--base); } /* Unterlängen im Titel nicht abschneiden */

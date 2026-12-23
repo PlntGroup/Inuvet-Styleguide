@@ -7404,12 +7404,12 @@
         <tr><th><code>.blog-card__cta</code></th><td>„Weiterlesen"-Link · <code>var(--green)</code> · außerhalb <code>.flow</code> · <code>margin-top: auto</code> (strukturell, Karten unten bündig)</td></tr>
         <tr><th><code>.article-layout</code></th><td>3 Spalten · Sidebar Spalte 1, Text 2–3 · <code>.--sidebar-end</code>: Text 1–2, Sidebar 3 · nur Desktop</td></tr>
         <tr><th><code>.article-head</code></th><td>Artikelkopf direkt vor <code>.article-layout</code> · gleiches 3-Spalten-Raster · <code>.article__header</code> Spalte 1, <code>.article__hero</code> Spalten 2–3, vertikal mittig · Abstand darunter <code>calc(var(--module) * 1.5)</code> · unter 1024px je zur Hälfte (Bild 3:2), unter 768px untereinander · ohne Bild: Kopf über die volle Breite</td></tr>
-        <tr><th><code>.article__header</code></th><td>Meta (<code>.label-caps</code>) + h1-Titel, im Artikel dazu Autor und Tags · Titel im <code>.article-head</code>: <code>text-wrap: balance</code>, Silbentrennung erst ab 11 Buchstaben</td></tr>
+        <tr><th><code>.article__header.flow</code></th><td>Abstände nur über <code>.flow</code> (<a href="#A7">A.7</a>), Datum eng am Titel · Meta (<code>.label-caps</code>) + h1-Titel, im Artikel dazu Autor und Tags · Titel im <code>.article-head</code>: <code>text-wrap: balance</code>, Silbentrennung erst ab 11 Buchstaben</td></tr>
         <tr><th><code>.article__hero</code></th><td>16:9, <code>.placeholder-bg</code></td></tr>
         <tr><th><code>.article__hero.--contain</code></th><td>Standardseite: Bild wird nie beschnitten (Illustrationen), linksbündig · 16:9 füllt die Fläche ganz · mobil im eigenen Format</td></tr>
         <tr><th><code>.article-sidebar.--title</code></th><td>Standardseite ohne Bild: kein <code>.article-head</code>, Titel und Einleitung stehen in Spalte 1 neben dem Text, Inhaltsverzeichnis darunter · dazu <code>.article-layout.--compact</code> für die Lesebreite · unter 1024 px steht der Titel über dem Text, ohne Inhaltsverzeichnis</td></tr>
         <tr><th><code>.article__intro</code></th><td>Standardseite: Einleitung unter dem Titel · <code>--text-m</code> · ohne Bild höchstens <code>65ch</code></td></tr>
-        <tr><th><code>.article__cta</code></th><td>Standardseite: Button unter der Einleitung · <code>.btn.--primary</code></td></tr>
+        <tr><th><code>.btn.--primary</code></th><td>Standardseite: Button unter der Einleitung, direkt im <code>.article__header.flow</code></td></tr>
         <tr><th><code>.article__products</code></th><td>Standardseite: passende Produkte unter dem Text · <code>.section-label</code> + <code>.tile-grid.--cols-2</code></td></tr>
         <tr><th><code>.article__body</code></th><td>Bestehende <code>.rte</code>-Klasse (<a href="#A4">A.4</a>) · nach <code>.article-head</code>: <code>max-width: 65ch</code> (rund 80 Zeichen pro Zeile)</td></tr>
         <tr><th><code>.article__author</code></th><td>Flex, rundes Avatar · Bild aus Metafeld <code>custom.author_avatar</code> · ohne Bild: <code>person</code>-Icon im Kreis · Name <code>article.author</code> · Rolle <code>custom.author_role</code></td></tr>
@@ -7462,7 +7462,7 @@
       <div class="sg-demo --white">
         <article>
         <div class="article-head">
-          <header class="article__header">
+          <header class="article__header flow">
             <span class="label-caps">12.04.26 · Ernährung</span>
             <h1>5 Wege wie Omega-3 die Gelenkgesundheit deines Hundes verbessert</h1>
             <div class="article__author">
@@ -7525,10 +7525,10 @@
       <h3 class="sg-h3 --top" id="standardseite">Standardseite</h3>
       <div class="sg-demo --white">
         <div class="article-head">
-          <header class="article__header">
+          <header class="article__header flow">
             <h1>Seitentitel</h1>
             <p class="article__intro">Kurze Einleitung, ein bis zwei Sätze.</p>
-            <p class="article__cta"><a class="btn --primary" href="#standardseite">Button</a></p>
+            <a class="btn --primary" href="#standardseite">Button</a>
           </header>
           <div class="article__hero --contain placeholder-bg"></div>
         </div>
