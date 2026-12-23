@@ -7436,7 +7436,7 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     /* Section-Stack mobil (A.7): zwischen zwei Sections doppelter Abstand, damit er nicht kleiner ist als der
        zwischen gestapelten Kacheln (.tile-grid.--list: --gutter + --module). Sonst klebt die nächste Section am Button.
        Unverändert: erste Section der Seite, Flächen (--bg-*), rund um Trenner, nach einer Section mit --pb. */
-    .shopify-section:not(.shopify-section--section-divider):not(:has(> .--pb)) + .shopify-section:not(.shopify-section--section-divider) > :is(.container, .section-type.--v1, .section-type.--v2):not(.--pt-0, .--flush-top, .--bg-green-light, .--bg-notice, .--bg-rose, .--bg-blue, .--bg-peach) {
+    .shopify-section:not(.shopify-section--section-divider):not(:has(> .--pb)) + .shopify-section:not(.shopify-section--section-divider) > :is(.container, .section-type.--v1, .section-type.--v2):not(.--pt-0, .--flush-top, [class*="--bg-"]) {
       padding-top: calc(var(--section-gap) * 2);
     }
     .shopify-section:not(.shopify-section--section-divider):not(:has(> .--pb)) + .shopify-section > .section-type.--mt {
