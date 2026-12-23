@@ -1184,6 +1184,7 @@
       <table class="spec-table">
         <tr><th>Token</th><td><code>--section-gap</code> (= <code>var(--module)</code>)</td></tr>
         <tr><th>Default V1</th><td><code>padding-top: var(--section-gap)</code> · <code>padding-bottom: 0</code></td></tr>
+        <tr><th>Mobil (bis 767px)</th><td>Zwischen zwei Sections <code>calc(var(--section-gap) * 2)</code>, damit der Abstand nicht kleiner ist als zwischen gestapelten Kacheln (<code>.tile-grid.--list</code>) · unverändert: erste Section der Seite, Flächen (<code>--bg-*</code>), rund um Trenner, nach einer Section mit <code>--pb</code> · Zwei Blöcke in einer Section ohne Überschrift dazwischen: oberer Block mit <code>--pb</code></td></tr>
         <tr><th><code>--pt-0</code></th><td>Kein Padding oben · Alias <code>.container.--flush-top</code></td></tr>
         <tr><th><code>--pb</code></th><td><code>padding-bottom: var(--section-gap)</code></td></tr>
         <tr><th>Default V2/V3</th><td>Kein Padding · Margin oben an (<code>--mt</code>) · unten aus</td></tr>
