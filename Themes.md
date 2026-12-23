@@ -84,6 +84,7 @@ Ist der Diff nicht leer, ist etwas im Theme gelandet, das in den Styleguide geh�
 4. Abstand Überschrift ↔ Text nur über `.flow`, nie über `gap` oder einzelne Margins.
 5. Linien sparsam, Weißraum trennt.
 6. Section mit eigenem horizontalen Padding: Schema-`"class"` enthält `shopify-section--own-measure` (sonst doppelter Seitenrand).
+7. Deutsche Texte aller Brands: Anführungszeichen immer »…«, nie „…“ (Styleguide A.4). Andere Sprachen behalten ihre üblichen Zeichen.
 
 ---
 
