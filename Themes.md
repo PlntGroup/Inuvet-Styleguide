@@ -171,6 +171,7 @@ Metafelder am Objekt Seite, je Store anlegen, sobald sie gebraucht werden. Alle 
 | Bild | `custom.header_image` | Datei (Bild) | im Seitenkopf rechts, nie beschnitten, am besten 16:9 |
 | Button | `custom.button` | Link (Text + URL) | unter der Einleitung |
 | Passende Produkte | `custom.products` | Liste von Produkten | Produktkarten unter dem Text |
+| Fragen aufklappbar | `custom.faq_accordion` | Wahr/Falsch | An: jede h3 mit Fragezeichen am Ende wird zum Akkordeon (C.5), der Text bis zur nächsten h2/h3 ist die Antwort. Aus oder leer: normaler Text. Snippet `rte-accordion`, bisher nur inuvet |
 
 Inhaltsverzeichnis automatisch ab zwei h2 im Seitentext.
 
