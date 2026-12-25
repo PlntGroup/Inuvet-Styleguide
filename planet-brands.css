@@ -4994,6 +4994,8 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     z-index: 1;
   }
   .checkout-promo__copy { min-width: 0; }
+  /* Ohne Fußzeile: unten derselbe Abstand wie oben, sonst klebt der Button am Rand */
+  .modal.checkout-promo .modal__body { padding-bottom: var(--module); }
   /* Mobil: Dialog bleibt volle Breite. Bei niedriger Höhe schrumpft nur der Bildcontainer,
      das Bild füllt ihn, die Warenkorb-Zeile bleibt im Fenster. */
   @media (max-width: 767px) {
@@ -5054,6 +5056,34 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
   /* .checkout__success-icon — entfernt, durch globale .success-state__icon ersetzt */
   .checkout .tile-grid { gap: var(--half-module); }
   @media (max-width: 767px) { .checkout { grid-template-columns: 1fr; } .checkout .form-grid { grid-template-columns: 1fr; } .checkout .form-field.--full { grid-column: 1; } }
+
+  /* ─── Checkout kompakt (.checkout.--compact) ───
+     Links Lieferung + Positionen, rechts Summen + Bestellen (sticky): der Bestellbutton bleibt im Bild,
+     egal wie viele Positionen es sind. Kopf: Logo rechts neben der H1 (.checkout-top am Container). */
+  .container.checkout-top:not(.--pt-0) { padding-top: var(--half-module); }
+  .checkout-top .page-header:has(> .page-header__aside) { flex-direction: row; align-items: center; margin-bottom: var(--half-module); }
+  .checkout.--compact { row-gap: var(--module); }
+  .checkout.--compact .section-label { padding-bottom: calc(var(--half-module) / 2); }
+  .checkout.--compact .checkout__main { position: static; }
+  .checkout.--compact .checkout__sidebar { top: var(--half-module); --section-label-mb: var(--half-module); }
+  .checkout.--compact .checkout__delivery { display: grid; gap: var(--half-module) var(--gutter); }
+  .checkout.--compact .checkout__order { --section-label-mb: 0; }
+  /* Position: Höhe wie .cart-item (Bild + Innenabstand). Enger Zeilenabstand: vier Textzeilen passen neben
+     das Bild, die USt.-Zeile macht die Position nicht höher. */
+  .checkout.--compact .cart-item__info { gap: 0; }
+  .checkout.--compact :is(.cart-item__name, .cart-item__price, .cart-item__qty-text) { line-height: var(--lh-h3); }
+  .checkout.--compact .cart-item__bottom { align-items: flex-end; }
+  .checkout.--compact .cart-item__bottom > :not(.cart-item__qty-text) { text-align: right; }
+  .checkout.--compact .summary-line { padding: calc(var(--base) * 0.375) 0; }
+  /* Rabattzeile steht zum Ein-/Ausblenden allein in einem div und ist dort :last-of-type → Linie wie die anderen */
+  .checkout.--compact [data-show-state] > .summary-line { border-bottom: 1px dashed var(--border-light); }
+  .checkout.--compact .actionable-input { flex-direction: row; gap: calc(var(--half-module) / 2); }
+  .checkout.--compact .checkout__cta { margin-top: var(--half-module); }
+  .checkout__note > summary { cursor: pointer; font-size: var(--text-sm); text-decoration: underline; }
+  .checkout__note > .form-field { margin: var(--half-module) 0 0; }
+  .checkout.--compact .form-check { align-items: flex-start; margin-bottom: 0; }
+  .checkout.--compact .form-check span { font-size: var(--text-sm); }
+  @media (min-width: 768px) { .checkout.--compact .checkout__delivery { grid-template-columns: 1fr 1fr; } }
 
   /* ═══════════════════════════════════════════
      FOOTER
