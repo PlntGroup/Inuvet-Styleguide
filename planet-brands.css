@@ -5062,6 +5062,9 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
      egal wie viele Positionen es sind. Kopf: Logo rechts neben der H1 (.checkout-top am Container). */
   .container.checkout-top:not(.--pt-0) { padding-top: var(--half-module); }
   .checkout-top .page-header:has(> .page-header__aside) { flex-direction: row; align-items: center; margin-bottom: var(--half-module); }
+  /* Kurze Seite (leerer Warenkorb, ein Artikel): Footer bleibt am unteren Bildschirmrand, kein Streifen darunter */
+  body:has(> .site-footer) { min-height: 100vh; min-height: 100dvh; }
+  body > .site-footer { position: sticky; top: 100vh; }
   .checkout.--compact { row-gap: var(--module); }
   .checkout.--compact .section-label { padding-bottom: calc(var(--half-module) / 2); }
   .checkout.--compact .checkout__main { position: static; }
