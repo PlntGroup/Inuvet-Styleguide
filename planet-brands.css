@@ -5235,6 +5235,8 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     font-size: var(--text-xs);
     color: var(--fg-muted);
   }
+  /* Steht nur die Leiste im Footer (Checkout), gibt es nichts abzutrennen */
+  .footer-bar:first-child { border-top: none; }
   .footer-bar__top {
     display: inline-flex;
     align-items: center;
