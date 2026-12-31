@@ -24,7 +24,7 @@ Das wichtigste Prinzip: **Gestaltung kommt aus dem Styleguide.** Themes ergänze
 | Datei | Rolle | Wer ändert sie wo |
 |---|---|---|
 | `planet-brands.css` | **System**: Tokens, Komponenten, Layout | Nur hier im Styleguide. Im Theme ist sie eine 1:1-Kopie und wird **nie bearbeitet** |
-| `brand-{marke}.css` | **Haut**: nur Tokens (Farben, Schrift) auf `:root`, dazu höchstens die Zuordnung der Kategorie-Farben zu `[data-cat]` | Token-Werte kommen aus dem Styleguide (dort unter `html[data-brand]` zur Simulation, mit Overrides). Im Theme keine Komponentenregeln. inuvet und Vetalità nutzen den Standard und haben `brand-inuvet.css` / `brand-vetalita.css` nur für die grünen Linien (siehe Genehmigte Ausnahmen) |
+| `brand-{marke}.css` | **Haut**: nur Tokens (Farben, Schrift) auf `:root`, dazu höchstens die Zuordnung der Kategorie-Farben zu `[data-cat]` | Token-Werte kommen aus dem Styleguide (dort unter `html[data-brand]` zur Simulation, mit Overrides). Im Theme keine Komponentenregeln. inuvet und Vetalità nutzen den Standard und haben `brand-inuvet.css` / `brand-vetalita.css` nur als Ort für eigene Werte (derzeit leer) |
 | `theme-extras.css` | **Erweiterungen**: markenspezifische Bausteine | Nur im Theme-Repo. Klein halten |
 
 Ladereihenfolge im Theme (`layout/theme.liquid`): `critical.css` → `planet-brands.css` → `theme-extras.css` → `brand-{marke}.css`. `critical.css` ist ebenfalls in allen Themes gleich.
@@ -56,7 +56,7 @@ Ist der Diff nicht leer, ist etwas im Theme gelandet, das in den Styleguide geh�
 
 ### Genehmigte Ausnahmen
 
-- **Grüne Linien (inuvet, Campus, ManukaLind, Vetalità)** — Entscheidung Micha, 2026-11-11: `--border-light: color-mix(in srgb, var(--green) 50%, var(--bg))` in `brand-{marke}.css` (inuvet und Vetalità: `brand-inuvet.css` / `brand-vetalita.css` nur dafür; im Styleguide `brand-inuvet.css` mit `html:not([data-brand])`, eingebunden in `styleguide.html` und die inuvet-Shop-Mockups). Ausnahme davon: die Linie unter dem Header bleibt grau (`--border-nav: var(--border-neutral)`). Der System-Standard bleibt Hellgrau; Planimol unverändert. Fokus/aktiv bleiben `--fg`.
+- **Grüne Linien (Campus, ManukaLind)** — Entscheidung Micha, 2026-11-11: `--border-light: color-mix(in srgb, var(--green) 50%, var(--bg))` in `brand-{marke}.css`. Ausnahme davon: die Linie unter dem Header bleibt grau (`--border-nav: var(--border-neutral)`). Der System-Standard bleibt Hellgrau; Planimol unverändert. Fokus/aktiv bleiben `--fg`. **inuvet und Vetalità seit 2026-12-30 wieder hellgrau** (Entscheidung Micha): `brand-inuvet.css` / `brand-vetalita.css` bleiben als Ort für eigene Werte, derzeit leer.
 
 - **Neongrüne Linien (EQX)** — Entscheidung Micha, 2026-11-19: `--border-light: var(--color-neon)` in `brand-eqx.css` (Neongrün = Markenfarbe, X im Logo). Linie unter dem Header bleibt grau (`--border-nav: var(--border-neutral)`). Neongrün trägt keinen Text auf Weiß.
 
