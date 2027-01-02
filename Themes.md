@@ -58,7 +58,7 @@ Ist der Diff nicht leer, ist etwas im Theme gelandet, das in den Styleguide geh�
 
 - **Grüne Linien (Campus, ManukaLind)** — Entscheidung Micha, 2026-11-11: `--border-light: color-mix(in srgb, var(--green) 50%, var(--bg))` in `brand-{marke}.css`. Ausnahme davon: die Linie unter dem Header bleibt grau (`--border-nav: var(--border-neutral)`). Der System-Standard bleibt Hellgrau; Planimol unverändert. Fokus/aktiv bleiben `--fg`. **inuvet und Vetalità seit 2026-12-30 wieder hellgrau** (Entscheidung Micha): `brand-inuvet.css` / `brand-vetalita.css` bleiben als Ort für eigene Werte, derzeit leer.
 
-- **Neongrüne Linien (EQX)** — Entscheidung Micha, 2026-11-19: `--border-light: var(--color-neon)` in `brand-eqx.css` (Neongrün = Markenfarbe, X im Logo). Linie unter dem Header bleibt grau (`--border-nav: var(--border-neutral)`). Neongrün trägt keinen Text auf Weiß.
+- **Dunkelgrüne Linien, Limette als helle Fläche (EQX)** — Entscheidung Micha, 2027-01-01: eine Linienfarbe für alles, `--border-neutral` / `--border-light` = Dunkelgrün mit 18 % Deckkraft; `--green-light` / `--accent-bg` = Limette `#ecfbdc`. Ersetzt die neongrünen Linien vom 2026-11-19. Neongrün bleibt Akzent und trägt keinen Text auf Weiß.
 
 - **Dunkelgrüne Buttons (EQX)** — Entscheidung Micha, 2026-11-19: `--btn-color: var(--green)` in `brand-eqx.css`. System-Token `--btn-color` (Primary/Secondary, Standard `--fg`) für alle Marken nutzbar.
 
@@ -100,6 +100,7 @@ Ausführlich steht jede Komponente mit „Shopify-Mapping“ in `styleguide.html
 - **PDP** (E.2): Kaufblock mit Typ-Selektor und Größen, Akkordeon, Galerie.
   - Galerie-Captions: Product-Metafield `custom.pdp_gallery_captions` (JSON `[{ "id", "caption", "author" }]`).
   - Tageskosten: nur Variant-Metafields `custom.daily_cost_amount` / `custom.daily_cost_note`.
+- **Kennzahlen** (`stats`, D.13): zwei bis vier große Zahlen mit feinen Linien, zählen beim Scrollen hoch. Nur belegte Zahlen.
 - **Icons:** Material-SVG-Sprite (`snippets/ui-icon-sprite.liquid`, Snippet `icon`), kein Google-Icon-Font.
 - **JS:** Blöcke aus `planet-brands.js` mit `[PORTABEL → Theme]`, kein Inline-Script.
 - **Sprache:** Texte nur über Locales (`{{ 'key' | t }}`).
@@ -113,7 +114,7 @@ Liquid-Dateien gibt es in zwei Klassen.
 | Art | Dateien |
 |---|---|
 | Snippets | `icon`, `ui-icon-sprite`, `article-share`, `lottie-player`, `media-video`, `section-type-media`, `section-heading`, `section-anchor-attr`, `section-stack-class`, `pdp-accordion`, `pdp-accordion-table`, `social-proof`, `brand-logo`, `brand-favicon` |
-| Sections | `hero-v1`, `hero-v2`, `hero-v3`, `tiles`, `benefits`, `praxis`, `faq`, `pdp-faq`, `featured-collection`, `testimonials`, `animation-slider`, `story-bar`, `key-ingredients`, `section-divider`, `blog`, `article`, `collections`, `page`, `404` |
+| Sections | `hero-v1`, `hero-v2`, `hero-v3`, `tiles`, `benefits`, `praxis`, `faq`, `pdp-faq`, `featured-collection`, `testimonials`, `animation-slider`, `story-bar`, `key-ingredients`, `section-divider`, `stats`, `blog`, `article`, `collections`, `page`, `404` |
 
 Dateinamen seit 08.11.2026 (vorher → jetzt): `section-type` → `hero-v1`, `section-type-v3` → `hero-v2`, `section-type-v4` → `hero-v3`, `content-tiles` → `tiles`, `indication-slider` → `animation-slider`, `story-iconslider` → `story-bar`. Editor-Namen: „Hero V1 – Bild + Text“, „Hero V2 – Vollbild + Box“, „Hero V3 – Vollbild + Text“, „Kacheln – Inhalt/Produkte/Kategorien“, „FAQ – frei/Produkt“, „Story-Leiste“, „Slideshow mit Animation“ (max. 25 Zeichen, Shopify-Grenze).
 

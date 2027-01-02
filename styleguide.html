@@ -6,13 +6,13 @@
   <title>Design System – inuvet</title>
   <link rel="stylesheet" href="https://use.typekit.net/vhh5bbc.css">
   <link id="font-planimol" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400&amp;display=swap" disabled>
-  <link rel="stylesheet" href="planet-brands.css?v=230">
+  <link rel="stylesheet" href="planet-brands.css?v=231">
   <link rel="stylesheet" href="brand-planimol.css?v=2">
   <link rel="stylesheet" href="brand-manukalind.css?v=2">
-  <link rel="stylesheet" href="brand-eqx.css?v=4">
+  <link rel="stylesheet" href="brand-eqx.css?v=5">
   <link rel="stylesheet" href="brand-inuvet.css?v=2">
   <link id="skin-campus" rel="stylesheet" href="brand-campus.css?v=2" disabled>
-  <link rel="stylesheet" href="sg-only.css?v=108">
+  <link rel="stylesheet" href="sg-only.css?v=109">
   <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/lottie-player.js"></script>
   <style>
     html { scroll-padding-top: var(--module); }
@@ -181,6 +181,7 @@
         <a href="#D10">D.10 Preistabelle</a>
         <a href="#D11">D.11 Persönliches Angebot</a>
         <a href="#D12">D.12 Praxisfinder</a>
+        <a href="#D13">D.13 Kennzahlen</a>
       </div>
 
       <div class="sg-nav-group">
@@ -1748,6 +1749,7 @@
       <table class="spec-table">
         <tr><th><code>.flow.stat</code></th><td><code>.label-caps</code> + Zahl (<code>.h1</code> / <code>.h2</code>) + Hinweis (<code>.form-hint</code>) oder Link (<code>.btn.--ghost.--sm</code>) · eng als Einheit (<code>--base × 0.25</code>)</td></tr>
         <tr><th><code>.stat-grid</code></th><td>Mehrere Kennzahlen nebeneinander · <code>--stat-cols</code> (Standard 3) · Abstand <code>--gutter</code> · mobil untereinander mit <code>--module</code> Abstand, damit klar bleibt, was wozu gehört · Freigabe-Megamenü, Provisionsseite</td></tr>
+        <tr><th><code>.stat-grid.--lines</code></th><td>Zahl in <code>--green</code> zuerst, Text darunter, feine senkrechte Linien zwischen den Spalten · Section Kennzahlen → <a href="#D13">D.13</a></td></tr>
         <tr><th><code>[data-count-up]</code></th><td>Optional auf der Zahl: zählt beim ersten Sichtbarwerden von 0 hoch (900 ms, ease-out), im Format des Textes (Präfix, Suffix, Dezimalstellen, Trenner) · nicht bei <code>prefers-reduced-motion</code> · nicht in ausgeblendeten Panels (Mega-Menü) · JS <code>initCountUp()</code></td></tr>
       </table>
       <div class="sg-demo">
@@ -5868,6 +5870,41 @@
         </div>
       </div>
       <p class="sg-caption">Statische Demo (offene Vorschläge, Karte als Fläche) · live im Theme mit Mapbox.</p>
+    </section>
+
+    <section class="sg-section-v2 flow" id="D13">
+      <h2 class="section-label">D.13 — Kennzahlen</h2>
+
+      <div class="col-grid" data-cols="2">
+        <p>Zwei bis vier große Zahlen, die Vertrauen schaffen: Erfahrung, Praxen, Kund*innen, Anteil natürlicher Inhaltsstoffe. Die Zahl steht oben in Markengrün, darunter ein kurzer Text. Feine senkrechte Linien trennen die Spalten.</p>
+        <p>Nur belegte Zahlen verwenden, auf allen Seiten einer Marke dieselben. Für Argumente ohne Zahl sind Kacheln da (<a href="#D4">D.4</a>).</p>
+      </div>
+
+      <table class="spec-table">
+        <tr><th>Aufbau</th><td><code>.stat-grid.--lines.--mobile-2</code> mit <code>--stat-cols</code> = Anzahl der Zahlen · je Zahl <code>.flow.stat</code> (<a href="#B2">B.2</a>): <code>p.h1[data-count-up]</code> + <code>p</code></td></tr>
+        <tr><th>Zahl</th><td>Größe und Schnitt von <code>.h1</code> · <code>--green</code> · bleibt einzeilig · zählt beim ersten Sichtbarwerden hoch (<code>data-count-up</code>), nicht bei <code>prefers-reduced-motion</code></td></tr>
+        <tr><th>Linien</th><td>1px <code>--border-light</code> vor jeder Spalte außer der ersten · Abstand zum Text <code>--half-module</code></td></tr>
+        <tr><th>Breiten</th><td>Vier Zahlen: ab 1200&nbsp;px vierspaltig, darunter 2&nbsp;×&nbsp;2 · zwei und drei Zahlen: nebeneinander bis 768&nbsp;px · mobil zweispaltig</td></tr>
+        <tr><th>Text</th><td>Eine kurze Zeile, höchstens zwei · lange Wörter mit <code>&amp;shy;</code> (»Pferde&shy;besitzer*innen«), sonst laufen sie mobil aus der Spalte</td></tr>
+      </table>
+
+      <div class="sg-demo --white">
+        <div class="stat-grid --lines --mobile-2" style="--stat-cols: 4">
+          <div class="flow stat"><p class="h1" data-count-up>10+</p><p>Jahre Erfahrung</p></div>
+          <div class="flow stat"><p class="h1" data-count-up>800</p><p>Tierärzt*innen vertrauen auf EQX</p></div>
+          <div class="flow stat"><p class="h1" data-count-up>10.000+</p><p>Pferde&shy;besitzer*innen vertrauen auf EQX</p></div>
+          <div class="flow stat"><p class="h1" data-count-up>100 %</p><p>natürliche Inhaltsstoffe</p></div>
+        </div>
+      </div>
+      <p class="sg-caption">Beispielzahlen von EQX, am Desktop auf 70&nbsp;% verkleinert. Jede Marke trägt ihre eigenen, belegten Zahlen ein.</p>
+
+      <h3 class="sg-h3 --top" id="shopify-stats">Shopify-Mapping</h3>
+      <table class="spec-table">
+        <tr><th>Section</th><td><code>stats.liquid</code> (Editor: »Kennzahlen«), in allen Themes identisch</td></tr>
+        <tr><th>Settings</th><td><code>pad_top</code>, <code>pad_bottom</code>, <code>section_bg</code> (<a href="#A7">A.7</a>) · <code>heading</code>, <code>heading_style</code>, <code>heading_tag</code>, <code>heading_body</code> (optional) · <code>anchor_id</code></td></tr>
+        <tr><th>Blocks</th><td>Typ <code>stat</code>, höchstens 4: <code>value</code> (»10.000+«), <code>label</code> (Text)</td></tr>
+        <tr><th>JS</th><td><code>initCountUp()</code> aus <code>planet-brands.js</code> [PORTABEL → Theme]</td></tr>
+      </table>
     </section>
 
     <!-- ══════════════════════════════════════

@@ -4662,6 +4662,18 @@ details.notice[open] > summary .notice__chevron { transform: rotate(180deg); }
     .stat-grid { grid-template-columns: 1fr; row-gap: var(--module); }
     .stat-grid.--mobile-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* kurze Zahlen, z. B. Historie */
   }
+  /* .stat-grid.--lines (Section Kennzahlen, D.13): große Zahl (.h1) in Markengrün, Text darunter,
+     feine senkrechte Linie vor jeder Spalte außer der ersten. Vier Zahlen unter 1200px als 2 × 2:
+     erst ab dort passt »10.000+« in eine Viertelspalte. Mobil mit .--mobile-2 kombinieren. */
+  .stat-grid.--lines .stat > :is(.h1, .h2) { color: var(--green); white-space: nowrap; }
+  .stat-grid.--lines > .stat + .stat { padding-left: var(--half-module); border-left: 1px solid var(--border-light); }
+  @media (max-width: 1199px) {
+    .stat-grid.--lines:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--module); }
+    .stat-grid.--lines:has(> :nth-child(4)) > .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+  }
+  @media (max-width: 767px) {
+    .stat-grid.--lines > .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+  }
 
   /* ─── Diagramm-Legende (.chart-legend) ───
      <ul class="chart-legend"><li><span class="chart-legend__swatch" style="--swatch: var(--chart-1)"></span>Label</li>…</ul> */

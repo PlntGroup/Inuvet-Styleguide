@@ -10,7 +10,7 @@
    Screen palette (EQX Farbpalette):
    Neongrün #00ff44 · Dunkelgrün #006838 · Weiß #ffffff
    Gelb #ffff00 · Rosa #ffadff · Cyan #82ffff · Orange #ffa400
-   Hellgrau #f0f1f4 · Schwarz #191919 · Grau #8b8b8b
+   Limette #ecfbdc · Schwarz #191919 · Grau #8b8b8b
    Type: Plus Jakarta Sans (Google Fonts, as Planimol).
 
    Product colours: one colour per product, not per collection.
@@ -24,20 +24,24 @@ html[data-brand="eqx"] {
 
   --fg: #191919;
   --bg: #fff;
-  --accent-bg: #f0f1f4;
 
   /* Neongrün ist die Markenfarbe, trägt aber auf Weiß keinen Text
      (Kontrast ~1,4:1). Buttons, Links und Icons laufen deshalb über
-     Dunkelgrün; Neongrün als Fläche und Linie (--color-neon, --cat-kotwasser). */
+     Dunkelgrün; Neongrün nur als Akzentfläche (--color-neon, --cat-kotwasser). */
   --green: #006838;
   --green-hover: #004d2a;
-  --green-light: #e6f0eb;
+  /* Eine helle Fläche für alles (2027-01): Limette statt Mintgrün und Blaugrau.
+     Boxen, Platzhalter, Formularfelder, Newsletter, Ankündigungsleiste. */
+  --green-light: #ecfbdc;
+  --accent-bg: var(--green-light);
   /* Buttons (Primary, Secondary) dunkelgrün statt schwarz (Entscheidung Micha, 2026-11-19) */
   --btn-color: var(--green);
 
   --color-neon: #00ff44;
-  /* Linien neongrün = Markenfarbe (Entscheidung Micha, 2026-11-19), Linie unter dem Header bleibt grau */
-  --border-light: var(--color-neon);
+  /* Eine Linienfarbe für alles (2027-01): Dunkelgrün mit 18 % Deckkraft, 1px. Ersetzt Neon (2026-11-19) und Grau.
+     Auf dunkler Fläche hell, siehe .--dark-surface in theme-extras.css. */
+  --border-neutral: color-mix(in srgb, #006838 18%, transparent);
+  --border-light: var(--border-neutral);
   --border-nav: var(--border-neutral);
 
   /* Dunkle Fläche (Test PDP/Header, 2026-11-19): Dunkelgrün mit weißer Schrift.
@@ -46,6 +50,8 @@ html[data-brand="eqx"] {
   --surface-dark: #006838;
   --on-dark: #fff;
   --on-light: #191919;
+
+  /* Schriftgrößen, Schnitte und Zeilenabstände kommen aus dem System, wie bei Planimol (2027-01-01). */
 
   /* Produktfarben (Token-Name = Produkt-Handle ohne "eqx-") */
   --cat-leberschutz: #ffff00;

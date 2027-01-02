@@ -526,6 +526,10 @@ html[data-brand="eqx"] .color-card[data-sg-brand="eqx"] { display: block; }
   outline: 1px solid var(--border-light);
   outline-offset: -1px;
 }
+/* Kennzahlen (D.13): neben der Seitenleiste ist weniger Platz als im Shop, Demo deshalb verkleinert */
+@media (min-width: 1200px) {
+  .sg-demo .stat-grid.--lines { zoom: 0.7; }
+}
 /* PDP-Demos: Sticky-Galerie realistisch, aber ohne Aside-Spalte im Vorschaufenster
    (sonst ab 1536 Trust weg + leere zweite Buy-Spalte). */
 @media (min-width: 1536px) {
