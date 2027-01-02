@@ -1,0 +1,17 @@
+name = "inuvet-signatur-upload"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+account_id = "a480c2b434cbbfb227ac26e0ea7fcc5e"
+workers_dev = true
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "inuvet-signatur-bilder"
+
+[[ratelimits]]
+name = "UPLOAD_LIMIT"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60

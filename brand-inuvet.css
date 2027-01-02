@@ -1,0 +1,12 @@
+/* ═══════════════════════════════════════════
+   brand-inuvet.css — Brand extension
+   inuvet uses the system default (:root in planet-brands.css),
+   currently without own values. Lines are light grey again
+   (Micha, 2026-12-30; green from 2026-11-11 until then).
+   Theme: :root in assets/brand-inuvet.css.
+   Styleguide: html:not([data-brand]) — inuvet has no data-brand.
+   Load after planet-brands.css.
+   ═══════════════════════════════════════════ */
+
+html:not([data-brand]) {
+}
