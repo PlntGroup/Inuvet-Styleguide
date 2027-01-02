@@ -62,6 +62,8 @@ Ist der Diff nicht leer, ist etwas im Theme gelandet, das in den Styleguide geh�
 
 - **Dunkelgrüne Buttons (EQX)** — Entscheidung Micha, 2026-11-19: `--btn-color: var(--green)` in `brand-eqx.css`. System-Token `--btn-color` (Primary/Secondary, Standard `--fg`) für alle Marken nutzbar.
 
+- **Raster auf Hero-Bildern (EQX)** — Entscheidung Micha, 2027-01-02: `hero-v1`, `hero-v2`, `hero-v3` haben in EQX den Schalter `media_raster` (grünes Punktraster auf Bild oder Video, CSS nur in EQX in `theme-extras.css`). Abweichung vom Kern: eine Einstellung im Schema und das Attribut `data-raster`; beim Kopieren aus dem Kern wieder ergänzen (EQX `CLAUDE.md`).
+
 - **Campus: zusätzliche Hintergründe + Karo-Raster** — Entscheidung Micha, 2026-11-19: Campus-Sections bieten in `section_bg` zusätzlich `rose` / `blue` / `peach` (System-Klassen `--bg-rose|blue|peach`, Tokens `--cat-bauchspeichel-light` / `--cat-stress-light` / `--cat-atemwege-light`) und den Schalter `section_grid` (Karo, nur Campus in `theme-extras.css`). Kern-Sections weichen im Campus damit nur im Schema ab; beim Kopieren aus dem Kern wieder ergänzen (Campus `Rules.md`).
 
 ---
